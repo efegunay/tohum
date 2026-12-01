@@ -32,9 +32,15 @@ struct TodayView: View {
                                         .tint(.blue)
                                     Button("Odaklan", systemImage: "timer") { focusing = habit }
                                         .tint(.green)
+                                    if !HabitActions.isDone(habit) {
+                                        skipButton(for: habit).tint(.indigo)
+                                    }
                                 }
                                 .contextMenu {
                                     Button("Odaklan", systemImage: "timer") { focusing = habit }
+                                    if !HabitActions.isDone(habit) {
+                                        skipButton(for: habit)
+                                    }
                                     Button("Düzenle", systemImage: "pencil") { editing = habit }
                                 }
                         }
@@ -83,6 +89,23 @@ struct TodayView: View {
         guard focusing == nil else { return }
         LiveActivityManager.shared.endAll()
         FocusBridge.clear()
+    }
+
+    /// Hastalık ya da tatil günü: bugün atlanır, seri bozulmaz.
+    @ViewBuilder
+    private func skipButton(for habit: Habit) -> some View {
+        let skipped = HabitActions.isSkipped(habit)
+        Button {
+            HabitActions.toggleSkipToday(habit, in: context)
+            refreshToken = UUID()
+            WidgetCenter.shared.reloadAllTimelines()
+        } label: {
+            if skipped {
+                Label("Atlamayı geri al", systemImage: "arrow.uturn.backward")
+            } else {
+                Label("Bugünü atla", systemImage: "moon.zzz")
+            }
+        }
     }
 
     private func delete(at offsets: IndexSet) {

@@ -10,6 +10,8 @@ enum HabitFrequency: String, Codable, CaseIterable {
 /// Where a log entry came from.
 enum LogSource: String, Codable {
     case manual, widget, watch, healthKit
+    /// Not a completion: the day was skipped on purpose and must not break the streak.
+    case skipped
 }
 
 // CloudKit rules followed in every model below: every stored property has a
@@ -24,6 +26,8 @@ final class Habit {
     var colorName: String = "green"
     var frequencyRaw: String = HabitFrequency.daily.rawValue
     var timesPerWeek: Int = 7
+    /// Bit mask of scheduled weekdays (bit 0 = Sunday ... bit 6 = Saturday). 0 means every day.
+    var weekdaysMask: Int = 0
     /// Numeric target per day (e.g. 20 pages). 1 means a simple check-off.
     var targetValue: Double = 1
     var unit: String = ""

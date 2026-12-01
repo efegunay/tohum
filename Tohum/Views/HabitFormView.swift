@@ -16,6 +16,10 @@ struct HabitFormView: View {
     @State private var reminderOn: Bool
     @State private var reminderTime: Date
     @State private var showingDeniedAlert = false
+    /// Sıklık: "daily" her gün, "days" belirli günler, "weekly" haftada N kez.
+    @State private var frequencyMode: String
+    @State private var weekdays: Set<Int>
+    @State private var timesPerWeek: Int
     /// Bağlı Sağlık verisi; boş metin "yok" demek.
     @State private var metricRaw: String
     @State private var targetText: String
@@ -34,6 +38,16 @@ struct HabitFormView: View {
         components.hour = habit?.reminderHour ?? 9
         components.minute = habit?.reminderMinute ?? 0
         _reminderTime = State(initialValue: Calendar.current.date(from: components) ?? Date())
+        switch habit?.schedule ?? .everyDay {
+        case .weekly(let times):
+            _frequencyMode = State(initialValue: "weekly")
+            _weekdays = State(initialValue: [])
+            _timesPerWeek = State(initialValue: times)
+        case .days(let days):
+            _frequencyMode = State(initialValue: days.isEmpty ? "daily" : "days")
+            _weekdays = State(initialValue: days)
+            _timesPerWeek = State(initialValue: 3)
+        }
         let metric = HealthMetric(typeIdentifier: habit?.healthKitTypeIdentifier)
         _metricRaw = State(initialValue: metric?.rawValue ?? "")
         _targetText = State(initialValue: metric == nil || metric?.targetIsClockTime == true ? "" : Self.targetString(habit?.targetValue ?? 0))
@@ -70,6 +84,31 @@ struct HabitFormView: View {
                     Toggle("Hatırlatıcı", isOn: $reminderOn)
                     if reminderOn {
                         DatePicker("Saat", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                    }
+                }
+                Section {
+                    Picker("Sıklık", selection: $frequencyMode) {
+                        Text("Her gün").tag("daily")
+                        Text("Belirli günler").tag("days")
+                        Text("Haftalık hedef").tag("weekly")
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("frequencyPicker")
+                    if frequencyMode == "days" {
+                        WeekdayPicker(selection: $weekdays)
+                    } else if frequencyMode == "weekly" {
+                        Stepper(value: $timesPerWeek, in: 1...6) {
+                            Text("Haftada \(timesPerWeek) kez")
+                        }
+                        .accessibilityIdentifier("timesPerWeek")
+                    }
+                } header: {
+                    Text("Sıklık")
+                } footer: {
+                    if frequencyMode == "days" {
+                        Text("Seçmediğin günler serini bozmaz.")
+                    } else if frequencyMode == "weekly" {
+                        Text("Hangi gün yaptığın fark etmez. Seri, hedefi tutturduğun haftalarla sayılır.")
                     }
                 }
                 if HealthSync.reader.isAvailable {
@@ -147,6 +186,21 @@ struct HabitFormView: View {
         target.name = trimmedName
         target.icon = icon
 
+        switch frequencyMode {
+        case "weekly":
+            target.frequency = .timesPerWeek
+            target.timesPerWeek = timesPerWeek
+            target.weekdaysMask = 0
+        case "days":
+            target.frequency = .daily
+            target.timesPerWeek = 7
+            target.weekdaysMask = HabitSchedule.mask(for: weekdays)
+        default:
+            target.frequency = .daily
+            target.timesPerWeek = 7
+            target.weekdaysMask = 0
+        }
+
         var allowed = true
         if reminderOn {
             allowed = await ReminderScheduler.requestAuthorization()
@@ -188,5 +242,42 @@ struct HabitFormView: View {
         } else {
             dismiss()
         }
+    }
+}
+
+/// Haftanın günleri için yedi yuvarlak düğme; sıra telefonun takvim ayarına uyar.
+private struct WeekdayPicker: View {
+    @Binding var selection: Set<Int>
+
+    private var ordered: [Int] {
+        let first = Calendar.current.firstWeekday
+        return (0..<7).map { (first - 1 + $0) % 7 + 1 }
+    }
+
+    var body: some View {
+        // Tek harfli kısaltmalar Türkçede karışıyor (P, P, P / C, C); üç harfli olanlar kullanılır.
+        let symbols = Calendar.current.shortStandaloneWeekdaySymbols
+        let names = Calendar.current.standaloneWeekdaySymbols
+        HStack(spacing: 6) {
+            ForEach(ordered, id: \.self) { weekday in
+                let on = selection.contains(weekday)
+                Button {
+                    if on { selection.remove(weekday) } else { selection.insert(weekday) }
+                } label: {
+                    Text(verbatim: symbols[weekday - 1])
+                        .font(.caption.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                        .background(on ? Color.green : Color.secondary.opacity(0.15), in: Circle())
+                        .foregroundStyle(on ? Color.white : Color.primary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(verbatim: names[weekday - 1]))
+                .accessibilityAddTraits(on ? .isSelected : [])
+                .accessibilityIdentifier("weekday\(weekday)")
+            }
+        }
+        .padding(.vertical, 2)
     }
 }

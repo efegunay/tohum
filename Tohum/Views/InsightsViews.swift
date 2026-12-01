@@ -9,7 +9,7 @@ struct WeeklyInsightsSections: View {
     @State private var history: [HealthMetric: [Date: Double]] = [:]
 
     private var habitDays: [InsightMath.HabitDays] {
-        habits.map { InsightMath.HabitDays(createdAt: $0.createdAt, completedDays: Set(($0.logs ?? []).map(\.day))) }
+        habits.map { InsightMath.HabitDays(createdAt: $0.createdAt, completedDays: $0.completedDays) }
     }
 
     private var focusByDay: [Date: Int] {

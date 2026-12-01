@@ -359,6 +359,70 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
     }
 
+    func testWeeklyGoalHabitCountsThisWeek() {
+        app.buttons["Alışkanlık ekle"].tap()
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Spor")
+
+        app.segmentedControls["frequencyPicker"].buttons["Haftalık hedef"].tap()
+        let stepper = app.steppers["timesPerWeek"]
+        XCTAssertTrue(stepper.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Haftada 3 kez"].exists)
+        stepper.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.staticTexts["Haftada 2 kez"].waitForExistence(timeout: 5))
+        attachScreenshot("siklik-haftalik")
+        app.buttons["Ekle"].tap()
+
+        let note = app.staticTexts["scheduleNote"]
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        XCTAssertEqual(note.label, "Bu hafta 0/2")
+        app.buttons["Tamamlandı olarak işaretle"].tap()
+        XCTAssertEqual(note.label, "Bu hafta 1/2")
+        attachScreenshot("haftalik-hedef-satiri")
+    }
+
+    func testSpecificDaysHabitShowsNotScheduledToday() {
+        app.buttons["Alışkanlık ekle"].tap()
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Yüzme")
+
+        app.segmentedControls["frequencyPicker"].buttons["Belirli günler"].tap()
+        // Bugün dışındaki bir günü seç: bugün planlı olmamalı.
+        let today = Calendar.current.component(.weekday, from: Date())
+        let other = app.buttons["weekday\(today % 7 + 1)"]
+        XCTAssertTrue(other.waitForExistence(timeout: 5))
+        other.tap()
+        XCTAssertTrue(other.isSelected)
+        attachScreenshot("siklik-belirli-gunler")
+        app.buttons["Ekle"].tap()
+
+        let note = app.staticTexts["scheduleNote"]
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        XCTAssertEqual(note.label, "Bugün planlı değil")
+    }
+
+    func testSkipTodayKeepsHabitUnmarkedAndCanBeUndone() {
+        addHabit("Kitap oku")
+        let cell = app.cells.containing(.staticText, identifier: "Kitap oku").firstMatch
+
+        cell.swipeRight()
+        app.buttons["Bugünü atla"].tap()
+        let note = app.staticTexts["scheduleNote"]
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        XCTAssertEqual(note.label, "Bugün atlandı, serin korunuyor")
+        // Atlanan gün yapılmış sayılmaz.
+        XCTAssertTrue(app.buttons["Tamamlandı olarak işaretle"].exists)
+        attachScreenshot("bugun-atlandi")
+
+        cell.swipeRight()
+        app.buttons["Atlamayı geri al"].tap()
+        XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+    }
+
     /// Sağlık verisine bağlı bir alışkanlık ekler. `expecting`: seçimden sonra formda görünmesi gereken alanın kimliği.
     private func addHealthHabit(named name: String, metric: String, expecting identifier: String = "healthTarget") {
         app.buttons["Alışkanlık ekle"].tap()

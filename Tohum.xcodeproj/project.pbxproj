@@ -55,6 +55,7 @@
 		A40778E4B79F7C21D9092649 /* JournalAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82DDFDE4A503F8BCC5370531 /* JournalAI.swift */; };
 		A4D31A1B6A4EAE2BE6628599 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257C31983033FD8E824F4511 /* FocusSession.swift */; };
 		A72B3642D321FDD31F3ADB5A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E8AAF5DDA5133499BA6EA8DA /* Localizable.xcstrings */; };
+		B0F51211BCFC538369694610 /* HabitSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562AF6F15325AB56D138604A /* HabitSchedule.swift */; };
 		B630FA8C0F9429CB680691D6 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014D2E42CEF68764805556F3 /* Habit.swift */; };
 		B6336839D6B5BF9661E6D2A1 /* GeminiCommenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470579DD4FA1531253CDFAC0 /* GeminiCommenter.swift */; };
 		BBA8FF4A5DFA07CBD77DC5A9 /* AnthropicCommenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7FD3C802AC35F1416BA1C4 /* AnthropicCommenter.swift */; };
@@ -70,6 +71,7 @@
 		CF437FD807DE4EE22E64FCA2 /* JournalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8A16C6F6B70EA0F2D2FA794 /* JournalTests.swift */; };
 		D30A68F6E73CD9DECC300C35 /* InsightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD7F21BC5FF968843EECC11 /* InsightsTests.swift */; };
 		D4818D7295B4EB28A50DE534 /* HabitFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5A7ACB18FC9842C0E3E226 /* HabitFormView.swift */; };
+		D57656D1A78D878399F14B04 /* HabitSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562AF6F15325AB56D138604A /* HabitSchedule.swift */; };
 		D6D3157E9A9932968AB7BC0D /* FocusActivityIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B44D274DC48A9694631749F /* FocusActivityIntents.swift */; };
 		D77019000427E1225615E92E /* HealthBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70DBBA144DD068162A7C766C /* HealthBackground.swift */; };
 		DED232034642D895C34ECEBB /* FocusSessionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECDBF94B5A48529C13EBB83 /* FocusSessionRecorder.swift */; };
@@ -145,6 +147,7 @@
 		4D911C19AC3E89AB3E814A88 /* CloudSyncMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncMonitor.swift; sourceTree = "<group>"; };
 		5254A48969E0B497A0FACD58 /* LegacyStoreMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyStoreMigration.swift; sourceTree = "<group>"; };
 		539BA489564624215D27D5DE /* HabitActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitActions.swift; sourceTree = "<group>"; };
+		562AF6F15325AB56D138604A /* HabitSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitSchedule.swift; sourceTree = "<group>"; };
 		59F70D3C767B12A3F91707E0 /* FocusTimerStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerStateTests.swift; sourceTree = "<group>"; };
 		5B44D274DC48A9694631749F /* FocusActivityIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusActivityIntents.swift; sourceTree = "<group>"; };
 		5C6ADB1587A6B21EEAAE2FFC /* HealthSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSettingsView.swift; sourceTree = "<group>"; };
@@ -303,6 +306,7 @@
 			children = (
 				014D2E42CEF68764805556F3 /* Habit.swift */,
 				539BA489564624215D27D5DE /* HabitActions.swift */,
+				562AF6F15325AB56D138604A /* HabitSchedule.swift */,
 				8E50669084B470B42C395457 /* HabitStats.swift */,
 				E8AAF5DDA5133499BA6EA8DA /* Localizable.xcstrings */,
 				D9E1AB21FCD4873CE3E29550 /* SharedStore.swift */,
@@ -575,6 +579,7 @@
 				93AE4B03A7E85FBF72EE16B9 /* HabitActions.swift in Sources */,
 				D4818D7295B4EB28A50DE534 /* HabitFormView.swift in Sources */,
 				93A9A7DE9E00B62CF88870C3 /* HabitRow.swift in Sources */,
+				D57656D1A78D878399F14B04 /* HabitSchedule.swift in Sources */,
 				8762E6C9DAB58039680090F6 /* HabitStats.swift in Sources */,
 				D77019000427E1225615E92E /* HealthBackground.swift in Sources */,
 				BC5115ADB8DA8FAD465C89ED /* HealthGoalNotifier.swift in Sources */,
@@ -619,6 +624,7 @@
 				36376A22F23E7278723E9717 /* FocusTimerState.swift in Sources */,
 				4E712621D5A4D90652E7BF21 /* Habit.swift in Sources */,
 				39BC60C71A95EDF6BB522BA1 /* HabitActions.swift in Sources */,
+				B0F51211BCFC538369694610 /* HabitSchedule.swift in Sources */,
 				150A85E06DCFD2B6183056D9 /* HabitStats.swift in Sources */,
 				F71FD374AD62E006CCDFC185 /* SharedStore.swift in Sources */,
 				C941A686D531D52248FF0EDA /* StreakCalculator.swift in Sources */,

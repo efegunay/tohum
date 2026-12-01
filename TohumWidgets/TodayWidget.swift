@@ -43,13 +43,12 @@ struct TodayProvider: TimelineProvider {
     private func load() -> TodayEntry {
         let context = ModelContext(SharedStore.container)
         let habits = HabitActions.activeHabits(in: context).map { habit in
-            let days = Set((habit.logs ?? []).map(\.day))
-            return HabitSnapshot(
+            HabitSnapshot(
                 id: habit.id,
                 name: habit.name,
                 icon: habit.icon,
                 isDone: HabitActions.isDone(habit),
-                streak: StreakCalculator.currentStreak(completedDays: days)
+                streak: habit.currentStreak
             )
         }
         return TodayEntry(date: Date(), habits: habits)

@@ -13,12 +13,19 @@ struct HabitStats: Equatable {
     static let rateWindow = 30
     static let gridDays = 35
 
-    init(completedDays: Set<Date>, createdAt: Date, today: Date = Date(), calendar: Calendar = .current) {
+    init(
+        completedDays: Set<Date>,
+        createdAt: Date,
+        skippedDays: Set<Date> = [],
+        schedule: HabitSchedule = .everyDay,
+        today: Date = Date(),
+        calendar: Calendar = .current
+    ) {
         let days = Set(completedDays.map { calendar.startOfDay(for: $0) })
         let start = calendar.startOfDay(for: today)
 
-        currentStreak = StreakCalculator.currentStreak(completedDays: days, today: today, calendar: calendar)
-        longestStreak = StreakCalculator.longestStreak(completedDays: days, calendar: calendar)
+        currentStreak = StreakCalculator.currentStreak(completedDays: days, skippedDays: skippedDays, schedule: schedule, today: today, calendar: calendar)
+        longestStreak = StreakCalculator.longestStreak(completedDays: days, skippedDays: skippedDays, schedule: schedule, calendar: calendar)
         totalDays = days.count
 
         // Alışkanlık 30 günden yeniyse yalnızca var olduğu günler sayılır;
@@ -26,12 +33,19 @@ struct HabitStats: Equatable {
         let created = calendar.startOfDay(for: createdAt)
         let age = (calendar.dateComponents([.day], from: created, to: start).day ?? 0) + 1
         let window = max(1, min(Self.rateWindow, age))
-        let done = (0..<window).filter { offset in
-            guard let day = calendar.date(byAdding: .day, value: -offset, to: start) else { return false }
-            return days.contains(day)
-        }.count
-        completionRate = Double(done) / Double(window)
-
+        let skipped = Set(skippedDays.map { calendar.startOfDay(for: $0) })
+        let windowDays = (0..<window).compactMap { calendar.date(byAdding: .day, value: -$0, to: start) }
+        let done = windowDays.filter { days.contains($0) }.count
+        // Beklenen gün sayısı: planlı olmayan ve bilerek atlanan günler sayılmaz;
+        // haftalık hedefte haftada `times` gün beklenir.
+        let expected: Double
+        switch schedule {
+        case .weekly(let times):
+            expected = Double(windowDays.filter { !skipped.contains($0) }.count) * Double(times) / 7
+        case .days:
+            expected = Double(windowDays.filter { days.contains($0) || (schedule.isScheduled(on: $0, calendar: calendar) && !skipped.contains($0)) }.count)
+        }
+        completionRate = expected > 0 ? min(1, Double(done) / expected) : 0
         recentDays = (0..<Self.gridDays).reversed().map { offset in
             guard let day = calendar.date(byAdding: .day, value: -offset, to: start) else { return false }
             return days.contains(day)
@@ -41,6 +55,6 @@ struct HabitStats: Equatable {
 
 extension HabitStats {
     init(habit: Habit, today: Date = Date()) {
-        self.init(completedDays: Set((habit.logs ?? []).map(\.day)), createdAt: habit.createdAt, today: today)
+        self.init(completedDays: habit.completedDays, createdAt: habit.createdAt, skippedDays: habit.skippedDays, schedule: habit.schedule, today: today)
     }
 }
