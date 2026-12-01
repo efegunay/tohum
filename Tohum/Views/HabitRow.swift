@@ -22,8 +22,16 @@ struct HabitRow: View {
                 .foregroundStyle(.green)
 
             VStack(alignment: .leading, spacing: 6) {
-                Text(habit.name)
-                    .font(.headline)
+                HStack(spacing: 6) {
+                    Text(habit.name)
+                        .font(.headline)
+                    if habit.reminderHour != nil {
+                        Image(systemName: "bell.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .accessibilityLabel(Text("Hatırlatıcı açık"))
+                    }
+                }
                 HStack(spacing: 4) {
                     ForEach(Array(StreakCalculator.lastSevenDays(completedDays: completedDays).enumerated()), id: \.offset) { _, done in
                         RoundedRectangle(cornerRadius: 2)

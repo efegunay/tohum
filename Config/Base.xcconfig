@@ -1,0 +1,3 @@
+// Ortak derleme ayarları. Kişiye özel ayarlar (ör. imzalama ekibi) depoya girmeyen
+// Local.xcconfig dosyasından okunur; dosya yoksa bu satır sessizce atlanır.
+#include? "Local.xcconfig"

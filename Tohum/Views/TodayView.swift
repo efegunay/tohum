@@ -6,6 +6,7 @@ struct TodayView: View {
     @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder)
     private var habits: [Habit]
     @State private var showingAdd = false
+    @State private var editing: Habit?
 
     var body: some View {
         NavigationStack {
@@ -20,6 +21,13 @@ struct TodayView: View {
                     List {
                         ForEach(habits) { habit in
                             HabitRow(habit: habit)
+                                .swipeActions(edge: .leading) {
+                                    Button("Düzenle", systemImage: "pencil") { editing = habit }
+                                        .tint(.blue)
+                                }
+                                .contextMenu {
+                                    Button("Düzenle", systemImage: "pencil") { editing = habit }
+                                }
                         }
                         .onDelete(perform: delete)
                     }
@@ -32,13 +40,17 @@ struct TodayView: View {
                 }
             }
             .sheet(isPresented: $showingAdd) {
-                AddHabitView()
+                HabitFormView()
+            }
+            .sheet(item: $editing) { habit in
+                HabitFormView(habit: habit)
             }
         }
     }
 
     private func delete(at offsets: IndexSet) {
         for index in offsets {
+            ReminderScheduler.cancel(habitID: habits[index].id)
             context.delete(habits[index])
         }
     }

@@ -1,0 +1,2 @@
+// Bu dosyayı Local.xcconfig adıyla kopyala ve kendi Apple Team ID'ni yaz.
+DEVELOPMENT_TEAM = XXXXXXXXXX

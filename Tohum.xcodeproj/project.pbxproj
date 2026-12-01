@@ -10,11 +10,13 @@
 		0D159243A462D715462D79FF /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111C700E97DFEA5CC4CA5D3B /* TodayView.swift */; };
 		1C38DBB6EA21A42151BD02B1 /* StreakCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */; };
 		5D248EA166EF21A8A8D85031 /* StreakCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */; };
+		67C32A37803DB5163E9204A3 /* ReminderSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165BA7667C955EB40D3C27BB /* ReminderSchedulerTests.swift */; };
+		77430AA064D79A1D8EFA3996 /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8F813D0E2915B0AFC2FCAF6 /* ReminderScheduler.swift */; };
 		7F095E69C3531A83AFC64742 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 958DAEA73D54530BDB411153 /* Habit.swift */; };
 		900B567FC50113C7964D1F28 /* TohumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77073509987260A4AD212DF1 /* TohumApp.swift */; };
 		93A9A7DE9E00B62CF88870C3 /* HabitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */; };
 		BB5FBBC16F0A4D688794F7EA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 72A39751EC3FD95A65563E8A /* Localizable.xcstrings */; };
-		C1E488B066B1BE2EB71E8075 /* AddHabitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4554FA935AAD65AA1B456E9C /* AddHabitView.swift */; };
+		D4818D7295B4EB28A50DE534 /* HabitFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5A7ACB18FC9842C0E3E226 /* HabitFormView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,14 +31,17 @@
 
 /* Begin PBXFileReference section */
 		111C700E97DFEA5CC4CA5D3B /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		165BA7667C955EB40D3C27BB /* ReminderSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSchedulerTests.swift; sourceTree = "<group>"; };
 		3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculator.swift; sourceTree = "<group>"; };
-		4554FA935AAD65AA1B456E9C /* AddHabitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddHabitView.swift; sourceTree = "<group>"; };
 		4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRow.swift; sourceTree = "<group>"; };
 		646B31C2134764AD6C415712 /* Tohum.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tohum.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		72A39751EC3FD95A65563E8A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		77073509987260A4AD212DF1 /* TohumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TohumApp.swift; sourceTree = "<group>"; };
+		7C5A7ACB18FC9842C0E3E226 /* HabitFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitFormView.swift; sourceTree = "<group>"; };
 		81A1EEF4BED8457402F58488 /* TohumTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TohumTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		93C6D67E73101EDA42BD2D8A /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		958DAEA73D54530BDB411153 /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		B8F813D0E2915B0AFC2FCAF6 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
 		E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculatorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -44,6 +49,7 @@
 		0DFAAD7DF5FAC8634B2C2471 /* TohumTests */ = {
 			isa = PBXGroup;
 			children = (
+				165BA7667C955EB40D3C27BB /* ReminderSchedulerTests.swift */,
 				E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */,
 			);
 			path = TohumTests;
@@ -52,6 +58,7 @@
 		13878F65EBD4C05D49C3A527 = {
 			isa = PBXGroup;
 			children = (
+				87ED96925BEC2E30F5657BDE /* Config */,
 				E21B3D73C8E6DCFDD2FABA35 /* Tohum */,
 				0DFAAD7DF5FAC8634B2C2471 /* TohumTests */,
 				99B1BF4225B1DE67884EB720 /* Products */,
@@ -61,7 +68,7 @@
 		2ECAC8BFA1236F3F5E905738 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				4554FA935AAD65AA1B456E9C /* AddHabitView.swift */,
+				7C5A7ACB18FC9842C0E3E226 /* HabitFormView.swift */,
 				4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */,
 				111C700E97DFEA5CC4CA5D3B /* TodayView.swift */,
 			);
@@ -79,9 +86,18 @@
 		4441B25E929D951507C4A576 /* Logic */ = {
 			isa = PBXGroup;
 			children = (
+				B8F813D0E2915B0AFC2FCAF6 /* ReminderScheduler.swift */,
 				3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */,
 			);
 			path = Logic;
+			sourceTree = "<group>";
+		};
+		87ED96925BEC2E30F5657BDE /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				93C6D67E73101EDA42BD2D8A /* Base.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		99B1BF4225B1DE67884EB720 /* Products */ = {
@@ -153,6 +169,12 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					22B7E5C844DA99A69C3024F4 = {
+						ProvisioningStyle = Automatic;
+					};
+					828C65AF98713BC3692253B0 = {
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = 601297FB0F1FD8CE910967C5 /* Build configuration list for PBXProject "Tohum" */;
@@ -192,6 +214,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				67C32A37803DB5163E9204A3 /* ReminderSchedulerTests.swift in Sources */,
 				1C38DBB6EA21A42151BD02B1 /* StreakCalculatorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -200,9 +223,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C1E488B066B1BE2EB71E8075 /* AddHabitView.swift in Sources */,
 				7F095E69C3531A83AFC64742 /* Habit.swift in Sources */,
+				D4818D7295B4EB28A50DE534 /* HabitFormView.swift in Sources */,
 				93A9A7DE9E00B62CF88870C3 /* HabitRow.swift in Sources */,
+				77430AA064D79A1D8EFA3996 /* ReminderScheduler.swift in Sources */,
 				5D248EA166EF21A8A8D85031 /* StreakCalculator.swift in Sources */,
 				0D159243A462D715462D79FF /* TodayView.swift in Sources */,
 				900B567FC50113C7964D1F28 /* TohumApp.swift in Sources */,
@@ -222,6 +246,7 @@
 /* Begin XCBuildConfiguration section */
 		1CD262B50629D948BB8446AF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 93C6D67E73101EDA42BD2D8A /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -253,6 +278,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
@@ -323,6 +349,7 @@
 		};
 		7074CADCC2AE6F0802113312 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 93C6D67E73101EDA42BD2D8A /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -354,6 +381,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";

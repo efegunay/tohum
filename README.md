@@ -4,13 +4,16 @@
 
 ## Durum
 
-Faz 0: uygulama iskeleti ve veri modeli. Şu an alışkanlık ekleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilirsin.
+Faz 1 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilirsin.
 
 ## Çalıştırma
 
 1. [XcodeGen](https://github.com/yonaskolb/XcodeGen) kur: `brew install xcodegen`
 2. Depo klasöründe `xcodegen generate` çalıştır.
 3. `Tohum.xcodeproj` dosyasını Xcode'da aç, bir simülatör ya da kendi iPhone'unu seç ve çalıştır (⌘R).
+
+Gerçek bir iPhone'da çalıştırmak için `Config/Local.xcconfig.example` dosyasını `Config/Local.xcconfig` adıyla kopyala ve içine kendi Apple Team ID'ni yaz, sonra `xcodegen generate` komutunu yeniden çalıştır.
+`Local.xcconfig` depoya girmez; simülatör için bu adım gerekmez.
 
 Gereken: Xcode 16 ya da üstü, iOS 18 ya da üstü.
 
