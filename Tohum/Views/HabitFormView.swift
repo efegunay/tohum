@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import WidgetKit
 
 /// Hem yeni alışkanlık eklemek hem de var olanı düzenlemek için tek form.
 struct HabitFormView: View {
@@ -100,6 +101,8 @@ struct HabitFormView: View {
             target.reminderMinute = nil
         }
         ReminderScheduler.sync(target)
+        try? context.save()
+        WidgetCenter.shared.reloadAllTimelines()
 
         if reminderOn && !allowed {
             showingDeniedAlert = true

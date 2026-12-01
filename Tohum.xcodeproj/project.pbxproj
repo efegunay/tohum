@@ -8,15 +8,29 @@
 
 /* Begin PBXBuildFile section */
 		0D159243A462D715462D79FF /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111C700E97DFEA5CC4CA5D3B /* TodayView.swift */; };
+		1446413EEA639C01A5B78BFD /* TohumWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F509F048A995AC42242F246 /* TohumWidgetsBundle.swift */; };
 		1C38DBB6EA21A42151BD02B1 /* StreakCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */; };
-		5D248EA166EF21A8A8D85031 /* StreakCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */; };
+		39BC60C71A95EDF6BB522BA1 /* HabitActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539BA489564624215D27D5DE /* HabitActions.swift */; };
+		41F8CC843ACC61271F2FFFEF /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E1AB21FCD4873CE3E29550 /* SharedStore.swift */; };
+		44766BC93F49C32504D69F22 /* StreakCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6542B2B05C0FE162393FDEA /* StreakCalculator.swift */; };
+		4E712621D5A4D90652E7BF21 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014D2E42CEF68764805556F3 /* Habit.swift */; };
 		67C32A37803DB5163E9204A3 /* ReminderSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165BA7667C955EB40D3C27BB /* ReminderSchedulerTests.swift */; };
 		77430AA064D79A1D8EFA3996 /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8F813D0E2915B0AFC2FCAF6 /* ReminderScheduler.swift */; };
-		7F095E69C3531A83AFC64742 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 958DAEA73D54530BDB411153 /* Habit.swift */; };
+		8A88B8F19CF584EB8F73222B /* HabitActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E84F7BCFF45CFB2834DAAD4 /* HabitActionsTests.swift */; };
 		900B567FC50113C7964D1F28 /* TohumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77073509987260A4AD212DF1 /* TohumApp.swift */; };
 		93A9A7DE9E00B62CF88870C3 /* HabitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */; };
-		BB5FBBC16F0A4D688794F7EA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 72A39751EC3FD95A65563E8A /* Localizable.xcstrings */; };
+		93AE4B03A7E85FBF72EE16B9 /* HabitActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539BA489564624215D27D5DE /* HabitActions.swift */; };
+		974E0FDE42F288EFEFD302E1 /* TodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0A716B57167CBED41A3428 /* TodayWidget.swift */; };
+		9B8A548D74F56A95AD1CE963 /* ToggleHabitIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB736375EC94143AB548CFF /* ToggleHabitIntent.swift */; };
+		A2176777D7A1532111CA7524 /* TohumWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 31994284B422CB22BD120D5B /* TohumWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A72B3642D321FDD31F3ADB5A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E8AAF5DDA5133499BA6EA8DA /* Localizable.xcstrings */; };
+		B630FA8C0F9429CB680691D6 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014D2E42CEF68764805556F3 /* Habit.swift */; };
+		C941A686D531D52248FF0EDA /* StreakCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6542B2B05C0FE162393FDEA /* StreakCalculator.swift */; };
 		D4818D7295B4EB28A50DE534 /* HabitFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5A7ACB18FC9842C0E3E226 /* HabitFormView.swift */; };
+		E43868372453EF41BDE233DA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E8AAF5DDA5133499BA6EA8DA /* Localizable.xcstrings */; };
+		F0143C82125E8452C9D8B58C /* ToggleHabitIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB736375EC94143AB548CFF /* ToggleHabitIntent.swift */; };
+		F5CC352F105272894E3990D7 /* LegacyStoreMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5254A48969E0B497A0FACD58 /* LegacyStoreMigration.swift */; };
+		F71FD374AD62E006CCDFC185 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E1AB21FCD4873CE3E29550 /* SharedStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -27,28 +41,61 @@
 			remoteGlobalIDString = 22B7E5C844DA99A69C3024F4;
 			remoteInfo = Tohum;
 		};
+		84728AC309D5C8FB78C6AF03 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F55F5E435AD4105DBF1D3A8C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 334869AAC37FDF4BE1B3D222;
+			remoteInfo = TohumWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		99B665B4D074691B28A188CF /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A2176777D7A1532111CA7524 /* TohumWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		014D2E42CEF68764805556F3 /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
 		111C700E97DFEA5CC4CA5D3B /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		165BA7667C955EB40D3C27BB /* ReminderSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSchedulerTests.swift; sourceTree = "<group>"; };
-		3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculator.swift; sourceTree = "<group>"; };
+		31994284B422CB22BD120D5B /* TohumWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TohumWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRow.swift; sourceTree = "<group>"; };
+		5254A48969E0B497A0FACD58 /* LegacyStoreMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyStoreMigration.swift; sourceTree = "<group>"; };
+		539BA489564624215D27D5DE /* HabitActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitActions.swift; sourceTree = "<group>"; };
+		5FB736375EC94143AB548CFF /* ToggleHabitIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleHabitIntent.swift; sourceTree = "<group>"; };
 		646B31C2134764AD6C415712 /* Tohum.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tohum.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		72A39751EC3FD95A65563E8A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		6604F52B86E583F2E6E40241 /* Tohum.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tohum.entitlements; sourceTree = "<group>"; };
+		6BB8088218EBC94812236E14 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6E84F7BCFF45CFB2834DAAD4 /* HabitActionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitActionsTests.swift; sourceTree = "<group>"; };
 		77073509987260A4AD212DF1 /* TohumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TohumApp.swift; sourceTree = "<group>"; };
 		7C5A7ACB18FC9842C0E3E226 /* HabitFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitFormView.swift; sourceTree = "<group>"; };
+		7D0A716B57167CBED41A3428 /* TodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayWidget.swift; sourceTree = "<group>"; };
+		7F509F048A995AC42242F246 /* TohumWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TohumWidgetsBundle.swift; sourceTree = "<group>"; };
 		81A1EEF4BED8457402F58488 /* TohumTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TohumTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		93C6D67E73101EDA42BD2D8A /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
-		958DAEA73D54530BDB411153 /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
 		B8F813D0E2915B0AFC2FCAF6 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
+		CFD563402CE56CB848320555 /* TohumWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TohumWidgets.entitlements; sourceTree = "<group>"; };
+		D6542B2B05C0FE162393FDEA /* StreakCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculator.swift; sourceTree = "<group>"; };
+		D9E1AB21FCD4873CE3E29550 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
 		E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculatorTests.swift; sourceTree = "<group>"; };
+		E8AAF5DDA5133499BA6EA8DA /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		0DFAAD7DF5FAC8634B2C2471 /* TohumTests */ = {
 			isa = PBXGroup;
 			children = (
+				6E84F7BCFF45CFB2834DAAD4 /* HabitActionsTests.swift */,
 				165BA7667C955EB40D3C27BB /* ReminderSchedulerTests.swift */,
 				E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */,
 			);
@@ -59,8 +106,10 @@
 			isa = PBXGroup;
 			children = (
 				87ED96925BEC2E30F5657BDE /* Config */,
+				48B98E2D011CF96EC1B8A944 /* Shared */,
 				E21B3D73C8E6DCFDD2FABA35 /* Tohum */,
 				0DFAAD7DF5FAC8634B2C2471 /* TohumTests */,
+				A1F1535C89EAFF2A7D345CF1 /* TohumWidgets */,
 				99B1BF4225B1DE67884EB720 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -75,21 +124,26 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		337779EA4DE7A596D7E19F7B /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				958DAEA73D54530BDB411153 /* Habit.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
 		4441B25E929D951507C4A576 /* Logic */ = {
 			isa = PBXGroup;
 			children = (
+				5254A48969E0B497A0FACD58 /* LegacyStoreMigration.swift */,
 				B8F813D0E2915B0AFC2FCAF6 /* ReminderScheduler.swift */,
-				3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */,
 			);
 			path = Logic;
+			sourceTree = "<group>";
+		};
+		48B98E2D011CF96EC1B8A944 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				014D2E42CEF68764805556F3 /* Habit.swift */,
+				539BA489564624215D27D5DE /* HabitActions.swift */,
+				E8AAF5DDA5133499BA6EA8DA /* Localizable.xcstrings */,
+				D9E1AB21FCD4873CE3E29550 /* SharedStore.swift */,
+				D6542B2B05C0FE162393FDEA /* StreakCalculator.swift */,
+				5FB736375EC94143AB548CFF /* ToggleHabitIntent.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		87ED96925BEC2E30F5657BDE /* Config */ = {
@@ -105,17 +159,28 @@
 			children = (
 				646B31C2134764AD6C415712 /* Tohum.app */,
 				81A1EEF4BED8457402F58488 /* TohumTests.xctest */,
+				31994284B422CB22BD120D5B /* TohumWidgets.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A1F1535C89EAFF2A7D345CF1 /* TohumWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				6BB8088218EBC94812236E14 /* Info.plist */,
+				7D0A716B57167CBED41A3428 /* TodayWidget.swift */,
+				CFD563402CE56CB848320555 /* TohumWidgets.entitlements */,
+				7F509F048A995AC42242F246 /* TohumWidgetsBundle.swift */,
+			);
+			path = TohumWidgets;
 			sourceTree = "<group>";
 		};
 		E21B3D73C8E6DCFDD2FABA35 /* Tohum */ = {
 			isa = PBXGroup;
 			children = (
-				72A39751EC3FD95A65563E8A /* Localizable.xcstrings */,
+				6604F52B86E583F2E6E40241 /* Tohum.entitlements */,
 				77073509987260A4AD212DF1 /* TohumApp.swift */,
 				4441B25E929D951507C4A576 /* Logic */,
-				337779EA4DE7A596D7E19F7B /* Models */,
 				2ECAC8BFA1236F3F5E905738 /* Views */,
 			);
 			path = Tohum;
@@ -130,10 +195,12 @@
 			buildPhases = (
 				A421E4E0AA7FE8723D4D4853 /* Sources */,
 				4394F026930FE4B858CEEE2A /* Resources */,
+				99B665B4D074691B28A188CF /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C33B952200945FF26DA29C78 /* PBXTargetDependency */,
 			);
 			name = Tohum;
 			packageProductDependencies = (
@@ -141,6 +208,24 @@
 			productName = Tohum;
 			productReference = 646B31C2134764AD6C415712 /* Tohum.app */;
 			productType = "com.apple.product-type.application";
+		};
+		334869AAC37FDF4BE1B3D222 /* TohumWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 18AE3946580AAA3B7FD96872 /* Build configuration list for PBXNativeTarget "TohumWidgets" */;
+			buildPhases = (
+				AE41B6CE7408BB6B3A9FE005 /* Sources */,
+				F6DAEFE5933A72D23586902F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TohumWidgets;
+			packageProductDependencies = (
+			);
+			productName = TohumWidgets;
+			productReference = 31994284B422CB22BD120D5B /* TohumWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		828C65AF98713BC3692253B0 /* TohumTests */ = {
 			isa = PBXNativeTarget;
@@ -172,6 +257,9 @@
 					22B7E5C844DA99A69C3024F4 = {
 						ProvisioningStyle = Automatic;
 					};
+					334869AAC37FDF4BE1B3D222 = {
+						ProvisioningStyle = Automatic;
+					};
 					828C65AF98713BC3692253B0 = {
 						ProvisioningStyle = Automatic;
 					};
@@ -193,6 +281,7 @@
 			projectRoot = "";
 			targets = (
 				22B7E5C844DA99A69C3024F4 /* Tohum */,
+				334869AAC37FDF4BE1B3D222 /* TohumWidgets */,
 				828C65AF98713BC3692253B0 /* TohumTests */,
 			);
 		};
@@ -203,7 +292,15 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BB5FBBC16F0A4D688794F7EA /* Localizable.xcstrings in Resources */,
+				A72B3642D321FDD31F3ADB5A /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6DAEFE5933A72D23586902F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E43868372453EF41BDE233DA /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -214,6 +311,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8A88B8F19CF584EB8F73222B /* HabitActionsTests.swift in Sources */,
 				67C32A37803DB5163E9204A3 /* ReminderSchedulerTests.swift in Sources */,
 				1C38DBB6EA21A42151BD02B1 /* StreakCalculatorTests.swift in Sources */,
 			);
@@ -223,19 +321,42 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7F095E69C3531A83AFC64742 /* Habit.swift in Sources */,
+				B630FA8C0F9429CB680691D6 /* Habit.swift in Sources */,
+				93AE4B03A7E85FBF72EE16B9 /* HabitActions.swift in Sources */,
 				D4818D7295B4EB28A50DE534 /* HabitFormView.swift in Sources */,
 				93A9A7DE9E00B62CF88870C3 /* HabitRow.swift in Sources */,
+				F5CC352F105272894E3990D7 /* LegacyStoreMigration.swift in Sources */,
 				77430AA064D79A1D8EFA3996 /* ReminderScheduler.swift in Sources */,
-				5D248EA166EF21A8A8D85031 /* StreakCalculator.swift in Sources */,
+				41F8CC843ACC61271F2FFFEF /* SharedStore.swift in Sources */,
+				44766BC93F49C32504D69F22 /* StreakCalculator.swift in Sources */,
 				0D159243A462D715462D79FF /* TodayView.swift in Sources */,
+				F0143C82125E8452C9D8B58C /* ToggleHabitIntent.swift in Sources */,
 				900B567FC50113C7964D1F28 /* TohumApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE41B6CE7408BB6B3A9FE005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E712621D5A4D90652E7BF21 /* Habit.swift in Sources */,
+				39BC60C71A95EDF6BB522BA1 /* HabitActions.swift in Sources */,
+				F71FD374AD62E006CCDFC185 /* SharedStore.swift in Sources */,
+				C941A686D531D52248FF0EDA /* StreakCalculator.swift in Sources */,
+				974E0FDE42F288EFEFD302E1 /* TodayWidget.swift in Sources */,
+				9B8A548D74F56A95AD1CE963 /* ToggleHabitIntent.swift in Sources */,
+				1446413EEA639C01A5B78BFD /* TohumWidgetsBundle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		C33B952200945FF26DA29C78 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 334869AAC37FDF4BE1B3D222 /* TohumWidgets */;
+			targetProxy = 84728AC309D5C8FB78C6AF03 /* PBXContainerItemProxy */;
+		};
 		E9875A37E7E3AFB0AD0A1673 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 22B7E5C844DA99A69C3024F4 /* Tohum */;
@@ -315,6 +436,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Tohum/Tohum.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Tohum;
@@ -325,6 +447,22 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5513BD51C044182FD914DFA0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TohumWidgets/TohumWidgets.entitlements;
+				INFOPLIST_FILE = TohumWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum.widgets;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -424,10 +562,27 @@
 			};
 			name = Debug;
 		};
+		92C2B708A14C59423DBCE73A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TohumWidgets/TohumWidgets.entitlements;
+				INFOPLIST_FILE = TohumWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum.widgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		B86B19F18A9DF139D25113A3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Tohum/Tohum.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Tohum;
@@ -446,6 +601,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		18AE3946580AAA3B7FD96872 /* Build configuration list for PBXNativeTarget "TohumWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5513BD51C044182FD914DFA0 /* Debug */,
+				92C2B708A14C59423DBCE73A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		601297FB0F1FD8CE910967C5 /* Build configuration list for PBXProject "Tohum" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

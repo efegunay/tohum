@@ -1,12 +1,16 @@
 import SwiftUI
 import SwiftData
+import WidgetKit
 
 struct TodayView: View {
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
     @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder)
     private var habits: [Habit]
     @State private var showingAdd = false
     @State private var editing: Habit?
+    /// Widget'tan yapılan işaretlerin uygulama öne gelince görünmesi için listeyi yeniler.
+    @State private var refreshToken = UUID()
 
     var body: some View {
         NavigationStack {
@@ -31,9 +35,13 @@ struct TodayView: View {
                         }
                         .onDelete(perform: delete)
                     }
+                    .id(refreshToken)
                 }
             }
             .navigationTitle("Bugün")
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { refreshToken = UUID() }
+            }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Alışkanlık ekle", systemImage: "plus") { showingAdd = true }
@@ -53,10 +61,12 @@ struct TodayView: View {
             ReminderScheduler.cancel(habitID: habits[index].id)
             context.delete(habits[index])
         }
+        try? context.save()
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
 
 #Preview {
     TodayView()
-        .modelContainer(for: [Habit.self, HabitLog.self, JournalEntry.self], inMemory: true)
+        .modelContainer(try! SharedStore.inMemoryContainer())
 }

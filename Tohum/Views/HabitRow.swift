@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import WidgetKit
 
 struct HabitRow: View {
     @Environment(\.modelContext) private var context
@@ -62,10 +63,7 @@ struct HabitRow: View {
     }
 
     private func toggle() {
-        if let log = todayLog {
-            context.delete(log)
-        } else {
-            context.insert(HabitLog(habit: habit, day: Date()))
-        }
+        HabitActions.toggleToday(habit, in: context)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }

@@ -19,8 +19,9 @@ Gereken: Xcode 16 ya da üstü, iOS 18 ya da üstü.
 
 ## Yapı
 
-- `Tohum/Models`: SwiftData modelleri (Habit, HabitLog, JournalEntry). iCloud senkronuna uygun yazıldı.
-- `Tohum/Logic`: seri hesabı. Seri saklanmaz, kayıtlardan hesaplanır.
+- `Shared`: uygulama ve widget ortak kodu. SwiftData modelleri, ortak veritabanı, seri hesabı, widget düğmesinin işlemi.
+- `Tohum/Logic`: hatırlatıcılar.
+- `TohumWidgets`: ana ekran ve kilit ekranı widget'ları.
 - `Tohum/Views`: SwiftUI ekranları.
 - `TohumTests`: birim testleri.
 

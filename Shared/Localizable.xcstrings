@@ -211,6 +211,86 @@
           }
         }
       }
+    },
+    "Alışkanlığı işaretle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toggle habit"
+          }
+        }
+      }
+    },
+    "Alışkanlık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habit"
+          }
+        }
+      }
+    },
+    "Bugünkü alışkanlıklar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's habits"
+          }
+        }
+      }
+    },
+    "Alışkanlıklarını gör ve dokunarak işaretle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See your habits and tap to check them off."
+          }
+        }
+      }
+    },
+    "%lld/%lld alışkanlık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld habits"
+          }
+        }
+      }
+    },
+    "%lld/%lld tamamlandı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld done"
+          }
+        }
+      }
+    },
+    "Uygulamadan alışkanlık ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a habit in the app"
+          }
+        }
+      }
+    },
+    "Hepsi tamam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All done"
+          }
+        }
+      }
     }
   }
 }

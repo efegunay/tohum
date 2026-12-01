@@ -19,7 +19,13 @@ targets:
   Tohum:
     type: application
     platform: iOS
-    sources: [Tohum]
+    sources: [Tohum, Shared]
+    dependencies:
+      - target: TohumWidgets
+    entitlements:
+      path: Tohum/Tohum.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.efegunay.tohum]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum
@@ -27,6 +33,26 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Tohum
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+  TohumWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [TohumWidgets, Shared]
+    entitlements:
+      path: TohumWidgets/TohumWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.efegunay.tohum]
+    info:
+      path: TohumWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Tohum
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum.widgets
         TARGETED_DEVICE_FAMILY: "1"
   TohumTests:
     type: bundle.unit-test
