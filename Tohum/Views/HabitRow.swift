@@ -1,0 +1,63 @@
+import SwiftUI
+import SwiftData
+
+struct HabitRow: View {
+    @Environment(\.modelContext) private var context
+    let habit: Habit
+
+    private var completedDays: Set<Date> {
+        Set((habit.logs ?? []).map(\.day))
+    }
+
+    private var todayLog: HabitLog? {
+        let today = Calendar.current.startOfDay(for: Date())
+        return (habit.logs ?? []).first { $0.day == today }
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: habit.icon)
+                .font(.title3)
+                .frame(width: 32)
+                .foregroundStyle(.green)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(habit.name)
+                    .font(.headline)
+                HStack(spacing: 4) {
+                    ForEach(Array(StreakCalculator.lastSevenDays(completedDays: completedDays).enumerated()), id: \.offset) { _, done in
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(done ? Color.green : Color.secondary.opacity(0.2))
+                            .frame(width: 10, height: 10)
+                    }
+                    let streak = StreakCalculator.currentStreak(completedDays: completedDays)
+                    if streak > 0 {
+                        Label("\(streak)", systemImage: "flame.fill")
+                            .font(.caption)
+                            .foregroundStyle(.orange)
+                            .padding(.leading, 6)
+                    }
+                }
+            }
+
+            Spacer()
+
+            Button(action: toggle) {
+                Image(systemName: todayLog == nil ? "circle" : "checkmark.circle.fill")
+                    .font(.title2)
+                    .foregroundStyle(todayLog == nil ? Color.secondary : Color.green)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(todayLog == nil ? Text("Tamamlandı olarak işaretle") : Text("İşareti kaldır"))
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func toggle() {
+        if let log = todayLog {
+            context.delete(log)
+        } else {
+            context.insert(HabitLog(habit: habit, day: Date()))
+        }
+    }
+}

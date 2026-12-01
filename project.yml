@@ -1,0 +1,42 @@
+# Xcode projesi bu dosyadan XcodeGen ile üretilir: `xcodegen generate`
+name: Tohum
+options:
+  bundleIdPrefix: com.efegunay
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: tr
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Tohum:
+    type: application
+    platform: iOS
+    sources: [Tohum]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Tohum
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+  TohumTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TohumTests]
+    dependencies:
+      - target: Tohum
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Tohum:
+    build:
+      targets:
+        Tohum: all
+    test:
+      targets: [TohumTests]
