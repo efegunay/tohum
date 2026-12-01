@@ -1551,6 +1551,166 @@
           }
         }
       }
+    },
+    "Bu hafta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week"
+          }
+        }
+      }
+    },
+    "İçgörüler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insights"
+          }
+        }
+      }
+    },
+    "Tamamlama": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completion"
+          }
+        }
+      }
+    },
+    "İşaret": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check-ins"
+          }
+        }
+      }
+    },
+    "Odak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus"
+          }
+        }
+      }
+    },
+    "İçgörüler için birkaç günlük veri gerekiyor. Alışkanlıklarını işaretlemeye devam et, burası kendiliğinden dolacak.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insights need a few days of data. Keep checking off your habits and this will fill in on its own."
+          }
+        }
+      }
+    },
+    "Son 30 günün verisinden telefonunda hesaplanır. Bunlar birer ilişkidir, kesin neden değildir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculated on your phone from the last 30 days. These are correlations, not proven causes."
+          }
+        }
+      }
+    },
+    "En iyi günün: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your best day: %@"
+          }
+        }
+      }
+    },
+    "Ortalama uyku: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average sleep: %@"
+          }
+        }
+      }
+    },
+    "Günlük ortalama: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily average: %@"
+          }
+        }
+      }
+    },
+    "En az %@ uyuduğun günlerde alışkanlıklarının %@ kadarını tamamlıyorsun, diğer günlerde %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On days you sleep at least %1$@ you complete %2$@ of your habits, versus %3$@ on other days."
+          }
+        }
+      }
+    },
+    "En az %@ attığın günlerde alışkanlıklarının %@ kadarını tamamlıyorsun, diğer günlerde %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On days you take at least %1$@ you complete %2$@ of your habits, versus %3$@ on other days."
+          }
+        }
+      }
+    },
+    "%@ en az %@ olan günlerde alışkanlıklarının %@ kadarını tamamlıyorsun, diğer günlerde %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On days with %1$@ of at least %2$@ you complete %3$@ of your habits, versus %4$@ on other days."
+          }
+        }
+      }
+    },
+    "%lld gün ile %lld gün karşılaştırıldı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compared %1$lld days with %2$lld days."
+          }
+        }
+      }
+    },
+    "Sağlık içgörüleri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health insights"
+          }
+        }
+      }
+    },
+    "Açarsan İstatistik ekranında uyku, adım ve egzersiz verilerinle alışkanlıkların arasındaki ilişkiyi görürsün. Hesap telefonunda yapılır; bu veriler AI'a ya da başka bir yere gönderilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on, the Statistics screen shows how your sleep, steps and exercise relate to your habits. It is calculated on your phone; this data is never sent to an AI or anywhere else."
+          }
+        }
+      }
     }
   }
 }

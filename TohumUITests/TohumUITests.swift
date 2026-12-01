@@ -311,6 +311,54 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
     }
 
+    func testWeeklySummaryAndHealthInsights() {
+        app.terminate()
+        app.launchArguments.append("-uiTestingHealth")
+        app.launch()
+
+        addHabit("Kitap oku")
+        app.buttons["Tamamlandı olarak işaretle"].tap()
+
+        // İçgörüler kapalıyken yalnızca haftalık özet görünür.
+        app.tabBars.buttons["İstatistik"].tap()
+        XCTAssertTrue(app.staticTexts["Bu hafta"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Tamamlama"].exists)
+        XCTAssertTrue(app.staticTexts["En iyi günün: \(Date().formatted(.dateTime.weekday(.wide).locale(Locale(identifier: "tr_TR"))))"].exists)
+        XCTAssertFalse(app.staticTexts["İçgörüler"].exists, "İçgörüler varsayılan olarak kapalı olmalı")
+        XCTAssertFalse(app.staticTexts["Ortalama uyku: 7,5 saat"].exists)
+        attachScreenshot("haftalik-ozet")
+
+        setHealthInsights(on: true)
+        // Ayar kalıcıdır; diğer testleri etkilemesin diye sonunda kapatılır.
+        addTeardownBlock { [self] in setHealthInsights(on: false) }
+
+        app.tabBars.buttons["İstatistik"].tap()
+        XCTAssertTrue(app.staticTexts["İçgörüler"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["insightsEmpty"].exists, "Bir günlük veriyle içgörü cümlesi kurulmamalı")
+        XCTAssertTrue(app.staticTexts["Ortalama uyku: 7,5 saat"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Günlük ortalama: 9.000 adım"].exists)
+        attachScreenshot("icgoruler")
+    }
+
+    /// Bugün ekranındaki Sağlık ayarlarından "Sağlık içgörüleri" anahtarını istenen duruma getirir.
+    private func setHealthInsights(on: Bool) {
+        app.tabBars.buttons["Bugün"].tap()
+        app.buttons["Sağlık ayarları"].tap()
+        let toggle = app.switches["healthInsights"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        let wanted = on ? "1" : "0"
+        if toggle.value as? String != wanted {
+            toggle.tap()
+            if toggle.value as? String != wanted {
+                // Satırın ortasına dokunmak anahtarı çevirmediyse doğrudan anahtara dokun.
+                toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+            }
+        }
+        XCTAssertEqual(toggle.value as? String, wanted)
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
+    }
+
     /// Sağlık verisine bağlı bir alışkanlık ekler. `expecting`: seçimden sonra formda görünmesi gereken alanın kimliği.
     private func addHealthHabit(named name: String, metric: String, expecting identifier: String = "healthTarget") {
         app.buttons["Alışkanlık ekle"].tap()

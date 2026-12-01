@@ -6,6 +6,7 @@ struct HealthSettingsView: View {
     @AppStorage(HealthWriter.focusKey) private var writesFocus = false
     @AppStorage(HealthWriter.moodKey) private var writesMood = false
     @AppStorage(HealthGoalNotifier.defaultsKey) private var goalNotifications = false
+    @AppStorage(HealthInsights.defaultsKey) private var insights = false
     @State private var showingDenied = false
 
     var body: some View {
@@ -20,6 +21,12 @@ struct HealthSettingsView: View {
                     Text("Sağlık'a yaz")
                 } footer: {
                     Text("Açarsan Tohum, biten odak oturumlarını farkındalık dakikası olarak, günlükte seçtiğin ruh halini de Ruh Hali kaydı olarak Sağlık uygulamasına yazar. Başka hiçbir şey yazmaz, yalnızca kendi yazdığı kayıtları değiştirir ve verilerin telefonundan dışarı gönderilmez.")
+                }
+                Section {
+                    Toggle("Sağlık içgörüleri", isOn: $insights)
+                        .accessibilityIdentifier("healthInsights")
+                } footer: {
+                    Text("Açarsan İstatistik ekranında uyku, adım ve egzersiz verilerinle alışkanlıkların arasındaki ilişkiyi görürsün. Hesap telefonunda yapılır; bu veriler AI'a ya da başka bir yere gönderilmez.")
                 }
                 Section {
                     Toggle("Hedefe ulaşınca bildir", isOn: $goalNotifications)
@@ -51,6 +58,10 @@ struct HealthSettingsView: View {
                         showingDenied = true
                     }
                 }
+            }
+            .onChange(of: insights) { _, on in
+                guard on else { return }
+                Task { _ = await HealthSync.reader.requestAccess(to: HealthInsights.metrics) }
             }
             .onChange(of: goalNotifications) { _, on in
                 guard on else { return }

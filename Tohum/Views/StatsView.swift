@@ -19,6 +19,7 @@ struct StatsView: View {
                         Section {
                             SummaryRow(habits: habits)
                         }
+                        WeeklyInsightsSections(habits: habits)
                         ForEach(habits) { habit in
                             Section {
                                 HabitStatsCard(habit: habit, stats: HabitStats(habit: habit))

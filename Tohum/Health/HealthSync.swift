@@ -92,17 +92,7 @@ struct HealthKitReader: HealthReading {
     private func lastNight(now: Date) async -> SleepMath.Night? {
         let window = SleepMath.window(for: now)
         guard let found = await samples(of: HKCategoryType(.sleepAnalysis), from: window.start, to: min(window.end, now)) else { return nil }
-        let asleepValues = Set(HKCategoryValueSleepAnalysis.allAsleepValues.map(\.rawValue))
-        let intervals: [SleepMath.Interval] = found.compactMap { sample in
-            guard let category = sample as? HKCategorySample else { return nil }
-            if asleepValues.contains(category.value) {
-                return SleepMath.Interval(start: sample.startDate, end: sample.endDate, asleep: true)
-            }
-            if category.value == HKCategoryValueSleepAnalysis.inBed.rawValue {
-                return SleepMath.Interval(start: sample.startDate, end: sample.endDate, asleep: false)
-            }
-            return nil // uyanık geçen süre sayılmaz
-        }
+        let intervals = SleepMath.intervals(from: found)
         return SleepMath.night(from: intervals, in: window)
     }
 

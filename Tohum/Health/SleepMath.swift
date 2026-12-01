@@ -1,4 +1,5 @@
 import Foundation
+import HealthKit
 
 /// Sağlık'taki uyku kayıtlarından "dün gece" özetini çıkarır.
 ///
@@ -62,5 +63,20 @@ enum SleepMath {
         let blocks = merged(clipped.map(\.interval), gap: 3600)
         guard let main = blocks.max(by: { $0.duration < $1.duration }) else { return nil }
         return Night(hours: seconds / 3600, bedtime: main.start)
+    }
+
+    /// Sağlık'taki uyku kayıtlarını hesapta kullanılan aralıklara çevirir. Uyanık geçen süre sayılmaz.
+    static func intervals(from samples: [HKSample]) -> [Interval] {
+        let asleepValues = Set(HKCategoryValueSleepAnalysis.allAsleepValues.map(\.rawValue))
+        return samples.compactMap { sample in
+            guard let category = sample as? HKCategorySample else { return nil }
+            if asleepValues.contains(category.value) {
+                return Interval(start: sample.startDate, end: sample.endDate, asleep: true)
+            }
+            if category.value == HKCategoryValueSleepAnalysis.inBed.rawValue {
+                return Interval(start: sample.startDate, end: sample.endDate, asleep: false)
+            }
+            return nil
+        }
     }
 }
