@@ -391,6 +391,216 @@
           }
         }
       }
+    },
+    "Günlük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        }
+      }
+    },
+    "Bugünü yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write today"
+          }
+        }
+      }
+    },
+    "Önceki günler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous days"
+          }
+        }
+      }
+    },
+    "Bugün nasılsın?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How are you today?"
+          }
+        }
+      }
+    },
+    "Günlük yazısı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal text"
+          }
+        }
+      }
+    },
+    "Bitti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Harika": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Great"
+          }
+        }
+      }
+    },
+    "İyi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay"
+          }
+        }
+      }
+    },
+    "Keyifsiz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        }
+      }
+    },
+    "Kötü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bad"
+          }
+        }
+      }
+    },
+    "Bugün seni en çok ne mutlu etti?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What made you happiest today?"
+          }
+        }
+      }
+    },
+    "Bugün neyi iyi yaptın?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did you do well today?"
+          }
+        }
+      }
+    },
+    "Bugün seni ne zorladı, nasıl başa çıktın?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What challenged you today, and how did you handle it?"
+          }
+        }
+      }
+    },
+    "Bugün kime ya da neye minnettarsın?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who or what are you grateful for today?"
+          }
+        }
+      }
+    },
+    "Yarın için tek bir önceliğin olsa ne olurdu?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you had one priority for tomorrow, what would it be?"
+          }
+        }
+      }
+    },
+    "Bugün kendin hakkında ne fark ettin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did you notice about yourself today?"
+          }
+        }
+      }
+    },
+    "Bugün enerjini ne yükseltti, ne düşürdü?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What raised your energy today, and what drained it?"
+          }
+        }
+      }
+    },
+    "Bugünü tek cümleyle anlatsan ne derdin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How would you describe today in one sentence?"
+          }
+        }
+      }
+    },
+    "Alışkanlıkların bugün sana nasıl hissettirdi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How did your habits make you feel today?"
+          }
+        }
+      }
+    },
+    "Bugün ertelediğin bir şey var mı? Neden?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Did you put something off today? Why?"
+          }
+        }
+      }
     }
   }
 }

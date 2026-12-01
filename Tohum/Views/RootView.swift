@@ -6,6 +6,9 @@ struct RootView: View {
             Tab("Bugün", systemImage: "checkmark.circle") {
                 TodayView()
             }
+            Tab("Günlük", systemImage: "book") {
+                JournalView()
+            }
             Tab("İstatistik", systemImage: "chart.bar") {
                 StatsView()
             }

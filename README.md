@@ -4,7 +4,7 @@
 
 ## Durum
 
-Faz 1 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilir, ana ekran ve kilit ekranı widget'larını kullanabilir, istatistiklerini görebilirsin. Veriler aynı iCloud hesabındaki cihazlar arasında eşitlenir.
+Faz 2 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilir, ana ekran ve kilit ekranı widget'larını kullanabilir, istatistiklerini görebilir, günün sorusu ve ruh haliyle günlük tutabilirsin. Veriler aynı iCloud hesabındaki cihazlar arasında eşitlenir.
 
 ## Çalıştırma
 
@@ -22,7 +22,7 @@ Gereken: Xcode 16 ya da üstü, iOS 18 ya da üstü.
 ## Yapı
 
 - `Shared`: uygulama ve widget ortak kodu. SwiftData modelleri, ortak veritabanı, seri hesabı, widget düğmesinin işlemi.
-- `Tohum/Logic`: hatırlatıcılar, iCloud'dan gelen değişikliklerin izlenmesi.
+- `Tohum/Logic`: hatırlatıcılar, iCloud'dan gelen değişikliklerin izlenmesi, günlük.
 - `TohumWidgets`: ana ekran ve kilit ekranı widget'ları.
 - `Tohum/Views`: SwiftUI ekranları.
 - `TohumTests`: birim testleri.

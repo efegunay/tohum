@@ -118,4 +118,35 @@ final class TohumUITests: XCTestCase {
         app.tabBars.buttons["İstatistik"].tap()
         XCTAssertTrue(app.staticTexts["Henüz istatistik yok"].waitForExistence(timeout: 5))
     }
+
+    func testWriteAndEditJournalEntry() {
+        app.tabBars.buttons["Günlük"].tap()
+        XCTAssertTrue(app.navigationBars["Günlük"].waitForExistence(timeout: 5))
+        attachScreenshot("gunluk-bos")
+
+        app.buttons["Bugünü yaz"].tap()
+        XCTAssertTrue(app.buttons["Kaydet"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Kaydet"].isEnabled)
+
+        app.buttons["İyi"].tap()
+        let editor = app.textViews["journalText"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        editor.tap()
+        editor.typeText("Bugün yürüyüşe çıktım.")
+        attachScreenshot("gunluk-yazarken")
+        app.buttons["Kaydet"].tap()
+
+        let saved = app.staticTexts["Bugün yürüyüşe çıktım."]
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Bugünü yaz"].exists)
+        attachScreenshot("gunluk-kayitli")
+
+        // Kayda dokununca aynı yazı düzenleme için açılır.
+        saved.tap()
+        XCTAssertTrue(app.buttons["Kaydet"].waitForExistence(timeout: 5))
+        let reopened = app.textViews["journalText"]
+        XCTAssertEqual(reopened.value as? String, "Bugün yürüyüşe çıktım.")
+        app.buttons["Vazgeç"].tap()
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+    }
 }
