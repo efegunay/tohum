@@ -19,6 +19,7 @@ struct HabitFormView: View {
     /// Bağlı Sağlık verisi; boş metin "yok" demek.
     @State private var metricRaw: String
     @State private var targetText: String
+    @AppStorage(HealthGoalNotifier.defaultsKey) private var goalNotifications = false
 
     private let icons = ["leaf", "book", "figure.run", "drop", "bed.double", "fork.knife", "brain.head.profile", "pencil"]
 
@@ -85,9 +86,11 @@ struct HabitFormView: View {
                                     .accessibilityIdentifier("healthTarget")
                                 Text(verbatim: metric.unitLabel).foregroundStyle(.secondary)
                             }
+                            Toggle("Hedefe ulaşınca bildir", isOn: $goalNotifications)
+                                .accessibilityIdentifier("healthGoalNotifications")
                         }
                     } footer: {
-                        Text("Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık kendiliğinden işaretlenir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.")
+                        Text("Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.")
                     }
                     .onChange(of: metricRaw) { _, _ in targetText = "" }
                 }
@@ -151,7 +154,12 @@ struct HabitFormView: View {
         if let metric {
             _ = await HealthSync.reader.requestAccess(to: [metric])
             await HealthSync.syncToday(in: context)
+            if goalNotifications, !(await ReminderScheduler.requestAuthorization()) {
+                // Bildirim izni yoksa ayar açık görünmesin.
+                goalNotifications = false
+            }
         }
+        HealthBackground.shared.refresh()
         WidgetCenter.shared.reloadAllTimelines()
 
         if reminderOn && !allowed {

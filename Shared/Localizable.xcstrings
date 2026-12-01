@@ -1062,16 +1062,6 @@
         }
       }
     },
-    "Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık kendiliğinden işaretlenir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If you pick a Health metric, the habit marks itself once today's value reaches the goal. Tohum only reads Health data and never sends it off your phone."
-          }
-        }
-      }
-    },
     "%@ sitesinden anahtar al": {
       "localizations": {
         "en": {
@@ -1338,6 +1328,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "On a break"
+          }
+        }
+      }
+    },
+    "Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you pick a Health metric, the habit is marked on its own once today's value reaches the target, even if you don't open the app. The notification setting applies to all habits linked to Health data. Tohum only reads Health data and never sends it off your phone."
+          }
+        }
+      }
+    },
+    "Hedefe ulaşınca bildir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notify when target is reached"
+          }
+        }
+      }
+    },
+    "Bugünkü hedefine ulaştın: %@. Alışkanlığın işaretlendi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reached today's target: %@. Your habit is marked."
           }
         }
       }

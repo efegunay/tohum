@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import UserNotifications
 @testable import Tohum
 
 private struct FakeHealth: HealthReading {
@@ -75,5 +76,70 @@ final class HealthSyncTests: XCTestCase {
         let changed = await HealthSync.syncToday(in: context, reader: FakeHealth(values: [.steps: 100], isAvailable: false))
         XCTAssertFalse(changed)
         XCTAssertFalse(HabitActions.isDone(walk))
+    }
+
+    @MainActor
+    func testDetailedSyncReportsNewlyMarkedHabitsOnce() async throws {
+        let context = ModelContext(try SharedStore.inMemoryContainer())
+        let walk = Habit(name: "Yürüyüş")
+        walk.healthKitTypeIdentifier = HealthMetric.steps.typeIdentifier
+        walk.targetValue = 8000
+        context.insert(walk)
+        try context.save()
+
+        let first = await HealthSync.syncTodayDetailed(in: context, reader: FakeHealth(values: [.steps: 8200]))
+        XCTAssertEqual(first, [HealthGoalReached(habitID: walk.id, name: "Yürüyüş", metric: .steps, target: 8000)])
+        let second = await HealthSync.syncTodayDetailed(in: context, reader: FakeHealth(values: [.steps: 9000]))
+        XCTAssertTrue(second.isEmpty)
+    }
+
+    @MainActor
+    func testUnreadableValueKeepsExistingLogAndProgress() async throws {
+        let context = ModelContext(try SharedStore.inMemoryContainer())
+        let walk = Habit(name: "Yürüyüş")
+        walk.healthKitTypeIdentifier = HealthMetric.steps.typeIdentifier
+        walk.targetValue = 8000
+        context.insert(walk)
+        try context.save()
+        _ = await HealthSync.syncToday(in: context, reader: FakeHealth(values: [.steps: 9000]))
+
+        // Telefon kilitliyken değer okunamaz: kayıt ve ilerleme sıfırlanmamalı.
+        let changed = await HealthSync.syncToday(in: context, reader: FakeHealth(values: [:]))
+        XCTAssertFalse(changed)
+        XCTAssertEqual(walk.logs?.first?.value, 9000)
+        XCTAssertEqual(HealthProgress.shared.values[walk.id], 9000)
+    }
+
+    func testBackgroundMetricsIgnoreArchivedAndUnlinkedHabits() {
+        let walk = Habit(name: "Yürüyüş")
+        walk.healthKitTypeIdentifier = HealthMetric.steps.typeIdentifier
+        let water = Habit(name: "Su")
+        water.healthKitTypeIdentifier = HealthMetric.water.typeIdentifier
+        water.isArchived = true
+        let plain = Habit(name: "Kitap")
+        XCTAssertEqual(HealthBackground.metrics(for: [walk, water, plain]), [.steps])
+    }
+
+    func testGoalNotificationIsOncePerHabitPerDay() {
+        let id = UUID()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        let morning = calendar.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 9))!
+        let evening = calendar.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 22))!
+        let nextDay = calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 9))!
+        let a = HealthGoalNotifier.identifier(habitID: id, day: morning, calendar: calendar)
+        XCTAssertEqual(a, "health-goal-\(id.uuidString)-20261201")
+        XCTAssertEqual(a, HealthGoalNotifier.identifier(habitID: id, day: evening, calendar: calendar))
+        XCTAssertNotEqual(a, HealthGoalNotifier.identifier(habitID: id, day: nextDay, calendar: calendar))
+        // Hatırlatıcı temizliği bu bildirimlere dokunmamalı.
+        XCTAssertTrue(ReminderScheduler.staleIdentifiers(pending: [a], wanted: []).isEmpty)
+    }
+
+    func testGoalNotificationContent() {
+        let goal = HealthGoalReached(habitID: UUID(), name: "Yürüyüş", metric: .steps, target: 8000)
+        let request = HealthGoalNotifier.makeRequest(for: goal)
+        XCTAssertEqual(request.content.title, "Yürüyüş")
+        XCTAssertTrue(request.content.body.contains(HealthMetric.steps.amountText(8000)))
+        XCTAssertNil(request.trigger)
     }
 }

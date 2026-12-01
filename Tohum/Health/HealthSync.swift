@@ -40,8 +40,17 @@ struct HealthKitReader: HealthReading {
                 quantityType: type,
                 quantitySamplePredicate: predicate,
                 options: .cumulativeSum
-            ) { _, statistics, _ in
-                continuation.resume(returning: statistics?.sumQuantity()?.doubleValue(for: metric.hkUnit))
+            ) { _, statistics, error in
+                if let sum = statistics?.sumQuantity() {
+                    continuation.resume(returning: sum.doubleValue(for: metric.hkUnit))
+                } else if error == nil || (error as? HKError)?.code == .errorNoData {
+                    // Bugün henüz kayıt yok: değer sıfırdır. Böyle olmazsa gece yarısından
+                    // sonra dünkü ilerleme ekranda kalırdı.
+                    continuation.resume(returning: 0)
+                } else {
+                    // Okunamadı (ör. telefon kilitli): bilinmiyor.
+                    continuation.resume(returning: nil)
+                }
             }
             store.execute(query)
         }
@@ -84,27 +93,38 @@ enum HealthSync {
     @MainActor
     @discardableResult
     static func syncToday(in context: ModelContext, reader: HealthReading = HealthSync.reader, now: Date = Date()) async -> Bool {
-        guard reader.isAvailable else { return false }
+        !(await syncTodayDetailed(in: context, reader: reader, now: now)).isEmpty
+    }
+
+    /// `syncToday` ile aynı işi yapar ve bu çağrıda yeni işaretlenen alışkanlıkları döndürür.
+    @MainActor
+    static func syncTodayDetailed(in context: ModelContext, reader: HealthReading = HealthSync.reader, now: Date = Date()) async -> [HealthGoalReached] {
+        guard reader.isAvailable else { return [] }
         let linked = HabitActions.activeHabits(in: context).compactMap { habit in
             HealthMetric(typeIdentifier: habit.healthKitTypeIdentifier).map { (habit, $0) }
         }
-        guard !linked.isEmpty else { return false }
+        guard !linked.isEmpty else { return [] }
 
         let today = Calendar.current.startOfDay(for: now)
-        var changed = false
+        var reached: [HealthGoalReached] = []
         for (habit, metric) in linked {
-            let value = await reader.todayTotal(for: metric) ?? 0
+            // Değer okunamadıysa (ör. telefon kilitliyken Sağlık verisi kapalıdır)
+            // eldeki ilerleme ve kayıtlar olduğu gibi kalır.
+            guard let value = await reader.todayTotal(for: metric) else {
+                if HealthProgress.shared.values[habit.id] == nil { HealthProgress.shared.values[habit.id] = 0 }
+                continue
+            }
             HealthProgress.shared.values[habit.id] = value
             let todaysLogs = (habit.logs ?? []).filter { $0.day == today }
             if shouldMark(value: value, target: habit.targetValue, alreadyDone: !todaysLogs.isEmpty) {
                 context.insert(HabitLog(habit: habit, day: now, value: value, source: .healthKit))
-                changed = true
+                reached.append(HealthGoalReached(habitID: habit.id, name: habit.name, metric: metric, target: habit.targetValue))
             } else if let log = todaysLogs.first(where: { $0.sourceRaw == LogSource.healthKit.rawValue }), log.value != value {
                 log.value = value
             }
         }
         try? context.save()
-        if changed { WidgetCenter.shared.reloadAllTimelines() }
-        return changed
+        if !reached.isEmpty { WidgetCenter.shared.reloadAllTimelines() }
+        return reached
     }
 }

@@ -33,6 +33,7 @@ final class CloudSyncMonitor {
             guard !Task.isCancelled else { return }
             let habits = (try? SharedStore.container.mainContext.fetch(FetchDescriptor<Habit>())) ?? []
             await ReminderScheduler.syncAll(habits)
+            HealthBackground.shared.refresh()
             WidgetCenter.shared.reloadAllTimelines()
         }
     }

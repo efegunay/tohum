@@ -6,7 +6,11 @@ struct TohumApp: App {
     init() {
         LegacyStoreMigration.runIfNeeded()
         _ = SharedStore.container
-        Task { @MainActor in CloudSyncMonitor.shared.start() }
+        Task { @MainActor in
+            CloudSyncMonitor.shared.start()
+            // Uygulama Sağlık verisi için arka planda uyandırıldığında da buradan geçer.
+            HealthBackground.shared.refresh()
+        }
     }
 
     var body: some Scene {

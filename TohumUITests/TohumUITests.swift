@@ -257,6 +257,7 @@ final class TohumUITests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch.tap()
         app.buttons["Adım"].tap()
         XCTAssertTrue(app.textFields["healthTarget"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["healthGoalNotifications"].exists)
         attachScreenshot("saglik-formu")
         app.buttons["Ekle"].tap()
 

@@ -70,6 +70,12 @@ enum HealthMetric: String, CaseIterable, Identifiable {
         }
     }
 
+    /// "8.000 adım" gibi miktar metni.
+    func amountText(_ value: Double) -> String {
+        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...1))
+        return "\(value.formatted(style)) \(unitLabel)"
+    }
+
     /// "4.200 / 8.000 adım" gibi ilerleme metni.
     func progressText(value: Double, target: Double) -> String {
         let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...1))

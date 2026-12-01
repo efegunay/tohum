@@ -28,6 +28,7 @@ targets:
         aps-environment: development
         com.apple.developer.icloud-container-identifiers: [iCloud.com.efegunay.tohum]
         com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.background-delivery: true
         com.apple.developer.icloud-services: [CloudKit]
         com.apple.security.application-groups: [group.com.efegunay.tohum]
     # Xcode'un otomatik Info.plist'i UIBackgroundModes anahtarını üretmiyor
