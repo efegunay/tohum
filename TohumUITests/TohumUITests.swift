@@ -114,6 +114,57 @@ final class TohumUITests: XCTestCase {
         attachScreenshot("istatistik")
     }
 
+    func testFocusSessionMarksHabitAndShowsInStats() {
+        addHabit("Kitap oku")
+
+        app.cells.containing(.staticText, identifier: "Kitap oku").firstMatch.swipeRight()
+        app.buttons["Odaklan"].tap()
+
+        XCTAssertTrue(app.staticTexts["Ne kadar odaklanacaksın?"].waitForExistence(timeout: 5))
+        attachScreenshot("odak-sure-secimi")
+        app.buttons["focusPreset25"].tap()
+
+        XCTAssertTrue(app.staticTexts["focusTime"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Odaklanıyorsun"].exists)
+        attachScreenshot("odak-sayac")
+
+        app.buttons["Mola ver"].tap()
+        XCTAssertTrue(app.staticTexts["Mola zamanı"].waitForExistence(timeout: 5))
+        attachScreenshot("odak-mola")
+        app.buttons["Devam etmeye hazırım"].tap()
+        XCTAssertTrue(app.staticTexts["focusTime"].waitForExistence(timeout: 5))
+
+        app.buttons["Duraklat"].tap()
+        XCTAssertTrue(app.staticTexts["Duraklatıldı"].waitForExistence(timeout: 5))
+        app.buttons["Sürdür"].tap()
+
+        // Sayaç en az bir saniye ilerlesin ki kayıt 0 dakika olmasın.
+        sleep(2)
+        app.buttons["Tamamladım"].tap()
+
+        XCTAssertTrue(app.buttons["İşareti kaldır"].waitForExistence(timeout: 5), "Oturum tamamlanınca alışkanlık işaretlenmeli")
+
+        app.tabBars.buttons["İstatistik"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["focusTotal"].waitForExistence(timeout: 5))
+        attachScreenshot("odak-istatistik")
+    }
+
+    func testEndingFocusEarlyDoesNotMarkHabit() {
+        addHabit("Ders")
+
+        app.cells.containing(.staticText, identifier: "Ders").firstMatch.swipeRight()
+        app.buttons["Odaklan"].tap()
+        XCTAssertTrue(app.buttons["Süre tutmadan başla"].waitForExistence(timeout: 5))
+        app.buttons["Süre tutmadan başla"].tap()
+
+        XCTAssertTrue(app.staticTexts["focusTime"].waitForExistence(timeout: 5))
+        app.buttons["Oturumu kapat"].tap()
+        XCTAssertTrue(app.alerts["Oturumu bitir?"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Bitir"].tap()
+
+        XCTAssertTrue(app.buttons["Tamamlandı olarak işaretle"].waitForExistence(timeout: 5))
+    }
+
     func testStatsEmptyState() {
         app.tabBars.buttons["İstatistik"].tap()
         XCTAssertTrue(app.staticTexts["Henüz istatistik yok"].waitForExistence(timeout: 5))

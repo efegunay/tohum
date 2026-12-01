@@ -20,6 +20,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Tohum, seçtiğin alışkanlıkları adım ve egzersiz gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

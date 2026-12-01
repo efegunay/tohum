@@ -49,6 +49,7 @@ private struct SummaryRow: View {
 private struct HabitStatsCard: View {
     let habit: Habit
     let stats: HabitStats
+    @Environment(\.modelContext) private var context
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
 
@@ -81,6 +82,18 @@ private struct HabitStatsCard: View {
             Text("Son 5 hafta. En sağ alttaki kare bugün.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            let focusMinutes = FocusSession.totalMinutes(for: habit.id, in: context)
+            if focusMinutes > 0 {
+                Label {
+                    Text("Toplam odak: \(Duration.seconds(focusMinutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))")
+                } icon: {
+                    Image(systemName: "timer")
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("focusTotal")
+            }
         }
         .padding(.vertical, 4)
     }

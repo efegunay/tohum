@@ -40,6 +40,8 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         # iCloud'dan gelen değişiklikler uygulama arkadayken de alınabilsin.
         UIBackgroundModes: [remote-notification]
+        # Odak oturumu kilit ekranında ve Dynamic Island'da görünebilsin.
+        NSSupportsLiveActivities: true
         NSHealthShareUsageDescription: "Tohum, seçtiğin alışkanlıkları adım ve egzersiz gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz."
     settings:
       base:

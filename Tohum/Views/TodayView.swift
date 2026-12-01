@@ -9,6 +9,7 @@ struct TodayView: View {
     private var habits: [Habit]
     @State private var showingAdd = false
     @State private var editing: Habit?
+    @State private var focusing: Habit?
     /// Widget'tan yapılan işaretlerin uygulama öne gelince görünmesi için listeyi yeniler.
     @State private var refreshToken = UUID()
 
@@ -28,8 +29,11 @@ struct TodayView: View {
                                 .swipeActions(edge: .leading) {
                                     Button("Düzenle", systemImage: "pencil") { editing = habit }
                                         .tint(.blue)
+                                    Button("Odaklan", systemImage: "timer") { focusing = habit }
+                                        .tint(.green)
                                 }
                                 .contextMenu {
+                                    Button("Odaklan", systemImage: "timer") { focusing = habit }
                                     Button("Düzenle", systemImage: "pencil") { editing = habit }
                                 }
                         }
@@ -42,6 +46,7 @@ struct TodayView: View {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     refreshToken = UUID()
+                    endOrphanedFocusActivity()
                     Task { await HealthSync.syncToday(in: context) }
                 }
             }
@@ -57,7 +62,18 @@ struct TodayView: View {
             .sheet(item: $editing) { habit in
                 HabitFormView(habit: habit)
             }
+            .fullScreenCover(item: $focusing) { habit in
+                FocusView(habit: habit)
+            }
         }
+    }
+
+    /// Uygulama oturum sırasında kapandıysa kilit ekranında sahipsiz bir sayaç kalabilir.
+    /// Açık bir odak ekranı yokken öne gelindiğinde temizlenir.
+    private func endOrphanedFocusActivity() {
+        guard focusing == nil else { return }
+        LiveActivityManager.shared.endAll()
+        FocusBridge.clear()
     }
 
     private func delete(at offsets: IndexSet) {

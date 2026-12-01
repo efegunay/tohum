@@ -5,5 +5,6 @@ import SwiftUI
 struct TohumWidgetsBundle: WidgetBundle {
     var body: some Widget {
         TodayWidget()
+        FocusLiveActivity()
     }
 }
