@@ -21,6 +21,7 @@
 		220538FF0C2BC9237049CDB2 /* FocusSessionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECDBF94B5A48529C13EBB83 /* FocusSessionRecorder.swift */; };
 		24914493A7C6077210B2E33C /* FocusBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA55F7D61B9DDC80388B923F /* FocusBridge.swift */; };
 		269D1F1534C1B56BE2B13DE4 /* AISettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BE8169D4BD23BA5D96DD75 /* AISettings.swift */; };
+		2A8039043A3A295DCB899271 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 947E05BD1014475910FA3AE7 /* Assets.xcassets */; };
 		359FC3F34B4225DF19E8ACEB /* FocusTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9690874F1990850996783B /* FocusTimerState.swift */; };
 		36376A22F23E7278723E9717 /* FocusTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9690874F1990850996783B /* FocusTimerState.swift */; };
 		39BC60C71A95EDF6BB522BA1 /* HabitActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539BA489564624215D27D5DE /* HabitActions.swift */; };
@@ -152,6 +153,7 @@
 		82DDFDE4A503F8BCC5370531 /* JournalAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalAI.swift; sourceTree = "<group>"; };
 		8E50669084B470B42C395457 /* HabitStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitStats.swift; sourceTree = "<group>"; };
 		93C6D67E73101EDA42BD2D8A /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		947E05BD1014475910FA3AE7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9B6F2F425BE34684561A8F18 /* AISettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISettingsView.swift; sourceTree = "<group>"; };
 		9BF978B227171FF454B73173 /* TohumUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TohumUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1BE8169D4BD23BA5D96DD75 /* AISettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISettings.swift; sourceTree = "<group>"; };
@@ -337,6 +339,7 @@
 		E21B3D73C8E6DCFDD2FABA35 /* Tohum */ = {
 			isa = PBXGroup;
 			children = (
+				947E05BD1014475910FA3AE7 /* Assets.xcassets */,
 				808BF015FA34787AFF3E6683 /* Info.plist */,
 				6604F52B86E583F2E6E40241 /* Tohum.entitlements */,
 				77073509987260A4AD212DF1 /* TohumApp.swift */,
@@ -478,6 +481,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A8039043A3A295DCB899271 /* Assets.xcassets in Resources */,
 				A72B3642D321FDD31F3ADB5A /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
