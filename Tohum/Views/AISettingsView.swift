@@ -4,7 +4,7 @@ import SwiftUI
 struct AISettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AISettings.providerKey) private var providerRaw = AIProviderKind.off.rawValue
-    @AppStorage(AISettings.anthropicModelKey) private var anthropicModel = ""
+    @State private var modelDraft = ""
     @State private var keyDraft = ""
     @State private var hasSavedKey = false
 
@@ -47,40 +47,8 @@ struct AISettingsView: View {
                     } footer: {
                         Text("Yazın telefonundan çıkmaz. Anahtar ya da hesap gerekmez.")
                     }
-                case .anthropic:
-                    Section {
-                        SecureField("API anahtarı", text: $keyDraft)
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                            .accessibilityIdentifier("apiKeyField")
-                        if hasSavedKey {
-                            Label("Anahtar bu cihazda kayıtlı.", systemImage: "key.fill")
-                                .foregroundStyle(.green)
-                            Button("Anahtarı sil", role: .destructive) {
-                                keychain.delete(account: AIProviderKind.anthropic.rawValue)
-                                hasSavedKey = false
-                                keyDraft = ""
-                            }
-                        }
-                        Button("Anahtarı kaydet") {
-                            hasSavedKey = keychain.save(keyDraft, account: AIProviderKind.anthropic.rawValue)
-                            keyDraft = ""
-                        }
-                        .disabled(keyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    } header: {
-                        Text("Anthropic API anahtarı")
-                    } footer: {
-                        Text("Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yorum istediğinde yazın, ruh halin ve bugünkü alışkanlıklarının adları telefonundan doğrudan Anthropic'e gönderilir; arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi Anthropic hesabına yansır.")
-                    }
-                    Section {
-                        TextField(AISettings.defaultAnthropicModel, text: $anthropicModel)
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                    } header: {
-                        Text("Model")
-                    } footer: {
-                        Text("Boş bırakırsan \(AISettings.defaultAnthropicModel) kullanılır.")
-                    }
+                case .anthropic, .openAI, .google:
+                    cloudSections(for: provider)
                 }
             }
             .navigationTitle("AI ayarları")
@@ -90,9 +58,56 @@ struct AISettingsView: View {
                     Button("Bitti") { dismiss() }
                 }
             }
-            .onAppear {
-                hasSavedKey = keychain.read(account: AIProviderKind.anthropic.rawValue) != nil
+            .onAppear { reload() }
+            .onChange(of: providerRaw) { _, _ in reload() }
+        }
+    }
+
+    /// Seçili sağlayıcının kayıtlı anahtar durumunu ve model adını yükler.
+    private func reload() {
+        keyDraft = ""
+        hasSavedKey = provider.sendsDataOffDevice && keychain.read(account: provider.rawValue) != nil
+        modelDraft = UserDefaults.standard.string(forKey: provider.modelKey) ?? ""
+    }
+
+    @ViewBuilder
+    private func cloudSections(for provider: AIProviderKind) -> some View {
+        let company = provider.company ?? ""
+        Section {
+            SecureField("API anahtarı", text: $keyDraft)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .accessibilityIdentifier("apiKeyField")
+            if hasSavedKey {
+                Label("Anahtar bu cihazda kayıtlı.", systemImage: "key.fill")
+                    .foregroundStyle(.green)
+                Button("Anahtarı sil", role: .destructive) {
+                    keychain.delete(account: provider.rawValue)
+                    hasSavedKey = false
+                    keyDraft = ""
+                }
             }
+            Button("Anahtarı kaydet") {
+                hasSavedKey = keychain.save(keyDraft, account: provider.rawValue)
+                keyDraft = ""
+            }
+            .disabled(keyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        } header: {
+            Text("\(company) API anahtarı")
+        } footer: {
+            Text("Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yorum istediğinde yazın, ruh halin ve bugünkü alışkanlıklarının adları telefonundan doğrudan \(company) sunucularına gönderilir; arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi \(company) hesabına yansır.")
+        }
+        Section {
+            TextField(provider.defaultModel, text: $modelDraft)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .onChange(of: modelDraft) { _, value in
+                    UserDefaults.standard.set(value, forKey: provider.modelKey)
+                }
+        } header: {
+            Text("Model")
+        } footer: {
+            Text("Boş bırakırsan \(provider.defaultModel) kullanılır.")
         }
     }
 }

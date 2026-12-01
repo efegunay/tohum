@@ -183,6 +183,9 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.secureTextFields["apiKeyField"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Anahtarı kaydet"].isEnabled)
         attachScreenshot("ai-ayarlari-claude")
+        app.buttons["Gemini (kendi anahtarın)"].tap()
+        XCTAssertTrue(app.secureTextFields["apiKeyField"].waitForExistence(timeout: 5))
+        attachScreenshot("ai-ayarlari-gemini")
         app.buttons["Kapalı"].tap()
         app.buttons["Bitti"].tap()
     }

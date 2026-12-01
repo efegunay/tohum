@@ -117,10 +117,72 @@ final class JournalAITests: XCTestCase {
     func testProviderDefaultsToOff() {
         let defaults = UserDefaults(suiteName: "tohum.tests.\(UUID().uuidString)")!
         XCTAssertEqual(AISettings.provider(defaults: defaults), .off)
-        XCTAssertEqual(AISettings.anthropicModel(defaults: defaults), "claude-opus-5-5")
+        XCTAssertEqual(AISettings.model(for: .anthropic, defaults: defaults), "claude-opus-5-5")
+        XCTAssertEqual(AISettings.model(for: .openAI, defaults: defaults), "gpt-6.2-sol")
+        XCTAssertEqual(AISettings.model(for: .google, defaults: defaults), "gemini-3.8-flash")
         defaults.set("anthropic", forKey: AISettings.providerKey)
-        defaults.set("  claude-haiku-5-5 ", forKey: AISettings.anthropicModelKey)
+        defaults.set("  claude-haiku-5-5 ", forKey: AIProviderKind.anthropic.modelKey)
         XCTAssertEqual(AISettings.provider(defaults: defaults), .anthropic)
-        XCTAssertEqual(AISettings.anthropicModel(defaults: defaults), "claude-haiku-5-5")
+        XCTAssertEqual(AISettings.model(for: .anthropic, defaults: defaults), "claude-haiku-5-5")
+    }
+
+    func testOnlyCloudProvidersSendDataOffDevice() {
+        XCTAssertEqual(AIProviderKind.allCases.filter(\.sendsDataOffDevice), [.anthropic, .openAI, .google])
+    }
+
+    func testOpenAIRequestAndParse() throws {
+        let request = try OpenAICommenter(apiKey: "sk-oa", model: "gpt-6.2-sol").makeRequest(for: input)
+        XCTAssertEqual(request.url?.absoluteString, "https://api.openai.com/v1/chat/completions")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "authorization"), "Bearer sk-oa")
+        let json = try body(of: request)
+        XCTAssertEqual(json["model"] as? String, "gpt-6.2-sol")
+        let messages = try XCTUnwrap(json["messages"] as? [[String: Any]])
+        XCTAssertEqual(messages.map { $0["role"] as? String }, ["system", "user"])
+        XCTAssertNil(json["temperature"])
+
+        let ok = Data(#"{"choices":[{"message":{"role":"assistant","content":" Güzel bir gün. "}}]}"#.utf8)
+        XCTAssertEqual(try OpenAICommenter.parse(data: ok, status: 200), "Güzel bir gün.")
+        let refused = Data(#"{"choices":[{"message":{"content":null,"refusal":"no"}}]}"#.utf8)
+        XCTAssertThrowsError(try OpenAICommenter.parse(data: refused, status: 200)) {
+            XCTAssertEqual($0 as? JournalAIError, .refused)
+        }
+        let error = Data(#"{"error":{"message":"Incorrect API key"}}"#.utf8)
+        XCTAssertThrowsError(try OpenAICommenter.parse(data: error, status: 401)) {
+            XCTAssertEqual($0 as? JournalAIError, .invalidKey)
+        }
+    }
+
+    func testGeminiRequestAndParse() throws {
+        let request = try GeminiCommenter(apiKey: "g-key", model: "gemini-3.8-flash").makeRequest(for: input)
+        XCTAssertEqual(
+            request.url?.absoluteString,
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+        )
+        XCTAssertEqual(request.value(forHTTPHeaderField: "x-goog-api-key"), "g-key")
+        XCTAssertFalse(request.url!.absoluteString.contains("g-key"))
+        let json = try body(of: request)
+        XCTAssertNotNil(json["system_instruction"])
+        XCTAssertEqual((json["contents"] as? [[String: Any]])?.count, 1)
+        XCTAssertNil(json["generationConfig"])
+
+        let ok = Data(#"{"candidates":[{"content":{"parts":[{"text":"İyi "},{"text":"gidiyorsun."}]},"finishReason":"STOP"}]}"#.utf8)
+        XCTAssertEqual(try GeminiCommenter.parse(data: ok, status: 200), "İyi gidiyorsun.")
+        let blocked = Data(#"{"promptFeedback":{"blockReason":"SAFETY"}}"#.utf8)
+        XCTAssertThrowsError(try GeminiCommenter.parse(data: blocked, status: 200)) {
+            XCTAssertEqual($0 as? JournalAIError, .refused)
+        }
+        let badKey = Data(#"{"error":{"code":400,"message":"API key not valid.","status":"INVALID_ARGUMENT","details":[{"reason":"API_KEY_INVALID"}]}}"#.utf8)
+        XCTAssertThrowsError(try GeminiCommenter.parse(data: badKey, status: 400)) {
+            XCTAssertEqual($0 as? JournalAIError, .invalidKey)
+        }
+    }
+
+    func testEveryCloudProviderNeedsItsOwnKey() {
+        let keychain = KeychainStore(service: "com.efegunay.tohum.tests.\(UUID().uuidString)")
+        keychain.save("only-openai", account: AIProviderKind.openAI.rawValue)
+        defer { keychain.delete(account: AIProviderKind.openAI.rawValue) }
+        XCTAssertNoThrow(try JournalAI.commenter(provider: .openAI, keychain: keychain))
+        XCTAssertThrowsError(try JournalAI.commenter(provider: .google, keychain: keychain))
+        XCTAssertThrowsError(try JournalAI.commenter(provider: .anthropic, keychain: keychain))
     }
 }

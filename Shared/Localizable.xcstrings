@@ -842,26 +842,6 @@
         }
       }
     },
-    "Anthropic API anahtarı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anthropic API key"
-          }
-        }
-      }
-    },
-    "Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yorum istediğinde yazın, ruh halin ve bugünkü alışkanlıklarının adları telefonundan doğrudan Anthropic'e gönderilir; arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi Anthropic hesabına yansır.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your key is stored only in this phone's Keychain. When you ask for a comment, your entry, mood and the names of today's habits are sent from your phone directly to Anthropic; there is no server of ours in between. Usage is billed to your own Anthropic account."
-          }
-        }
-      }
-    },
     "Model": {
       "localizations": {
         "en": {
@@ -938,6 +918,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "The on-device model couldn't write a comment. Try again in a bit or pick another option in AI settings."
+          }
+        }
+      }
+    },
+    "ChatGPT (kendi anahtarın)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT (your own key)"
+          }
+        }
+      }
+    },
+    "Gemini (kendi anahtarın)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini (your own key)"
+          }
+        }
+      }
+    },
+    "%@ API anahtarı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ API key"
+          }
+        }
+      }
+    },
+    "Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yorum istediğinde yazın, ruh halin ve bugünkü alışkanlıklarının adları telefonundan doğrudan %@ sunucularına gönderilir; arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi %@ hesabına yansır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your key is stored only in this phone's Keychain. When you ask for a comment, your entry, mood and the names of today's habits are sent from your phone directly to %@ servers; there is no server of ours in between. Usage is billed to your own %@ account."
           }
         }
       }

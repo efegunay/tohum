@@ -108,11 +108,16 @@ enum JournalAI {
             throw JournalAIError.off
         case .onDevice:
             return OnDeviceCommenter()
-        case .anthropic:
-            guard let key = keychain.read(account: AIProviderKind.anthropic.rawValue), !key.isEmpty else {
+        case .anthropic, .openAI, .google:
+            guard let key = keychain.read(account: provider.rawValue), !key.isEmpty else {
                 throw JournalAIError.missingKey
             }
-            return AnthropicCommenter(apiKey: key, model: AISettings.anthropicModel())
+            let model = AISettings.model(for: provider)
+            switch provider {
+            case .openAI: return OpenAICommenter(apiKey: key, model: model)
+            case .google: return GeminiCommenter(apiKey: key, model: model)
+            default: return AnthropicCommenter(apiKey: key, model: model)
+            }
         }
     }
 }

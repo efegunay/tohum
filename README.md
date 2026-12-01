@@ -4,7 +4,7 @@
 
 ## Durum
 
-Faz 2 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilir, ana ekran ve kilit ekranı widget'larını kullanabilir, istatistiklerini görebilir, günün sorusu ve ruh haliyle günlük tutabilir, istersen yazına AI yorumu alabilirsin (cihaz üstü Apple AI ya da kendi Anthropic API anahtarın; anahtar yalnızca Anahtar Zinciri'nde durur, istekler telefondan doğrudan sağlayıcıya gider). Veriler aynı iCloud hesabındaki cihazlar arasında eşitlenir.
+Faz 2 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilir, ana ekran ve kilit ekranı widget'larını kullanabilir, istatistiklerini görebilir, günün sorusu ve ruh haliyle günlük tutabilir, istersen yazına AI yorumu alabilirsin (cihaz üstü Apple AI ya da kendi Anthropic, OpenAI ya da Google API anahtarın; anahtar yalnızca Anahtar Zinciri'nde durur, istekler telefondan doğrudan sağlayıcıya gider). Veriler aynı iCloud hesabındaki cihazlar arasında eşitlenir.
 
 ## Çalıştırma
 

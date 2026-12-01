@@ -72,23 +72,8 @@ struct AnthropicCommenter: JournalCommenter {
         let stop_reason: String?
     }
 
-    private struct ErrorResponse: Decodable {
-        struct Detail: Decodable {
-            let type: String?
-            let message: String?
-        }
-        let error: Detail?
-    }
-
     static func parse(data: Data, status: Int) throws -> String {
-        guard (200..<300).contains(status) else {
-            let message = (try? JSONDecoder().decode(ErrorResponse.self, from: data))?.error?.message ?? ""
-            switch status {
-            case 401, 403: throw JournalAIError.invalidKey
-            case 429: throw JournalAIError.rateLimited
-            default: throw JournalAIError.server(status, message)
-            }
-        }
+        try AIHTTPError.check(data: data, status: status)
         guard let decoded = try? JSONDecoder().decode(MessageResponse.self, from: data) else {
             throw JournalAIError.emptyResponse
         }
