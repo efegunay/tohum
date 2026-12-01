@@ -11,13 +11,28 @@ enum HabitActions {
         // İki cihazda aynı gün işaretlenmişse iCloud'dan sonra aynı güne ait
         // birden fazla kayıt olabilir; işareti kaldırırken hepsi silinir.
         let todaysLogs = (habit.logs ?? []).filter { $0.day == today }
-        // "Atlandı" kaydı işaret sayılmaz: gün atlanmışken dokunulursa atlama kalkar ve gün işaretlenir.
-        if todaysLogs.contains(where: { !$0.isSkip }) {
+        if habit.kind == .quit {
+            // Bırakma alışkanlığı kendiliğinden tutar; dokunmak kaçamağı kaydeder ya da geri alır.
+            let slips = todaysLogs.filter(\.isSlip)
+            if slips.isEmpty {
+                todaysLogs.forEach(context.delete)
+                context.insert(HabitLog(habit: habit, day: now, value: 0, source: .slip))
+                done = false
+            } else {
+                slips.forEach(context.delete)
+                done = true
+            }
+            try? context.save()
+            return done
+        }
+        // "Atlandı" ve ara sayım kayıtları işaret sayılmaz: böyle bir günde dokunulursa gün işaretlenir.
+        if todaysLogs.contains(where: \.isCompletion) {
             todaysLogs.forEach(context.delete)
             done = false
         } else {
             todaysLogs.forEach(context.delete)
-            context.insert(HabitLog(habit: habit, day: now, source: source))
+            let value = habit.kind == .count ? max(habit.targetValue, 1) : 1
+            context.insert(HabitLog(habit: habit, day: now, value: value, source: source))
             done = true
         }
         try? context.save()
@@ -26,7 +41,12 @@ enum HabitActions {
 
     static func isDone(_ habit: Habit, on date: Date = Date()) -> Bool {
         let day = Calendar.current.startOfDay(for: date)
-        return (habit.logs ?? []).contains { $0.day == day && !$0.isSkip }
+        if habit.kind == .quit {
+            // Oluşturulmadan önceki günler sayılmaz; sonrası kaçamak yoksa tutmuştur.
+            guard day >= Calendar.current.startOfDay(for: habit.createdAt) else { return false }
+            return !(habit.logs ?? []).contains { $0.day == day && $0.isSlip }
+        }
+        return (habit.logs ?? []).contains { $0.day == day && $0.isCompletion }
     }
 
     static func isSkipped(_ habit: Habit, on date: Date = Date()) -> Bool {
@@ -44,12 +64,41 @@ enum HabitActions {
         var skipped = false
         if !skips.isEmpty {
             skips.forEach(context.delete)
-        } else if todaysLogs.isEmpty {
+        } else if habit.kind != .quit, !todaysLogs.contains(where: \.isCompletion) {
+            // Ara sayım varsa silinir: atlanan gün sayılmaz.
+            todaysLogs.forEach(context.delete)
             context.insert(HabitLog(habit: habit, day: now, value: 0, source: .skipped))
             skipped = true
         }
         try? context.save()
         return skipped
+    }
+
+    /// Sayılan alışkanlıkta bugünkü sayımı `amount` kadar değiştirir (eksi değer azaltır).
+    /// Hedefe ulaşınca gün tamamlanmış olur; altına düşerse yeniden ara kayda döner.
+    /// Bugünkü yeni sayımı döndürür.
+    @discardableResult
+    static func increment(_ habit: Habit, by amount: Double = 1, in context: ModelContext, source: LogSource = .manual, now: Date = Date()) -> Double {
+        let today = Calendar.current.startOfDay(for: now)
+        let todaysLogs = (habit.logs ?? []).filter { $0.day == today }
+        todaysLogs.filter(\.isSkip).forEach(context.delete)
+        let counted = todaysLogs.filter { !$0.isSkip }
+        // İki cihazdan gelen çift kayıt varsa en büyüğü kalır.
+        let log = counted.max { $0.value < $1.value }
+        counted.filter { $0 !== log }.forEach(context.delete)
+
+        let target = max(habit.targetValue, 1)
+        let newValue = max(0, (log?.value ?? 0) + amount)
+        if newValue <= 0 {
+            if let log { context.delete(log) }
+        } else if let log {
+            log.value = newValue
+            log.sourceRaw = (newValue >= target ? source : .partial).rawValue
+        } else {
+            context.insert(HabitLog(habit: habit, day: now, value: newValue, source: newValue >= target ? source : .partial))
+        }
+        try? context.save()
+        return newValue
     }
 
     static func activeHabits(in context: ModelContext) -> [Habit] {

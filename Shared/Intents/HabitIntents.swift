@@ -31,6 +31,15 @@ struct MarkHabitIntent: AppIntent {
         if HabitActions.isDone(found) {
             return .result(dialog: "\(found.name) bugün zaten tamamlanmış.")
         }
+        if found.kind == .count {
+            let count = HabitActions.increment(found, in: context, source: .widget)
+            WidgetCenter.shared.reloadAllTimelines()
+            let progress = "\(HabitCountFormat.text(count)) / \(HabitCountFormat.text(found.targetValue))"
+            if HabitActions.isDone(found) {
+                return .result(dialog: "\(found.name) tamamlandı: \(progress).")
+            }
+            return .result(dialog: "\(found.name): \(progress).")
+        }
         HabitActions.toggleToday(found, in: context, source: .widget)
         WidgetCenter.shared.reloadAllTimelines()
         return .result(dialog: "\(found.name) tamamlandı. Serin \(found.currentStreak).")
@@ -59,11 +68,19 @@ struct RemainingHabitsIntent: AppIntent {
     /// Bugün planlı olup henüz yapılmamış ve atlanmamış alışkanlıklar.
     static func remaining(_ habits: [Habit], now: Date = Date()) -> [Habit] {
         habits.filter { habit in
-            guard !HabitActions.isDone(habit, on: now), !HabitActions.isSkipped(habit, on: now) else { return false }
+            // Bırakma alışkanlığı "yapılacak iş" değildir; kaçamak olsa da listeye girmez.
+            guard habit.kind != .quit, !HabitActions.isDone(habit, on: now), !HabitActions.isSkipped(habit, on: now) else { return false }
             if case .weekly(let times) = habit.schedule {
                 return habit.completionsThisWeek(now: now) < times
             }
             return habit.schedule.isScheduled(on: now)
         }
+    }
+}
+
+/// Sayım metinleri: "3" ya da "1,5".
+enum HabitCountFormat {
+    static func text(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0...1)))
     }
 }

@@ -20,6 +20,12 @@ struct HabitFormView: View {
     @State private var frequencyMode: String
     @State private var weekdays: Set<Int>
     @State private var timesPerWeek: Int
+    @State private var kind: HabitKind
+    /// Sayılan alışkanlığın günlük hedefi ve birimi.
+    @State private var countTargetText: String
+    @State private var unit: String
+    /// Günün bölümü; boş metin "fark etmez" demek.
+    @State private var dayPartRaw: String
     /// Bağlı Sağlık verisi; boş metin "yok" demek.
     @State private var metricRaw: String
     @State private var targetText: String
@@ -34,6 +40,11 @@ struct HabitFormView: View {
         _name = State(initialValue: habit?.name ?? "")
         _icon = State(initialValue: habit?.icon ?? "leaf")
         _reminderOn = State(initialValue: habit?.reminderHour != nil)
+        let kind = habit?.kind ?? .check
+        _kind = State(initialValue: kind)
+        _countTargetText = State(initialValue: kind == .count ? Self.targetString(habit?.targetValue ?? 8) : "")
+        _unit = State(initialValue: habit?.unit ?? "")
+        _dayPartRaw = State(initialValue: habit?.dayPartRaw ?? "")
         var components = DateComponents()
         components.hour = habit?.reminderHour ?? 9
         components.minute = habit?.reminderMinute ?? 0
@@ -56,7 +67,8 @@ struct HabitFormView: View {
         _bedtimeTarget = State(initialValue: Calendar.current.date(from: DateComponents(hour: clock.hour, minute: clock.minute)) ?? Date())
     }
 
-    private var metric: HealthMetric? { HealthMetric(rawValue: metricRaw) }
+    /// Sağlık verisi yalnızca işaretlenen alışkanlıklara bağlanır.
+    private var metric: HealthMetric? { kind == .check ? HealthMetric(rawValue: metricRaw) : nil }
 
     private static func targetString(_ value: Double) -> String {
         value.formatted(.number.precision(.fractionLength(0...1)).grouping(.never))
@@ -81,37 +93,81 @@ struct HabitFormView: View {
                     .pickerStyle(.segmented)
                 }
                 Section {
+                    Picker("Tür", selection: $kind) {
+                        Text("İşaretle").tag(HabitKind.check)
+                        Text("Say").tag(HabitKind.count)
+                        Text("Bırak").tag(HabitKind.quit)
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("kindPicker")
+                    if kind == .count {
+                        HStack {
+                            Text("Günlük hedef")
+                            Spacer()
+                            TextField("8", text: $countTargetText)
+                                .keyboardType(.decimalPad)
+                                .multilineTextAlignment(.trailing)
+                                .frame(maxWidth: 80)
+                                .accessibilityIdentifier("countTarget")
+                        }
+                        TextField("Birim (ör. bardak)", text: $unit)
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                            .accessibilityIdentifier("countUnit")
+                    }
+                    Picker("Günün bölümü", selection: $dayPartRaw) {
+                        Text("Fark etmez").tag("")
+                        ForEach(DayPart.allCases) { part in
+                            Text(verbatim: part.title).tag(part.rawValue)
+                        }
+                    }
+                    .accessibilityIdentifier("dayPartPicker")
+                } header: {
+                    Text("Tür")
+                } footer: {
+                    switch kind {
+                    case .check:
+                        Text("Günde bir kez işaretlenir.")
+                    case .count:
+                        Text("Her dokunuş bir artırır; hedefe ulaşınca gün tamamlanır.")
+                    case .quit:
+                        Text("Bıraktığın bir şey için. Her gün kendiliğinden tutar ve kaç gündür sürdüğünü gösterir; kaçamak olursa sayaç yeniden başlar.")
+                    }
+                }
+                Section {
                     Toggle("Hatırlatıcı", isOn: $reminderOn)
                     if reminderOn {
                         DatePicker("Saat", selection: $reminderTime, displayedComponents: .hourAndMinute)
                     }
                 }
-                Section {
-                    Picker("Sıklık", selection: $frequencyMode) {
-                        Text("Her gün").tag("daily")
-                        Text("Belirli günler").tag("days")
-                        Text("Haftalık hedef").tag("weekly")
-                    }
-                    .pickerStyle(.segmented)
-                    .accessibilityIdentifier("frequencyPicker")
-                    if frequencyMode == "days" {
-                        WeekdayPicker(selection: $weekdays)
-                    } else if frequencyMode == "weekly" {
-                        Stepper(value: $timesPerWeek, in: 1...6) {
-                            Text("Haftada \(timesPerWeek) kez")
+                if kind != .quit {
+                    Section {
+                        Picker("Sıklık", selection: $frequencyMode) {
+                            Text("Her gün").tag("daily")
+                            Text("Belirli günler").tag("days")
+                            Text("Haftalık hedef").tag("weekly")
                         }
-                        .accessibilityIdentifier("timesPerWeek")
-                    }
-                } header: {
-                    Text("Sıklık")
-                } footer: {
-                    if frequencyMode == "days" {
-                        Text("Seçmediğin günler serini bozmaz.")
-                    } else if frequencyMode == "weekly" {
-                        Text("Hangi gün yaptığın fark etmez. Seri, hedefi tutturduğun haftalarla sayılır.")
+                        .pickerStyle(.segmented)
+                        .accessibilityIdentifier("frequencyPicker")
+                        if frequencyMode == "days" {
+                            WeekdayPicker(selection: $weekdays)
+                        } else if frequencyMode == "weekly" {
+                            Stepper(value: $timesPerWeek, in: 1...6) {
+                                Text("Haftada \(timesPerWeek) kez")
+                            }
+                            .accessibilityIdentifier("timesPerWeek")
+                        }
+                    } header: {
+                        Text("Sıklık")
+                    } footer: {
+                        if frequencyMode == "days" {
+                            Text("Seçmediğin günler serini bozmaz.")
+                        } else if frequencyMode == "weekly" {
+                            Text("Hangi gün yaptığın fark etmez. Seri, hedefi tutturduğun haftalarla sayılır.")
+                        }
                     }
                 }
-                if HealthSync.reader.isAvailable {
+                if HealthSync.reader.isAvailable, kind == .check {
                     Section {
                         Picker("Sağlık verisi", selection: $metricRaw) {
                             Text("Yok").tag("")
@@ -223,6 +279,22 @@ struct HabitFormView: View {
         } else if target.healthKitTypeIdentifier != nil {
             target.healthKitTypeIdentifier = nil
             target.targetValue = 1
+        }
+        target.kind = kind
+        target.dayPart = DayPart(rawValue: dayPartRaw)
+        switch kind {
+        case .count:
+            target.targetValue = HealthMetric.parseTarget(countTargetText) ?? 8
+            target.unit = unit.trimmingCharacters(in: .whitespaces)
+        case .quit:
+            target.targetValue = 1
+            target.unit = ""
+            target.frequency = .daily
+            target.timesPerWeek = 7
+            target.weekdaysMask = 0
+        case .check:
+            if metric == nil { target.targetValue = 1 }
+            target.unit = ""
         }
         ReminderScheduler.sync(target)
         try? context.save()

@@ -19,12 +19,13 @@ struct HabitStats: Equatable {
         skippedDays: Set<Date> = [],
         schedule: HabitSchedule = .everyDay,
         today: Date = Date(),
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        brokenToday: Bool = false
     ) {
         let days = Set(completedDays.map { calendar.startOfDay(for: $0) })
         let start = calendar.startOfDay(for: today)
 
-        currentStreak = StreakCalculator.currentStreak(completedDays: days, skippedDays: skippedDays, schedule: schedule, today: today, calendar: calendar)
+        currentStreak = brokenToday ? 0 : StreakCalculator.currentStreak(completedDays: days, skippedDays: skippedDays, schedule: schedule, today: today, calendar: calendar)
         longestStreak = StreakCalculator.longestStreak(completedDays: days, skippedDays: skippedDays, schedule: schedule, calendar: calendar)
         totalDays = days.count
 
@@ -55,6 +56,8 @@ struct HabitStats: Equatable {
 
 extension HabitStats {
     init(habit: Habit, today: Date = Date()) {
-        self.init(completedDays: habit.completedDays, createdAt: habit.createdAt, skippedDays: habit.skippedDays, schedule: habit.schedule, today: today)
+        // Bırakma alışkanlığında bugünkü kaçamak seriyi hemen sıfırlar (Bugün ekranıyla aynı kural).
+        let brokenToday = habit.kind == .quit && !HabitActions.isDone(habit, on: today)
+        self.init(completedDays: habit.completedDays, createdAt: habit.createdAt, skippedDays: habit.skippedDays, schedule: habit.schedule, today: today, brokenToday: brokenToday)
     }
 }

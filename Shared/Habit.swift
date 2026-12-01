@@ -12,6 +12,10 @@ enum LogSource: String, Codable {
     case manual, widget, watch, healthKit
     /// Not a completion: the day was skipped on purpose and must not break the streak.
     case skipped
+    /// Not a completion: a counted habit that has not reached its daily target yet.
+    case partial
+    /// Not a completion: a slip on a quit habit; resets its counter.
+    case slip
 }
 
 // CloudKit rules followed in every model below: every stored property has a
@@ -28,6 +32,10 @@ final class Habit {
     var timesPerWeek: Int = 7
     /// Bit mask of scheduled weekdays (bit 0 = Sunday ... bit 6 = Saturday). 0 means every day.
     var weekdaysMask: Int = 0
+    /// HabitKind raw value: check, count or quit. Empty means check.
+    var kindRaw: String = ""
+    /// DayPart raw value: morning, noon, evening. Empty means any time.
+    var dayPartRaw: String = ""
     /// Numeric target per day (e.g. 20 pages). 1 means a simple check-off.
     var targetValue: Double = 1
     var unit: String = ""

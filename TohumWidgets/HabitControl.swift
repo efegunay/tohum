@@ -73,7 +73,7 @@ struct SetHabitDoneIntent: SetValueIntent {
     func perform() async throws -> some IntentResult {
         guard let uuid = UUID(uuidString: habitID) else { return .result() }
         let context = ModelContext(SharedStore.container)
-        if let habit = HabitIntentStore.habit(id: uuid, in: context), HabitActions.isDone(habit) != value {
+        if let habit = HabitIntentStore.habit(id: uuid, in: context), habit.kind != .quit, HabitActions.isDone(habit) != value {
             HabitActions.toggleToday(habit, in: context, source: .widget)
         }
         WidgetCenter.shared.reloadAllTimelines()

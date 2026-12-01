@@ -48,7 +48,8 @@ extension Habit {
 
     /// Yapıldı olarak işaretlenen günler ("atlandı" kayıtları hariç).
     var completedDays: Set<Date> {
-        Set((logs ?? []).filter { !$0.isSkip }.map(\.day))
+        if kind == .quit { return cleanDays() }
+        return Set((logs ?? []).filter(\.isCompletion).map(\.day))
     }
 
     /// Seriyi bozmadan atlanan günler (hastalık, tatil).
@@ -57,7 +58,9 @@ extension Habit {
     }
 
     var currentStreak: Int {
-        StreakCalculator.currentStreak(completedDays: completedDays, skippedDays: skippedDays, schedule: schedule)
+        // Bırakma alışkanlığında bugünkü kaçamak sayacı hemen sıfırlar (gün sonunu beklemez).
+        if kind == .quit, !HabitActions.isDone(self) { return 0 }
+        return StreakCalculator.currentStreak(completedDays: completedDays, skippedDays: skippedDays, schedule: schedule)
     }
 
     /// Bu hafta kaç kez yapıldı (haftalık hedefler için).

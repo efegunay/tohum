@@ -9,8 +9,18 @@ struct HabitRow: View {
     private var isDone: Bool { HabitActions.isDone(habit) }
     private var isSkipped: Bool { HabitActions.isSkipped(habit) }
 
+    @State private var confirmingSlip = false
+
     /// Seri ve nokta şeridinin altındaki kısa durum yazısı.
     private var scheduleNote: Text? {
+        if habit.kind == .quit {
+            if !isDone { return Text("Bugün kaçamak oldu. Yarın yeniden başlar.") }
+            return Text("\(habit.currentStreak) gündür tutuyor")
+        }
+        if habit.kind == .count, !isSkipped {
+            let progress = "\(HabitCountFormat.text(habit.countToday())) / \(HabitCountFormat.text(habit.targetValue))"
+            return Text(verbatim: habit.unit.isEmpty ? progress : "\(progress) \(habit.unit)")
+        }
         if isSkipped { return Text("Bugün atlandı, serin korunuyor") }
         if case .weekly(let times) = habit.schedule {
             return Text("Bu hafta \(habit.completionsThisWeek())/\(times)")
@@ -83,19 +93,61 @@ struct HabitRow: View {
             Spacer()
 
             Button(action: toggle) {
-                Image(systemName: isDone ? "checkmark.circle.fill" : (isSkipped ? "moon.zzz.fill" : "circle"))
+                Image(systemName: buttonSymbol)
                     .font(.title2)
-                    .foregroundStyle(isDone ? Color.green : Color.secondary)
+                    .foregroundStyle(buttonColor)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(isDone ? Text("İşareti kaldır") : Text("Tamamlandı olarak işaretle"))
+            .accessibilityLabel(buttonLabel)
+            .accessibilityIdentifier("habitButton")
+        }
+        .confirmationDialog("Bugün kaçamak oldu mu?", isPresented: $confirmingSlip, titleVisibility: .visible) {
+            Button("Evet, sayacı sıfırla", role: .destructive) {
+                HabitActions.toggleToday(habit, in: context)
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+            Button("Vazgeç", role: .cancel) {}
+        } message: {
+            Text("Olur böyle şeyler. Sayaç yarın yeniden başlar, önceki kayıtların silinmez.")
         }
         .padding(.vertical, 4)
         // Ayırıcı çizgi satırın solundan başlasın (varsayılan, ilk yazının hizasını alıyordu).
         .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
     }
 
+    private var buttonSymbol: String {
+        switch habit.kind {
+        case .quit: return isDone ? "checkmark.shield.fill" : "xmark.shield"
+        case .count where !isDone && !isSkipped: return "plus.circle"
+        default: return isDone ? "checkmark.circle.fill" : (isSkipped ? "moon.zzz.fill" : "circle")
+        }
+    }
+
+    private var buttonColor: Color {
+        if habit.kind == .quit { return isDone ? .green : .red }
+        if habit.kind == .count, !isDone, !isSkipped { return .green }
+        return isDone ? .green : .secondary
+    }
+
+    private var buttonLabel: Text {
+        switch habit.kind {
+        case .quit: return isDone ? Text("Kaçamak kaydet") : Text("Kaçamağı geri al")
+        case .count where !isDone: return Text("Bir artır")
+        default: return isDone ? Text("İşareti kaldır") : Text("Tamamlandı olarak işaretle")
+        }
+    }
+
     private func toggle() {
+        if habit.kind == .quit, isDone {
+            // Yanlışlıkla dokunuşla sayaç sıfırlanmasın.
+            confirmingSlip = true
+            return
+        }
+        if habit.kind == .count, !isDone {
+            HabitActions.increment(habit, in: context)
+            WidgetCenter.shared.reloadAllTimelines()
+            return
+        }
         HabitActions.toggleToday(habit, in: context)
         WidgetCenter.shared.reloadAllTimelines()
     }

@@ -14,16 +14,6 @@ final class TohumUITests: XCTestCase {
 
     // MARK: Yardımcılar
 
-    private func addHabit(_ name: String) {
-        app.buttons["Alışkanlık ekle"].tap()
-        let field = app.textFields["Alışkanlığın adı"]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap()
-        field.typeText(name)
-        app.buttons["Ekle"].tap()
-        XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))
-    }
-
     private func attachScreenshot(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
@@ -283,7 +273,7 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(bedtime.waitForExistence(timeout: 5), "Yatış saati ilerlemesi görünmeli")
 
         // İkisi de hedefi tuttuğu için dokunmadan işaretlenir.
-        XCTAssertEqual(app.buttons.matching(identifier: "checkmark.circle.fill").count, 2)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "İşareti kaldır")).count, 2)
         XCTAssertFalse(app.buttons["Tamamlandı olarak işaretle"].exists)
         attachScreenshot("saglik-uyku")
     }
@@ -421,6 +411,109 @@ final class TohumUITests: XCTestCase {
         cell.swipeRight()
         app.buttons["Atlamayı geri al"].tap()
         XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+    }
+
+    func testCountedHabitCountsUpToTargetAndDown() {
+        addHabit("Su", kind: "Say") {
+            let target = self.app.textFields["countTarget"]
+            XCTAssertTrue(target.waitForExistence(timeout: 5))
+            target.tap()
+            target.typeText("2")
+            let unit = self.app.textFields["countUnit"]
+            unit.tap()
+            unit.typeText("bardak")
+            self.attachScreenshot("tur-say")
+        }
+
+        let note = app.staticTexts["scheduleNote"]
+        let button = app.buttons["habitButton"]
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        XCTAssertEqual(note.label, "0 / 2 bardak")
+        XCTAssertEqual(button.label, "Bir artır")
+        button.tap()
+        XCTAssertEqual(note.label, "1 / 2 bardak")
+        button.tap()
+        XCTAssertEqual(note.label, "2 / 2 bardak")
+        XCTAssertEqual(button.label, "İşareti kaldır", "Hedefe ulaşınca gün tamamlanmış olmalı")
+        attachScreenshot("sayilan-tamam")
+
+        app.cells.containing(.staticText, identifier: "Su").firstMatch.press(forDuration: 1.0)
+        app.buttons["Bir azalt"].tap()
+        XCTAssertEqual(note.label, "1 / 2 bardak")
+        XCTAssertEqual(button.label, "Bir artır")
+    }
+
+    func testQuitHabitAsksBeforeRecordingSlip() {
+        addHabit("Sigara", kind: "Bırak") {
+            // Bırakma alışkanlığında sıklık seçilmez.
+            XCTAssertFalse(self.app.segmentedControls["frequencyPicker"].exists)
+            self.attachScreenshot("tur-birak")
+        }
+
+        let note = app.staticTexts["scheduleNote"]
+        let button = app.buttons["habitButton"]
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        XCTAssertEqual(note.label, "1 gündür tutuyor")
+
+        button.tap()
+        XCTAssertTrue(app.staticTexts["Bugün kaçamak oldu mu?"].waitForExistence(timeout: 5))
+        attachScreenshot("kacamak-onayi")
+        app.buttons["Evet, sayacı sıfırla"].tap()
+        XCTAssertEqual(note.label, "Bugün kaçamak oldu. Yarın yeniden başlar.")
+        attachScreenshot("kacamak-sonrasi")
+
+        // Kaçamak onay sorulmadan geri alınır.
+        button.tap()
+        XCTAssertEqual(note.label, "1 gündür tutuyor")
+    }
+
+    func testMorningRoutineWalksThroughHabits() {
+        addHabit("Esneme", dayPart: "Sabah")
+        addHabit("Kahvalti", dayPart: "Sabah")
+        addHabit("Kitap", dayPart: "Akşam")
+
+        XCTAssertTrue(app.staticTexts["Sabah"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Akşam"].exists)
+        // Tek alışkanlıklı bölümde rutin düğmesi çıkmaz.
+        XCTAssertFalse(app.buttons["startRoutine-evening"].exists)
+        attachScreenshot("gunun-bolumleri")
+
+        app.buttons["startRoutine-morning"].tap()
+        let name = app.staticTexts["routineHabitName"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertEqual(name.label, "Esneme")
+        attachScreenshot("rutin-adim")
+        app.buttons["routineDone"].tap()
+        XCTAssertEqual(name.label, "Kahvalti")
+        app.buttons["routineSkip"].tap()
+
+        let summary = app.staticTexts["routineSummary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertEqual(summary.label, "1/2 alışkanlık tamamlandı")
+        attachScreenshot("rutin-ozet")
+        app.buttons.matching(NSPredicate(format: "label == %@", "Kapat")).firstMatch.tap()
+
+        XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "İşareti kaldır")).count, 1)
+    }
+
+    /// Türü ve günün bölümü seçilebilen alışkanlık ekler. `configure`, tür seçildikten sonra formda çalışır.
+    private func addHabit(_ name: String, kind: String? = nil, dayPart: String? = nil, configure: (() -> Void)? = nil) {
+        app.buttons["Alışkanlık ekle"].tap()
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(name)
+        if let kind {
+            app.segmentedControls["kindPicker"].buttons[kind].tap()
+        }
+        if let dayPart {
+            app.buttons["dayPartPicker"].tap()
+            app.buttons[dayPart].tap()
+        }
+        configure?()
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))
     }
 
     /// Sağlık verisine bağlı bir alışkanlık ekler. `expecting`: seçimden sonra formda görünmesi gereken alanın kimliği.

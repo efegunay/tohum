@@ -16,6 +16,7 @@ struct TodayView: View {
     @State private var editing: Habit?
     @State private var focusing: Habit?
     @State private var showingHealthSettings = false
+    @State private var routine: RoutineRun?
     /// Widget'tan yapılan işaretlerin uygulama öne gelince görünmesi için listeyi yeniler.
     @State private var refreshToken = UUID()
 
@@ -40,26 +41,31 @@ struct TodayView: View {
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("focusFilterBanner")
                         }
-                        ForEach(visibleHabits) { habit in
-                            HabitRow(habit: habit)
-                                .swipeActions(edge: .leading) {
-                                    Button("Düzenle", systemImage: "pencil") { editing = habit }
-                                        .tint(.blue)
-                                    Button("Odaklan", systemImage: "timer") { focusing = habit }
-                                        .tint(.green)
-                                    if !HabitActions.isDone(habit) {
-                                        skipButton(for: habit).tint(.indigo)
-                                    }
+                        ForEach(groups, id: \.id) { group in
+                            Section {
+                                ForEach(group.habits) { habit in
+                                    row(for: habit)
                                 }
-                                .contextMenu {
-                                    Button("Odaklan", systemImage: "timer") { focusing = habit }
-                                    if !HabitActions.isDone(habit) {
-                                        skipButton(for: habit)
+                                .onDelete { delete(at: $0, in: group.habits) }
+                            } header: {
+                                if let part = group.part {
+                                    HStack {
+                                        Label(part.title, systemImage: part.symbol)
+                                        Spacer()
+                                        let pending = RoutineRun.pending(group.habits)
+                                        if pending.count > 1 {
+                                            Button("Rutini başlat") {
+                                                routine = RoutineRun(title: part.title, habits: pending)
+                                            }
+                                            .font(.caption.weight(.semibold))
+                                            .accessibilityIdentifier("startRoutine-\(part.rawValue)")
+                                        }
                                     }
-                                    Button("Düzenle", systemImage: "pencil") { editing = habit }
+                                } else if groups.count > 1 {
+                                    Text("Gün içinde")
                                 }
+                            }
                         }
-                        .onDelete(perform: delete)
                     }
                     .id(refreshToken)
                 }
@@ -95,6 +101,9 @@ struct TodayView: View {
             .fullScreenCover(item: $focusing) { habit in
                 FocusView(habit: habit)
             }
+            .fullScreenCover(item: $routine) { run in
+                RoutineFlowView(run: run)
+            }
         }
     }
 
@@ -123,8 +132,40 @@ struct TodayView: View {
         }
     }
 
-    private func delete(at offsets: IndexSet) {
-        let shown = visibleHabits
+    /// Günün bölümüne göre gruplar. Hiçbir alışkanlığa bölüm verilmediyse tek, başlıksız grup olur.
+    private var groups: [HabitGroup] {
+        HabitGroup.make(visibleHabits)
+    }
+
+    @ViewBuilder
+    private func row(for habit: Habit) -> some View {
+        HabitRow(habit: habit)
+            .swipeActions(edge: .leading) {
+                Button("Düzenle", systemImage: "pencil") { editing = habit }
+                    .tint(.blue)
+                Button("Odaklan", systemImage: "timer") { focusing = habit }
+                    .tint(.green)
+                if habit.kind != .quit, !HabitActions.isDone(habit) {
+                    skipButton(for: habit).tint(.indigo)
+                }
+            }
+            .contextMenu {
+                Button("Odaklan", systemImage: "timer") { focusing = habit }
+                if habit.kind == .count, habit.countToday() > 0 {
+                    Button("Bir azalt", systemImage: "minus.circle") {
+                        HabitActions.increment(habit, by: -1, in: context)
+                        refreshToken = UUID()
+                        WidgetCenter.shared.reloadAllTimelines()
+                    }
+                }
+                if habit.kind != .quit, !HabitActions.isDone(habit) {
+                    skipButton(for: habit)
+                }
+                Button("Düzenle", systemImage: "pencil") { editing = habit }
+            }
+    }
+
+    private func delete(at offsets: IndexSet, in shown: [Habit]) {
         for index in offsets {
             ReminderScheduler.cancel(habitID: shown[index].id)
             context.delete(shown[index])

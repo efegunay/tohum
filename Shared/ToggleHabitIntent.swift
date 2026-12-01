@@ -21,7 +21,13 @@ struct ToggleHabitIntent: AppIntent {
         var descriptor = FetchDescriptor<Habit>(predicate: #Predicate { $0.id == uuid })
         descriptor.fetchLimit = 1
         if let habit = try context.fetch(descriptor).first {
-            HabitActions.toggleToday(habit, in: context, source: .widget)
+            if habit.kind == .count, !HabitActions.isDone(habit) {
+                // Sayılan alışkanlıkta her dokunuş bir artırır.
+                HabitActions.increment(habit, in: context, source: .widget)
+            } else if habit.kind != .quit {
+                // Bırakma alışkanlığı widget'tan değiştirilmez: yanlışlıkla kaçamak kaydedilmesin.
+                HabitActions.toggleToday(habit, in: context, source: .widget)
+            }
         }
         WidgetCenter.shared.reloadAllTimelines()
         return .result()
