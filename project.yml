@@ -27,6 +27,7 @@ targets:
       properties:
         aps-environment: development
         com.apple.developer.icloud-container-identifiers: [iCloud.com.efegunay.tohum]
+        com.apple.developer.healthkit: true
         com.apple.developer.icloud-services: [CloudKit]
         com.apple.security.application-groups: [group.com.efegunay.tohum]
     # Xcode'un otomatik Info.plist'i UIBackgroundModes anahtarını üretmiyor
@@ -39,6 +40,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         # iCloud'dan gelen değişiklikler uygulama arkadayken de alınabilsin.
         UIBackgroundModes: [remote-notification]
+        NSHealthShareUsageDescription: "Tohum, seçtiğin alışkanlıkları adım ve egzersiz gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum

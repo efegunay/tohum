@@ -24,6 +24,7 @@ Gereken: Xcode 16 ya da üstü, iOS 18 ya da üstü.
 - `Shared`: uygulama ve widget ortak kodu. SwiftData modelleri, ortak veritabanı, seri hesabı, widget düğmesinin işlemi.
 - `Tohum/Logic`: hatırlatıcılar, iCloud'dan gelen değişikliklerin izlenmesi, günlük.
 - `Tohum/AI`: günlük yorumu için AI sağlayıcıları, Anahtar Zinciri.
+- `Tohum/Health`: Apple Sağlık verisine bağlı alışkanlıklar (yalnızca okuma).
 - `TohumWidgets`: ana ekran ve kilit ekranı widget'ları.
 - `Tohum/Views`: SwiftUI ekranları.
 - `TohumTests`: birim testleri.

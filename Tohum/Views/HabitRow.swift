@@ -33,6 +33,19 @@ struct HabitRow: View {
                             .accessibilityLabel(Text("Hatırlatıcı açık"))
                     }
                 }
+                if let metric = HealthMetric(typeIdentifier: habit.healthKitTypeIdentifier) {
+                    // Label liste içinde ikonla yazı arasına fazla boşluk bırakıyor; HStack ile yan yana durur.
+                    HStack(spacing: 4) {
+                        Image(systemName: "heart.fill")
+                        Text(verbatim: metric.progressText(
+                            value: HealthProgress.shared.values[habit.id] ?? 0,
+                            target: habit.targetValue
+                        ))
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("healthProgress")
+                }
                 HStack(spacing: 4) {
                     ForEach(Array(StreakCalculator.lastSevenDays(completedDays: completedDays).enumerated()), id: \.offset) { _, done in
                         RoundedRectangle(cornerRadius: 2)

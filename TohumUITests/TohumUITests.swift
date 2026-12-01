@@ -189,4 +189,29 @@ final class TohumUITests: XCTestCase {
         app.buttons["Kapalı"].tap()
         app.buttons["Bitti"].tap()
     }
+
+    func testHealthLinkedHabitMarksItself() {
+        // Sahte Sağlık verisi: bugün 9.000 adım.
+        app.terminate()
+        app.launchArguments.append("-uiTestingHealth")
+        app.launch()
+
+        app.buttons["Alışkanlık ekle"].tap()
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Yürüyüş")
+        // Menü düğmesinin etiketi seçili değeri de içerir ("Sağlık verisi, Yok").
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch.tap()
+        app.buttons["Adım"].tap()
+        XCTAssertTrue(app.textFields["healthTarget"].waitForExistence(timeout: 5))
+        attachScreenshot("saglik-formu")
+        app.buttons["Ekle"].tap()
+
+        // Hedef (8.000) aşıldığı için dokunmadan işaretlenir.
+        XCTAssertTrue(app.buttons["İşareti kaldır"].waitForExistence(timeout: 5))
+        let progress = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "adım")).firstMatch
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        attachScreenshot("saglik-isaretli")
+    }
 }

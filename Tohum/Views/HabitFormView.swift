@@ -16,6 +16,9 @@ struct HabitFormView: View {
     @State private var reminderOn: Bool
     @State private var reminderTime: Date
     @State private var showingDeniedAlert = false
+    /// Bağlı Sağlık verisi; boş metin "yok" demek.
+    @State private var metricRaw: String
+    @State private var targetText: String
 
     private let icons = ["leaf", "book", "figure.run", "drop", "bed.double", "fork.knife", "brain.head.profile", "pencil"]
 
@@ -28,6 +31,15 @@ struct HabitFormView: View {
         components.hour = habit?.reminderHour ?? 9
         components.minute = habit?.reminderMinute ?? 0
         _reminderTime = State(initialValue: Calendar.current.date(from: components) ?? Date())
+        let metric = HealthMetric(typeIdentifier: habit?.healthKitTypeIdentifier)
+        _metricRaw = State(initialValue: metric?.rawValue ?? "")
+        _targetText = State(initialValue: metric == nil ? "" : Self.targetString(habit?.targetValue ?? 0))
+    }
+
+    private var metric: HealthMetric? { HealthMetric(rawValue: metricRaw) }
+
+    private static func targetString(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0...1)).grouping(.never))
     }
 
     private var trimmedName: String {
@@ -53,6 +65,31 @@ struct HabitFormView: View {
                     if reminderOn {
                         DatePicker("Saat", selection: $reminderTime, displayedComponents: .hourAndMinute)
                     }
+                }
+                if HealthSync.reader.isAvailable {
+                    Section {
+                        Picker("Sağlık verisi", selection: $metricRaw) {
+                            Text("Yok").tag("")
+                            ForEach(HealthMetric.allCases) { option in
+                                Text(verbatim: option.title).tag(option.rawValue)
+                            }
+                        }
+                        if let metric {
+                            HStack {
+                                Text("Günlük hedef")
+                                Spacer()
+                                TextField(Self.targetString(metric.defaultTarget), text: $targetText)
+                                    .keyboardType(.decimalPad)
+                                    .multilineTextAlignment(.trailing)
+                                    .frame(maxWidth: 120)
+                                    .accessibilityIdentifier("healthTarget")
+                                Text(verbatim: metric.unitLabel).foregroundStyle(.secondary)
+                            }
+                        }
+                    } footer: {
+                        Text("Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık kendiliğinden işaretlenir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.")
+                    }
+                    .onChange(of: metricRaw) { _, _ in targetText = "" }
                 }
             }
             .navigationTitle(habit == nil ? Text("Yeni alışkanlık") : Text("Alışkanlığı düzenle"))
@@ -102,8 +139,19 @@ struct HabitFormView: View {
             target.reminderHour = nil
             target.reminderMinute = nil
         }
+        if let metric {
+            target.healthKitTypeIdentifier = metric.typeIdentifier
+            target.targetValue = HealthMetric.parseTarget(targetText) ?? metric.defaultTarget
+        } else if target.healthKitTypeIdentifier != nil {
+            target.healthKitTypeIdentifier = nil
+            target.targetValue = 1
+        }
         ReminderScheduler.sync(target)
         try? context.save()
+        if let metric {
+            _ = await HealthSync.reader.requestAccess(to: [metric])
+            await HealthSync.syncToday(in: context)
+        }
         WidgetCenter.shared.reloadAllTimelines()
 
         if reminderOn && !allowed {

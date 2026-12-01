@@ -40,8 +40,12 @@ struct TodayView: View {
             }
             .navigationTitle("Bugün")
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { refreshToken = UUID() }
+                if phase == .active {
+                    refreshToken = UUID()
+                    Task { await HealthSync.syncToday(in: context) }
+                }
             }
+            .task { await HealthSync.syncToday(in: context) }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Alışkanlık ekle", systemImage: "plus") { showingAdd = true }
