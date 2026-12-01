@@ -63,10 +63,21 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+  TohumUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TohumUITests]
+    dependencies:
+      - target: Tohum
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum.uitests
+        TEST_TARGET_NAME: Tohum
 schemes:
   Tohum:
     build:
       targets:
         Tohum: all
     test:
-      targets: [TohumTests]
+      targets: [TohumTests, TohumUITests]

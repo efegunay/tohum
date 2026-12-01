@@ -24,6 +24,7 @@ Gereken: Xcode 16 ya da üstü, iOS 18 ya da üstü.
 - `TohumWidgets`: ana ekran ve kilit ekranı widget'ları.
 - `Tohum/Views`: SwiftUI ekranları.
 - `TohumTests`: birim testleri.
+- `TohumUITests`: ekranları simülatörde dolaşan otomatik testler.
 
 ## Lisans
 

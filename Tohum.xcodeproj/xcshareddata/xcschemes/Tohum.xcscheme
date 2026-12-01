@@ -51,6 +51,17 @@
                ReferencedContainer = "container:Tohum.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "4B98C0B688DA041AA74E7A17"
+               BuildableName = "TohumUITests.xctest"
+               BlueprintName = "TohumUITests"
+               ReferencedContainer = "container:Tohum.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

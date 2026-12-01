@@ -18,6 +18,12 @@ enum SharedStore {
     }
 
     static let container: ModelContainer = {
+        // Ekran testleri her seferinde boş ve geçici bir veritabanıyla başlar;
+        // böylece testler kullanıcının gerçek verisine dokunmaz.
+        if ProcessInfo.processInfo.arguments.contains("-uiTesting"),
+           let memory = try? inMemoryContainer() {
+            return memory
+        }
         let configuration = ModelConfiguration(
             schema: schema,
             url: storeURL,

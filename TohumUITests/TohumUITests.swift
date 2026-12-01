@@ -1,0 +1,121 @@
+import XCTest
+
+/// Ekranları gerçek bir kullanıcı gibi dolaşan testler. Her test boş, geçici bir
+/// veritabanıyla ve Türkçe arayüzle başlar.
+final class TohumUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
+        app.launch()
+    }
+
+    // MARK: Yardımcılar
+
+    private func addHabit(_ name: String) {
+        app.buttons["Alışkanlık ekle"].tap()
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(name)
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))
+    }
+
+    private func attachScreenshot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    // MARK: Testler
+
+    func testEmptyStateOnFirstLaunch() {
+        XCTAssertTrue(app.staticTexts["Henüz alışkanlık yok"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Bugün"].exists)
+        attachScreenshot("bos-ekran")
+    }
+
+    func testAddButtonDisabledWhileNameIsEmpty() {
+        app.buttons["Alışkanlık ekle"].tap()
+        XCTAssertTrue(app.buttons["Ekle"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Ekle"].isEnabled)
+        app.buttons["Vazgeç"].tap()
+        XCTAssertTrue(app.staticTexts["Henüz alışkanlık yok"].waitForExistence(timeout: 5))
+    }
+
+    func testAddThenToggleToday() {
+        addHabit("Kitap oku")
+
+        let mark = app.buttons["Tamamlandı olarak işaretle"]
+        XCTAssertTrue(mark.exists)
+        mark.tap()
+
+        let unmark = app.buttons["İşareti kaldır"]
+        XCTAssertTrue(unmark.waitForExistence(timeout: 5))
+        attachScreenshot("isaretli")
+
+        unmark.tap()
+        XCTAssertTrue(app.buttons["Tamamlandı olarak işaretle"].waitForExistence(timeout: 5))
+    }
+
+    func testEditRenamesHabit() {
+        addHabit("Yuruyus")
+
+        // Kaydırma hücrenin üzerinde yapılır; yalnızca yazının üzerinde yapılınca çok kısa kalıyor.
+        app.cells.containing(.staticText, identifier: "Yuruyus").firstMatch.swipeRight()
+        app.buttons["Düzenle"].tap()
+
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "Yuruyus", "Form var olan adla açılmalı")
+        // Test dokunuşu imleci her zaman sona koymuyor (bazen var olan yazıyı seçiyor);
+        // bu yüzden alan önce temizlenir, sonra yeni ad baştan yazılır.
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12))
+        field.typeText("Yuruyus 30 dk")
+        app.buttons["Kaydet"].tap()
+
+        XCTAssertTrue(app.staticTexts["Yuruyus 30 dk"].waitForExistence(timeout: 5))
+    }
+
+    func testReminderToggleRevealsTimePicker() {
+        app.buttons["Alışkanlık ekle"].tap()
+        let toggle = app.switches["Hatırlatıcı"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.datePickers.firstMatch.exists)
+        toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap()
+        XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 5))
+        attachScreenshot("hatirlatici-formu")
+    }
+
+    func testDeleteReturnsToEmptyState() {
+        addHabit("Su ic")
+
+        app.cells.containing(.staticText, identifier: "Su ic").firstMatch.swipeLeft()
+        app.buttons["Sil"].tap()
+
+        XCTAssertTrue(app.staticTexts["Henüz alışkanlık yok"].waitForExistence(timeout: 5))
+    }
+
+    func testStatsReflectTodaysCheck() {
+        addHabit("Kitap oku")
+        app.buttons["Tamamlandı olarak işaretle"].tap()
+
+        app.tabBars.buttons["İstatistik"].tap()
+
+        XCTAssertTrue(app.staticTexts["1/1"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Son 30 gün"].exists)
+        let fullRate = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '100'")).firstMatch
+        XCTAssertTrue(fullRate.exists, "Bugün eklenip işaretlenen alışkanlığın oranı %100 olmalı")
+        attachScreenshot("istatistik")
+    }
+
+    func testStatsEmptyState() {
+        app.tabBars.buttons["İstatistik"].tap()
+        XCTAssertTrue(app.staticTexts["Henüz istatistik yok"].waitForExistence(timeout: 5))
+    }
+}
