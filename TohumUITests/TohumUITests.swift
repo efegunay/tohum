@@ -182,6 +182,7 @@ final class TohumUITests: XCTestCase {
         app.buttons["Claude (kendi anahtarın)"].tap()
         XCTAssertTrue(app.secureTextFields["apiKeyField"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Anahtarı kaydet"].isEnabled)
+        XCTAssertTrue(app.descendants(matching: .any)["getKeyLink"].exists)
         attachScreenshot("ai-ayarlari-claude")
         app.buttons["Gemini (kendi anahtarın)"].tap()
         XCTAssertTrue(app.secureTextFields["apiKeyField"].waitForExistence(timeout: 5))

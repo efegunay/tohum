@@ -46,6 +46,16 @@ enum AIProviderKind: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Sağlayıcının API anahtarı oluşturma sayfası; cihaz dışına çıkmayan seçeneklerde nil.
+    var keyPageURL: URL? {
+        switch self {
+        case .off, .onDevice: nil
+        case .anthropic: URL(string: "https://platform.claude.com/settings/keys")
+        case .openAI: URL(string: "https://platform.openai.com/api-keys")
+        case .google: URL(string: "https://aistudio.google.com/apikey")
+        }
+    }
+
     var modelKey: String { "ai.\(rawValue).model" }
 }
 

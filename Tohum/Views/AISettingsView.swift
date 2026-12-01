@@ -74,10 +74,25 @@ struct AISettingsView: View {
     private func cloudSections(for provider: AIProviderKind) -> some View {
         let company = provider.company ?? ""
         Section {
-            SecureField("API anahtarı", text: $keyDraft)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .accessibilityIdentifier("apiKeyField")
+            if let url = provider.keyPageURL {
+                // Anahtarı nereden alacağını aramak zorunda kalmasın: sağlayıcının anahtar sayfası açılır.
+                Link(destination: url) {
+                    Label("\(company) sitesinden anahtar al", systemImage: "arrow.up.right.square")
+                }
+                .accessibilityIdentifier("getKeyLink")
+            }
+            HStack {
+                SecureField("API anahtarı", text: $keyDraft)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .accessibilityIdentifier("apiKeyField")
+                // Kopyalanan anahtarı tek dokunuşla alır; pano yalnızca bu düğmeye basılınca okunur.
+                PasteButton(payloadType: String.self) { strings in
+                    keyDraft = strings.first?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                }
+                .labelStyle(.iconOnly)
+                .buttonBorderShape(.capsule)
+            }
             if hasSavedKey {
                 Label("Anahtar bu cihazda kayıtlı.", systemImage: "key.fill")
                     .foregroundStyle(.green)

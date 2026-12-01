@@ -126,6 +126,16 @@ final class JournalAITests: XCTestCase {
         XCTAssertEqual(AISettings.model(for: .anthropic, defaults: defaults), "claude-haiku-5-5")
     }
 
+    func testEveryCloudProviderHasAnHTTPSKeyPage() {
+        for provider in AIProviderKind.allCases {
+            if provider.sendsDataOffDevice {
+                XCTAssertEqual(provider.keyPageURL?.scheme, "https", provider.rawValue)
+            } else {
+                XCTAssertNil(provider.keyPageURL)
+            }
+        }
+    }
+
     func testOnlyCloudProvidersSendDataOffDevice() {
         XCTAssertEqual(AIProviderKind.allCases.filter(\.sendsDataOffDevice), [.anthropic, .openAI, .google])
     }

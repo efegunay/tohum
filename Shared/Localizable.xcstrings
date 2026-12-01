@@ -1071,6 +1071,16 @@
           }
         }
       }
+    },
+    "%@ sitesinden anahtar al": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get a key from %@"
+          }
+        }
+      }
     }
   }
 }
