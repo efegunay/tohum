@@ -601,6 +601,346 @@
           }
         }
       }
+    },
+    "Kapalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "Cihaz üstü (Apple)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device (Apple)"
+          }
+        }
+      }
+    },
+    "Claude (kendi anahtarın)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude (your own key)"
+          }
+        }
+      }
+    },
+    "AI kapalı. Ayarlardan bir seçenek belirle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI is off. Pick an option in settings."
+          }
+        }
+      }
+    },
+    "API anahtarı girilmemiş. AI ayarlarından anahtarını ekle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No API key entered. Add your key in AI settings."
+          }
+        }
+      }
+    },
+    "API anahtarı kabul edilmedi. Anahtarı kontrol et.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The API key was rejected. Check your key."
+          }
+        }
+      }
+    },
+    "Çok fazla istek gönderildi ya da kotan doldu. Biraz sonra yeniden dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many requests or your quota is used up. Try again in a bit."
+          }
+        }
+      }
+    },
+    "Model bu yazıya yorum yapmadı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model declined to comment on this entry."
+          }
+        }
+      }
+    },
+    "Modelden boş yanıt geldi. Yeniden dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned an empty reply. Try again."
+          }
+        }
+      }
+    },
+    "Sunucu hatası (%lld): %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server error (%lld): %@"
+          }
+        }
+      }
+    },
+    "Bağlantı kurulamadı: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not connect: %@"
+          }
+        }
+      }
+    },
+    "Bu cihaz Apple Intelligence'ı desteklemiyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device doesn't support Apple Intelligence."
+          }
+        }
+      }
+    },
+    "Apple Intelligence kapalı. Ayarlar'dan açabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is turned off. You can turn it on in Settings."
+          }
+        }
+      }
+    },
+    "Cihaz üstü model henüz hazır değil (indiriliyor olabilir). Biraz sonra yeniden dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The on-device model isn't ready yet (it may be downloading). Try again in a bit."
+          }
+        }
+      }
+    },
+    "Cihaz üstü model şu an kullanılamıyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The on-device model is unavailable right now."
+          }
+        }
+      }
+    },
+    "Cihaz üstü AI için iOS 26 ya da üstü gerekir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device AI requires iOS 26 or later."
+          }
+        }
+      }
+    },
+    "Yorumu kim yazsın?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who should write the comment?"
+          }
+        }
+      }
+    },
+    "AI yorumu isteğe bağlıdır. Sen \"AI yorumu al\" düğmesine basmadıkça hiçbir yazı hiçbir yere gönderilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI comments are optional. Nothing you write is sent anywhere unless you tap \"Get AI comment\"."
+          }
+        }
+      }
+    },
+    "Cihaz üstü model hazır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The on-device model is ready."
+          }
+        }
+      }
+    },
+    "Yazın telefonundan çıkmaz. Anahtar ya da hesap gerekmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your writing never leaves your phone. No key or account needed."
+          }
+        }
+      }
+    },
+    "API anahtarı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key"
+          }
+        }
+      }
+    },
+    "Anahtar bu cihazda kayıtlı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A key is saved on this device."
+          }
+        }
+      }
+    },
+    "Anahtarı sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete key"
+          }
+        }
+      }
+    },
+    "Anahtarı kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save key"
+          }
+        }
+      }
+    },
+    "Anthropic API anahtarı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic API key"
+          }
+        }
+      }
+    },
+    "Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yorum istediğinde yazın, ruh halin ve bugünkü alışkanlıklarının adları telefonundan doğrudan Anthropic'e gönderilir; arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi Anthropic hesabına yansır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your key is stored only in this phone's Keychain. When you ask for a comment, your entry, mood and the names of today's habits are sent from your phone directly to Anthropic; there is no server of ours in between. Usage is billed to your own Anthropic account."
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "Boş bırakırsan %@ kullanılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If left empty, %@ is used."
+          }
+        }
+      }
+    },
+    "AI ayarları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI settings"
+          }
+        }
+      }
+    },
+    "AI yorumu al": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get AI comment"
+          }
+        }
+      }
+    },
+    "Yorumu yenile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh comment"
+          }
+        }
+      }
+    },
+    "AI yorumu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI comment"
+          }
+        }
+      }
+    },
+    "Cihaz üstü model telefonunun dilini henüz desteklemiyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The on-device model doesn't support your phone's language yet."
+          }
+        }
+      }
+    },
+    "Cihaz üstü model yorum üretemedi. Biraz sonra yeniden dene ya da AI ayarlarından başka bir seçenek belirle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The on-device model couldn't write a comment. Try again in a bit or pick another option in AI settings."
+          }
+        }
+      }
     }
   }
 }

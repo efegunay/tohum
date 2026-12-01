@@ -149,4 +149,41 @@ final class TohumUITests: XCTestCase {
         app.buttons["Vazgeç"].tap()
         XCTAssertTrue(saved.waitForExistence(timeout: 5))
     }
+
+    func testAICommentWithStub() {
+        // Ağa çıkmayan sahte yorumcu ile yeniden başlat.
+        app.terminate()
+        app.launchArguments.append("-uiTestingAI")
+        app.launch()
+
+        app.tabBars.buttons["Günlük"].tap()
+        app.buttons["Bugünü yaz"].tap()
+        let editor = app.textViews["journalText"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        editor.tap()
+        editor.typeText("Erken kalktım.")
+        app.buttons["Bitti"].tap()
+
+        let ask = app.buttons["AI yorumu al"]
+        XCTAssertTrue(ask.waitForExistence(timeout: 5))
+        ask.tap()
+        XCTAssertTrue(app.staticTexts["Test yorumu: Erken kalktım."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Yorumu yenile"].exists)
+        attachScreenshot("gunluk-ai-yorumu")
+        app.buttons["Kaydet"].tap()
+        XCTAssertTrue(app.staticTexts["Test yorumu: Erken kalktım."].waitForExistence(timeout: 5))
+    }
+
+    func testAISettingsScreen() {
+        app.tabBars.buttons["Günlük"].tap()
+        app.buttons["AI ayarları"].tap()
+        XCTAssertTrue(app.navigationBars["AI ayarları"].waitForExistence(timeout: 5))
+        attachScreenshot("ai-ayarlari-kapali")
+        app.buttons["Claude (kendi anahtarın)"].tap()
+        XCTAssertTrue(app.secureTextFields["apiKeyField"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Anahtarı kaydet"].isEnabled)
+        attachScreenshot("ai-ayarlari-claude")
+        app.buttons["Kapalı"].tap()
+        app.buttons["Bitti"].tap()
+    }
 }

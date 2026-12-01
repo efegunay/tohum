@@ -5,6 +5,7 @@ struct JournalView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \JournalEntry.date, order: .reverse) private var entries: [JournalEntry]
     @State private var editingDate: EditingDate?
+    @State private var showingAISettings = false
 
     private struct EditingDate: Identifiable {
         let date: Date
@@ -62,8 +63,16 @@ struct JournalView: View {
                 }
             }
             .navigationTitle("Günlük")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("AI ayarları", systemImage: "sparkles") { showingAISettings = true }
+                }
+            }
             .sheet(item: $editingDate) { item in
                 JournalEditorView(date: item.date)
+            }
+            .sheet(isPresented: $showingAISettings) {
+                AISettingsView()
             }
         }
     }
@@ -97,6 +106,12 @@ private struct JournalEntryRow: View {
                         .foregroundStyle(showsDate ? .secondary : .primary)
                 } else if let mood = JournalMood(rawValue: entry.mood) {
                     Text(verbatim: mood.label).foregroundStyle(.secondary)
+                }
+                if !showsDate, let comment = entry.aiComment, !comment.isEmpty {
+                    Label { Text(verbatim: comment) } icon: { Image(systemName: "sparkles") }
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 4)
                 }
             }
             Spacer(minLength: 0)
