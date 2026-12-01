@@ -37,10 +37,12 @@ private struct SummaryRow: View {
     let habits: [Habit]
 
     var body: some View {
-        let done = habits.filter { HabitActions.isDone($0) }.count
+        // Bugün planlı olmayan alışkanlıklar paydaya girmez (yapıldıysa yine sayılır).
+        let today = habits.filter { HabitActions.isDone($0) || ($0.schedule.isScheduled(on: Date()) && !HabitActions.isSkipped($0)) }
+        let done = today.filter { HabitActions.isDone($0) }.count
         let best = habits.map { HabitStats(habit: $0).longestStreak }.max() ?? 0
         HStack {
-            StatTile(value: Text(verbatim: "\(done)/\(habits.count)"), label: Text("Bugün"))
+            StatTile(value: Text(verbatim: "\(done)/\(today.count)"), label: Text("Bugün"))
             Divider()
             StatTile(value: Text(verbatim: "\(best)"), label: Text("En uzun seri"))
         }

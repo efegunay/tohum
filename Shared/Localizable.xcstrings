@@ -1853,6 +1853,226 @@
           }
         }
       }
+    },
+    "Alışkanlığı tamamla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete habit"
+          }
+        }
+      }
+    },
+    "Seçtiğin alışkanlığı bugün için tamamlandı olarak işaretler.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marks the habit you pick as done for today."
+          }
+        }
+      }
+    },
+    "${habit} alışkanlığını tamamla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete ${habit}"
+          }
+        }
+      }
+    },
+    "Bu alışkanlığı bulamadım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I couldn't find that habit."
+          }
+        }
+      }
+    },
+    "%@ bugün zaten tamamlanmış.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is already done today."
+          }
+        }
+      }
+    },
+    "%@ tamamlandı. Serin %lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is done. Your streak is %2$lld."
+          }
+        }
+      }
+    },
+    "Bugün kalan alışkanlıklar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habits left today"
+          }
+        }
+      }
+    },
+    "Bugün henüz tamamlamadığın alışkanlıkları söyler.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells you which habits you haven't done yet today."
+          }
+        }
+      }
+    },
+    "Henüz alışkanlığın yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don't have any habits yet."
+          }
+        }
+      }
+    },
+    "Bugünkü alışkanlıklarının hepsi tamam.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All of today's habits are done."
+          }
+        }
+      }
+    },
+    "Bugün kalanlar: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left today: %@."
+          }
+        }
+      }
+    },
+    "Bugün kalanlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left today"
+          }
+        }
+      }
+    },
+    "Alışkanlıkları filtrele": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter habits"
+          }
+        }
+      }
+    },
+    "Bu Odak açıkken Tohum'da yalnızca seçtiğin alışkanlıklar görünür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While this Focus is on, Tohum shows only the habits you pick."
+          }
+        }
+      }
+    },
+    "Gösterilecek alışkanlıklar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habits to show"
+          }
+        }
+      }
+    },
+    "Bütün alışkanlıklar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All habits"
+          }
+        }
+      }
+    },
+    "%lld alışkanlık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld habits"
+          }
+        }
+      }
+    },
+    "Tamamlandı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Bekliyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not done"
+          }
+        }
+      }
+    },
+    "Seçtiğin alışkanlığı tek dokunuşla işaretle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark the habit you pick with one tap."
+          }
+        }
+      }
+    },
+    "Alışkanlık seç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose habit"
+          }
+        }
+      }
+    },
+    "Odak filtresi açık: %lld/%lld alışkanlık gösteriliyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus filter on: showing %1$lld of %2$lld habits"
+          }
+        }
+      }
     }
   }
 }

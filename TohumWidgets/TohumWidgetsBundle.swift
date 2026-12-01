@@ -6,5 +6,6 @@ struct TohumWidgetsBundle: WidgetBundle {
     var body: some Widget {
         TodayWidget()
         FocusLiveActivity()
+        HabitControl()
     }
 }

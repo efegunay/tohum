@@ -1,0 +1,76 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "${applicationName} uygulamasında ${habit} alışkanlığını tamamla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete ${habit} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} uygulamasında ${habit} işaretle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark ${habit} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} ile ${habit} tamamla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check off ${habit} with ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} alışkanlığımı tamamla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete my habit in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} uygulamasında bugün ne kaldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's left today in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} bugün ne kaldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} what's left today"
+          }
+        }
+      }
+    },
+    "${applicationName} bugün kalanlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} habits left today"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

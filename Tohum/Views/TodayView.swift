@@ -7,6 +7,11 @@ struct TodayView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder)
     private var habits: [Habit]
+    /// Bir Odak modu filtre uyguluyorsa yalnızca seçilen alışkanlıklar.
+    private var visibleHabits: [Habit] {
+        FocusFilterStore.visible(habits, ids: FocusFilterStore.habitIDs) { $0.id }
+    }
+
     @State private var showingAdd = false
     @State private var editing: Habit?
     @State private var focusing: Habit?
@@ -25,7 +30,17 @@ struct TodayView: View {
                     )
                 } else {
                     List {
-                        ForEach(habits) { habit in
+                        if visibleHabits.count < habits.count {
+                            Label {
+                                Text("Odak filtresi açık: \(visibleHabits.count)/\(habits.count) alışkanlık gösteriliyor")
+                            } icon: {
+                                Image(systemName: "moon.fill")
+                            }
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("focusFilterBanner")
+                        }
+                        ForEach(visibleHabits) { habit in
                             HabitRow(habit: habit)
                                 .swipeActions(edge: .leading) {
                                     Button("Düzenle", systemImage: "pencil") { editing = habit }
@@ -109,9 +124,10 @@ struct TodayView: View {
     }
 
     private func delete(at offsets: IndexSet) {
+        let shown = visibleHabits
         for index in offsets {
-            ReminderScheduler.cancel(habitID: habits[index].id)
-            context.delete(habits[index])
+            ReminderScheduler.cancel(habitID: shown[index].id)
+            context.delete(shown[index])
         }
         try? context.save()
         WidgetCenter.shared.reloadAllTimelines()
