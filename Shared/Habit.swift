@@ -36,6 +36,11 @@ final class Habit {
     var kindRaw: String = ""
     /// DayPart raw value: morning, noon, evening. Empty means any time.
     var dayPartRaw: String = ""
+    /// HKWorkoutActivityType raw value a workout habit is limited to. 0 means any workout.
+    var workoutTypeRaw: Int = 0
+    /// Time window (minutes since midnight) a workout must start in. -1 means no limit.
+    var windowStartMinute: Int = -1
+    var windowEndMinute: Int = -1
     /// Numeric target per day (e.g. 20 pages). 1 means a simple check-off.
     var targetValue: Double = 1
     var unit: String = ""

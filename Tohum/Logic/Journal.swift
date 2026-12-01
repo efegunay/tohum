@@ -95,4 +95,26 @@ enum JournalActions {
         try? context.save()
         return entry
     }
+
+    /// Bugünün kaydının sonuna bir not ekler; kayıt yoksa oluşturur. Ruh haline dokunmaz.
+    @discardableResult
+    static func append(
+        _ note: String,
+        date: Date = Date(),
+        in context: ModelContext,
+        calendar: Calendar = .current
+    ) -> JournalEntry? {
+        let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return entry(for: date, in: context, calendar: calendar) }
+        let existing = entry(for: date, in: context, calendar: calendar)
+        let text = [existing?.text ?? "", trimmed].filter { !$0.isEmpty }.joined(separator: "\n\n")
+        return save(
+            date: date,
+            mood: existing.flatMap { JournalMood(rawValue: $0.mood) },
+            text: text,
+            prompt: existing?.prompt ?? "",
+            in: context,
+            calendar: calendar
+        )
+    }
 }

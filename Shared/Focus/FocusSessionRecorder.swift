@@ -11,6 +11,7 @@ enum FocusSessionRecorder {
         timer: FocusTimerState,
         breakSeconds: [Int],
         completed: Bool,
+        note: String = "",
         in context: ModelContext
     ) -> FocusSession {
         let session = FocusSession(
@@ -21,6 +22,7 @@ enum FocusSessionRecorder {
         session.endedAt = endedAt
         session.actualMinutes = FocusSession.minutes(fromSeconds: timer.workedSeconds)
         session.completed = completed
+        session.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
         session.breakCount = breakSeconds.count
         session.breakMinutes = Int((Double(breakSeconds.reduce(0, +)) / 60).rounded())
         context.insert(session)

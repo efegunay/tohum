@@ -15,8 +15,16 @@ struct TodayView: View {
     @State private var showingAdd = false
     @State private var editing: Habit?
     @State private var focusing: Habit?
+    /// Uygulama kapanınca yarım kalan odak oturumu (varsa); kullanıcıya sorulur.
+    @State private var interruptedFocus: FocusSnapshot?
+    /// "Devam et" denince odak ekranına aktarılan kayıt.
+    @State private var resumingFocus: FocusSnapshot?
     @State private var showingHealthSettings = false
     @State private var routine: RoutineRun?
+    /// Süren antrenman (varsa) ve ekranının açık olup olmadığı.
+    @State private var activeWorkout = WorkoutRecorder.active
+    @State private var showingWorkout = false
+    @State private var workoutDenied = false
     /// Widget'tan yapılan işaretlerin uygulama öne gelince görünmesi için listeyi yeniler.
     @State private var refreshToken = UUID()
 
@@ -40,6 +48,20 @@ struct TodayView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("focusFilterBanner")
+                        }
+                        if let workout = activeWorkout {
+                            Button {
+                                showingWorkout = true
+                            } label: {
+                                HStack {
+                                    Image(systemName: (WorkoutKind(rawValue: workout.activityType) ?? .walking).symbol)
+                                        .foregroundStyle(.green)
+                                    Text("\(workout.habitName) sürüyor")
+                                    Spacer()
+                                    Text(workout.startedAt, style: .timer).monospacedDigit()
+                                }
+                            }
+                            .accessibilityIdentifier("activeWorkoutBanner")
                         }
                         ForEach(groups, id: \.id) { group in
                             Section {
@@ -74,11 +96,15 @@ struct TodayView: View {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     refreshToken = UUID()
-                    endOrphanedFocusActivity()
+                    checkInterruptedFocus()
+                    activeWorkout = WorkoutRecorder.active
                     Task { await HealthSync.syncToday(in: context) }
                 }
             }
-            .task { await HealthSync.syncToday(in: context) }
+            .task {
+                checkInterruptedFocus()
+                await HealthSync.syncToday(in: context)
+            }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Alışkanlık ekle", systemImage: "plus") { showingAdd = true }
@@ -98,8 +124,34 @@ struct TodayView: View {
             .sheet(item: $editing) { habit in
                 HabitFormView(habit: habit)
             }
-            .fullScreenCover(item: $focusing) { habit in
-                FocusView(habit: habit)
+            .fullScreenCover(item: $focusing, onDismiss: { resumingFocus = nil }) { habit in
+                FocusView(habit: habit, restoring: resumingFocus?.habitID == habit.id ? resumingFocus : nil)
+            }
+            .alert(
+                "Yarım kalan odak oturumu",
+                isPresented: Binding(get: { interruptedFocus != nil }, set: { if !$0 { interruptedFocus = nil } }),
+                presenting: interruptedFocus
+            ) { snapshot in
+                Button("Devam et") { resumeFocus(snapshot) }
+                Button("Kaydet ve bitir") { saveInterruptedFocus(snapshot) }
+                Button("Sil", role: .destructive) { discardInterruptedFocus() }
+            } message: { snapshot in
+                Text("\(snapshot.habitName) için başlattığın oturum yarıda kaldı. O ana kadar \(snapshot.workedMinutes) dakika çalışmıştın.")
+            }
+            .fullScreenCover(isPresented: $showingWorkout) {
+                if let workout = activeWorkout {
+                    WorkoutSessionView(session: workout) { activeWorkout = WorkoutRecorder.active }
+                }
+            }
+            // Aynı görünüme iki uyarı bağlanınca ilki (yarım kalan odak oturumu) hiç açılmıyordu;
+            // bu uyarı ayrı bir arka plan görünümüne bağlanır.
+            .background {
+                Color.clear
+                    .alert("Sağlık izni kapalı", isPresented: $workoutDenied) {
+                        Button("Tamam") {}
+                    } message: {
+                        Text("Antrenmanı kaydetmek için Sağlık'a yazma izni gerekiyor. Sağlık uygulamasında Paylaşım bölümünden Tohum için izinleri açabilirsin.")
+                    }
             }
             .fullScreenCover(item: $routine) { run in
                 RoutineFlowView(run: run)
@@ -107,10 +159,57 @@ struct TodayView: View {
         }
     }
 
-    /// Uygulama oturum sırasında kapandıysa kilit ekranında sahipsiz bir sayaç kalabilir.
-    /// Açık bir odak ekranı yokken öne gelindiğinde temizlenir.
-    private func endOrphanedFocusActivity() {
-        guard focusing == nil else { return }
+    /// Uygulama oturum sırasında kapandıysa yarım kalan oturum sorulur. Kayıt yoksa
+    /// kilit ekranında sahipsiz kalmış sayaç temizlenir.
+    private func checkInterruptedFocus() {
+        guard focusing == nil, interruptedFocus == nil else { return }
+        guard FocusRecovery.isEnabled,
+              let saved = FocusRecovery.load(),
+              let habit = habits.first(where: { $0.id == saved.habitID }) else {
+            discardInterruptedFocus()
+            return
+        }
+        let snapshot = saved.caughtUp(live: LiveActivityManager.shared.currentState, now: Date())
+        // Kilit ekranından "Bitir" denmiş: sormadan kaydedilir.
+        if FocusBridge.pendingSessionEnd {
+            saveInterruptedFocus(snapshot, habit: habit)
+        } else {
+            // Uygulama açılırken ekran henüz pencereye yerleşmeden istenen uyarı hiç gösterilmiyor
+            // (durum dolu kalıyor ama uyarı çıkmıyordu); bu yüzden kısa bir gecikmeyle sorulur.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                guard focusing == nil, interruptedFocus == nil, FocusRecovery.load() != nil else { return }
+                interruptedFocus = snapshot
+            }
+        }
+    }
+
+    private func resumeFocus(_ snapshot: FocusSnapshot) {
+        guard let habit = habits.first(where: { $0.id == snapshot.habitID }) else {
+            discardInterruptedFocus()
+            return
+        }
+        interruptedFocus = nil
+        resumingFocus = snapshot
+        focusing = habit
+    }
+
+    private func saveInterruptedFocus(_ snapshot: FocusSnapshot, habit: Habit? = nil) {
+        if let habit = habit ?? habits.first(where: { $0.id == snapshot.habitID }) {
+            let session = FocusRecovery.saveInterrupted(
+                snapshot, habit: habit,
+                pendingBreakSeconds: FocusBridge.pendingBreakSeconds,
+                in: context
+            )
+            let endedAt = snapshot.savedAt
+            let minutes = session.actualMinutes
+            Task { await HealthWriter.recordFocus(endedAt: endedAt, actualMinutes: minutes) }
+        }
+        discardInterruptedFocus()
+    }
+
+    private func discardInterruptedFocus() {
+        interruptedFocus = nil
+        FocusRecovery.clear()
         LiveActivityManager.shared.endAll()
         FocusBridge.clear()
     }
@@ -151,6 +250,20 @@ struct TodayView: View {
             }
             .contextMenu {
                 Button("Odaklan", systemImage: "timer") { focusing = habit }
+                if WorkoutRecorder.isOffered, activeWorkout == nil,
+                   let metric = HealthMetric(typeIdentifier: habit.healthKitTypeIdentifier),
+                   metric == .workoutCount || metric == .workoutMinutes {
+                    Button("Antrenmanı başlat", systemImage: "figure.walk") {
+                        Task {
+                            if await WorkoutRecorder.start(for: habit) {
+                                activeWorkout = WorkoutRecorder.active
+                                showingWorkout = true
+                            } else {
+                                workoutDenied = true
+                            }
+                        }
+                    }
+                }
                 if habit.kind == .count, habit.countToday() > 0 {
                     Button("Bir azalt", systemImage: "minus.circle") {
                         HabitActions.increment(habit, by: -1, in: context)

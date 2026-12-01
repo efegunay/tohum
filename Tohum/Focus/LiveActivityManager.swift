@@ -34,6 +34,13 @@ final class LiveActivityManager {
         }
     }
 
+    /// Uygulama kapanıp açıldıktan sonra kilit ekranında kalmış görünümü sahiplenir.
+    func adoptExisting() -> FocusActivityAttributes.ContentState? {
+        guard isEnabled, let live = Activity<FocusActivityAttributes>.activities.first else { return nil }
+        activityID = live.id
+        return live.content.state
+    }
+
     func update(_ state: FocusActivityAttributes.ContentState) {
         guard let id = activityID else { return }
         Task {

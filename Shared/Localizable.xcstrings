@@ -1442,16 +1442,6 @@
         }
       }
     },
-    "Fitness uygulamasında ya da başka bir uygulamada kaydedip Sağlık'a yazılan antrenmanlar sayılır.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Workouts recorded in the Fitness app or any other app that saves to Health are counted."
-          }
-        }
-      }
-    },
     "Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini telefonundan dışarı göndermez.": {
       "localizations": {
         "en": {
@@ -2382,6 +2372,446 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: %2$@."
+          }
+        }
+      }
+    },
+    "Fitness uygulamasında, başka bir uygulamada ya da Tohum'da bu alışkanlığa uzun basıp başlattığın antrenmanlar sayılır. Saat aralığı seçersen yalnızca o aralıkta başlayanlar sayılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workouts recorded in Fitness, in another app, or started in Tohum by long-pressing this habit are counted. If you set a time range, only workouts that start within it count."
+          }
+        }
+      }
+    },
+    "Yürüyüş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking"
+          }
+        }
+      }
+    },
+    "Koşu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "Bisiklet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cycling"
+          }
+        }
+      }
+    },
+    "Yüzme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swimming"
+          }
+        }
+      }
+    },
+    "Doğa yürüyüşü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiking"
+          }
+        }
+      }
+    },
+    "Yoga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoga"
+          }
+        }
+      }
+    },
+    "Kuvvet antrenmanı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strength training"
+          }
+        }
+      }
+    },
+    "Yüksek tempolu antrenman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High-intensity training"
+          }
+        }
+      }
+    },
+    "Antrenman türü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout type"
+          }
+        }
+      }
+    },
+    "Hepsi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any"
+          }
+        }
+      }
+    },
+    "Yalnızca belirli saatlerde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only at certain times"
+          }
+        }
+      }
+    },
+    "En erken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earliest"
+          }
+        }
+      }
+    },
+    "En geç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest"
+          }
+        }
+      }
+    },
+    "%@ sürüyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in progress"
+          }
+        }
+      }
+    },
+    "Antrenmanı başlat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start workout"
+          }
+        }
+      }
+    },
+    "Antrenmanı kaydetmek için Sağlık'a yazma izni gerekiyor. Sağlık uygulamasında Paylaşım bölümünden Tohum için izinleri açabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving a workout needs write access to Health. You can turn it on for Tohum under Sharing in the Health app."
+          }
+        }
+      }
+    },
+    "Ekranı kapatabilir ya da uygulamadan çıkabilirsin; süre işlemeye devam eder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can lock the screen or leave the app; the timer keeps running."
+          }
+        }
+      }
+    },
+    "Bitir ve kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish and save"
+          }
+        }
+      }
+    },
+    "Küçült": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimize"
+          }
+        }
+      }
+    },
+    "Antrenman kaydedilmesin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't save this workout?"
+          }
+        }
+      }
+    },
+    "Kaydetmeden bitir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End without saving"
+          }
+        }
+      }
+    },
+    "Antrenman çok kısa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout too short"
+          }
+        }
+      }
+    },
+    "Bir dakikadan kısa antrenmanlar Sağlık'a yazılmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workouts shorter than one minute aren't saved to Health."
+          }
+        }
+      }
+    },
+    "Mola öner": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest breaks"
+          }
+        }
+      }
+    },
+    "25 dakika aralıksız çalışınca kısa bir mola hatırlatılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After 25 minutes of nonstop work you get a gentle reminder to take a short break."
+          }
+        }
+      }
+    },
+    "Not ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add note"
+          }
+        }
+      }
+    },
+    "Mola %lld dakikayı geçti. Hazırsan devam edelim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your break has passed %lld minutes. Continue when you're ready."
+          }
+        }
+      }
+    },
+    "Önerilen mola: %lld dakika": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested break: %lld minutes"
+          }
+        }
+      }
+    },
+    "%lld dakikadır aralıksız çalışıyorsun. %lld dakikalık bir mola iyi gelir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've been working nonstop for %1$lld minutes. A %2$lld minute break would do you good."
+          }
+        }
+      }
+    },
+    "Sonra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later"
+          }
+        }
+      }
+    },
+    "Hızlı not": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick note"
+          }
+        }
+      }
+    },
+    "Harika iş!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Great work!"
+          }
+        }
+      }
+    },
+    "%@ için %@ odaklandın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You focused on %1$@ for %2$@."
+          }
+        }
+      }
+    },
+    "%lld mola, toplam %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breaks: %1$lld, %2$@ in total"
+          }
+        }
+      }
+    },
+    "Bu alışkanlığa toplam %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in total on this habit"
+          }
+        }
+      }
+    },
+    "Odak notu (%@): %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus note (%1$@): %2$@"
+          }
+        }
+      }
+    },
+    "Günlüğe eklendi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to journal"
+          }
+        }
+      }
+    },
+    "Günlüğe ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to journal"
+          }
+        }
+      }
+    },
+    "Yarım kalan odak oturumu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfinished focus session"
+          }
+        }
+      }
+    },
+    "Kaydet ve bitir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save and finish"
+          }
+        }
+      }
+    },
+    "Sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "%@ için başlattığın oturum yarıda kaldı. O ana kadar %lld dakika çalışmıştın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your session for %1$@ was interrupted. You had worked %2$lld minutes by then."
+          }
+        }
+      }
+    },
+    "sa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hr"
           }
         }
       }

@@ -128,9 +128,26 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Duraklatıldı"].waitForExistence(timeout: 5))
         app.buttons["Sürdür"].tap()
 
+        // Hızlı not: sayaç durmadan yazılır.
+        app.buttons["Not ekle"].tap()
+        let noteField = app.textViews["focusNoteField"]
+        XCTAssertTrue(noteField.waitForExistence(timeout: 5))
+        noteField.tap()
+        noteField.typeText("Sayfa 42")
+        attachScreenshot("odak-not")
+        app.buttons["Bitti"].tap()
+
         // Sayaç en az bir saniye ilerlesin ki kayıt 0 dakika olmasın.
         sleep(2)
         app.buttons["Tamamladım"].tap()
+
+        // Küçük kutlama: özet, not ve günlüğe ekleme.
+        XCTAssertTrue(app.staticTexts["focusSummaryTitle"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Sayfa 42"].exists)
+        app.buttons["focusNoteToJournal"].tap()
+        XCTAssertTrue(app.staticTexts["Günlüğe eklendi"].waitForExistence(timeout: 5))
+        attachScreenshot("odak-ozet")
+        app.buttons["focusSummaryClose"].tap()
 
         XCTAssertTrue(app.buttons["İşareti kaldır"].waitForExistence(timeout: 5), "Oturum tamamlanınca alışkanlık işaretlenmeli")
 
@@ -153,6 +170,35 @@ final class TohumUITests: XCTestCase {
         app.alerts.buttons["Bitir"].tap()
 
         XCTAssertTrue(app.buttons["Tamamlandı olarak işaretle"].waitForExistence(timeout: 5))
+    }
+
+    func testBreakSuggestionAppearsAndCanBePostponed() {
+        app.terminate()
+        app.launchArguments += ["-focusBreakStretchSeconds", "2"]
+        app.launch()
+        addHabit("Ders")
+
+        app.cells.containing(.staticText, identifier: "Ders").firstMatch.swipeRight()
+        app.buttons["Odaklan"].tap()
+        XCTAssertTrue(app.switches["focusBreakSuggestions"].waitForExistence(timeout: 5))
+        app.buttons["focusPreset25"].tap()
+
+        let later = app.buttons["breakSuggestionLater"]
+        XCTAssertTrue(later.waitForExistence(timeout: 10), "Aralıksız çalışınca mola önerilmeli")
+        attachScreenshot("odak-mola-onerisi")
+        later.tap()
+        XCTAssertTrue(later.waitForNonExistence(timeout: 2), "\"Sonra\" denince öneri kapanmalı")
+
+        // Süre yeniden dolunca tekrar önerir; mola verince kaybolur ve önerilen süre görünür.
+        XCTAssertTrue(later.waitForExistence(timeout: 10))
+        app.buttons["Mola ver"].tap()
+        XCTAssertTrue(app.staticTexts["Önerilen mola: 5 dakika"].waitForExistence(timeout: 5))
+        XCTAssertFalse(later.exists)
+
+        app.buttons["Tamamladım"].tap()
+        XCTAssertTrue(app.buttons["focusSummaryClose"].waitForExistence(timeout: 5))
+        app.buttons["focusSummaryClose"].tap()
+        XCTAssertTrue(app.buttons["İşareti kaldır"].waitForExistence(timeout: 5))
     }
 
     func testStatsEmptyState() {
@@ -517,6 +563,64 @@ final class TohumUITests: XCTestCase {
     }
 
     /// Sağlık verisine bağlı bir alışkanlık ekler. `expecting`: seçimden sonra formda görünmesi gereken alanın kimliği.
+    func testWorkoutHabitFormAndSession() {
+        app.terminate()
+        app.launchArguments.append("-uiTestingHealth")
+        app.launch()
+
+        // Form: antrenman türü ve saat aralığı yalnızca antrenman verisinde görünür.
+        app.buttons["Alışkanlık ekle"].tap()
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        // Satır sonu klavyeyi kapatır; yoksa formun alt kısmı klavyenin altında kalıyor.
+        field.typeText("Sabah yuruyusu\n")
+        XCTAssertFalse(app.buttons["workoutTypePicker"].exists)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch.tap()
+        app.buttons["Antrenman"].tap()
+        let typePicker = app.buttons["workoutTypePicker"]
+        XCTAssertTrue(typePicker.waitForExistence(timeout: 5))
+        typePicker.tap()
+        app.buttons["Yürüyüş"].tap()
+        let window = app.switches["workoutWindowToggle"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        let earliest = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "En erken")).firstMatch
+        let latest = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "En geç")).firstMatch
+        XCTAssertFalse(earliest.exists)
+        // Anahtar formun en altında; dokunmadan önce görünür yere kaydır.
+        app.swipeUp()
+        window.tap()
+        if window.value as? String != "1" {
+            // Satırın ortasına dokunmak anahtarı çevirmediyse doğrudan anahtara dokun.
+            window.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        }
+        XCTAssertEqual(window.value as? String, "1")
+        XCTAssertTrue(earliest.waitForExistence(timeout: 5))
+        XCTAssertTrue(latest.exists)
+        attachScreenshot("antrenman-formu")
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(app.staticTexts["Sabah yuruyusu"].waitForExistence(timeout: 5))
+
+        // Antrenman ekranı: uzun basıp başlat, küçült, süren antrenman satırından geri dön.
+        app.cells.containing(.staticText, identifier: "Sabah yuruyusu").firstMatch.press(forDuration: 1.0)
+        app.buttons["Antrenmanı başlat"].tap()
+        XCTAssertTrue(app.staticTexts["workoutTimer"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Yürüyüş"].exists)
+        attachScreenshot("antrenman-ekrani")
+        app.buttons["Küçült"].tap()
+        let banner = app.buttons["activeWorkoutBanner"]
+        XCTAssertTrue(banner.waitForExistence(timeout: 5))
+        attachScreenshot("antrenman-suruyor")
+        banner.tap()
+
+        // Bir dakikadan kısa antrenman yazılmaz; uyarıdan sonra satır kalkar.
+        app.buttons["workoutFinish"].tap()
+        XCTAssertTrue(app.alerts["Antrenman çok kısa"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Tamam"].tap()
+        XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
+        XCTAssertFalse(banner.exists)
+    }
+
     private func addHealthHabit(named name: String, metric: String, expecting identifier: String = "healthTarget") {
         app.buttons["Alışkanlık ekle"].tap()
         let field = app.textFields["Alışkanlığın adı"]

@@ -44,7 +44,7 @@ targets:
         # Odak oturumu kilit ekranında ve Dynamic Island'da görünebilsin.
         NSSupportsLiveActivities: true
         NSHealthShareUsageDescription: "Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz."
-        NSHealthUpdateUsageDescription: "Açarsan Tohum, biten odak oturumlarını farkındalık dakikası, günlükte seçtiğin ruh halini de Ruh Hali kaydı olarak Sağlık'a yazar. Varsayılan olarak kapalıdır."
+        NSHealthUpdateUsageDescription: "Tohum, sen açarsan biten odak oturumlarını farkındalık dakikası ve günlükteki ruh halini Ruh Hali kaydı olarak, uygulamadan başlattığın antrenmanları da antrenman olarak Sağlık'a yazar."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum

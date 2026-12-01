@@ -12,6 +12,15 @@ protocol HealthReading {
     /// Bugünün değeri: toplanan verilerde gece yarısından şu ana kadarki toplam, uykuda dün gece.
     /// Veri yoksa ya da okunamadıysa nil.
     func todayTotal(for metric: HealthMetric) async -> Double?
+    /// Antrenman verilerinde yalnızca filtreye uyan antrenmanlar sayılır.
+    func todayTotal(for metric: HealthMetric, filter: WorkoutFilter) async -> Double?
+}
+
+extension HealthReading {
+    /// Filtreyi bilmeyen okuyucular (testlerdeki sahteler) filtresiz değeri verir.
+    func todayTotal(for metric: HealthMetric, filter: WorkoutFilter) async -> Double? {
+        await todayTotal(for: metric)
+    }
 }
 
 /// Apple Sağlık'tan yalnızca okur; hiçbir şey yazmaz.
@@ -32,6 +41,10 @@ struct HealthKitReader: HealthReading {
     }
 
     func todayTotal(for metric: HealthMetric) async -> Double? {
+        await todayTotal(for: metric, filter: .none)
+    }
+
+    func todayTotal(for metric: HealthMetric, filter: WorkoutFilter) async -> Double? {
         guard isAvailable else { return nil }
         let now = Date()
         switch metric {
@@ -40,9 +53,9 @@ struct HealthKitReader: HealthReading {
         case .bedtime:
             return await lastNight(now: now).map { HealthMetric.bedtimeValue(for: $0.bedtime) }
         case .workoutCount:
-            return await todaysWorkouts(now: now).map { Double($0.count) }
+            return await todaysWorkouts(now: now, filter: filter).map { Double($0.count) }
         case .workoutMinutes:
-            return await todaysWorkouts(now: now).map { $0.reduce(0) { $0 + $1.duration } / 60 }
+            return await todaysWorkouts(now: now, filter: filter).map { $0.reduce(0) { $0 + $1.duration } / 60 }
         default:
             guard let quantity = metric.quantity else { return nil }
             return await todaySum(HKQuantityType(quantity.identifier), unit: quantity.unit, now: now)
@@ -97,10 +110,12 @@ struct HealthKitReader: HealthReading {
     }
 
     /// Bugün başlayan antrenmanlar. Okunamadıysa nil, hiç yoksa boş liste.
-    private func todaysWorkouts(now: Date) async -> [HKWorkout]? {
+    private func todaysWorkouts(now: Date, filter: WorkoutFilter) async -> [HKWorkout]? {
         let start = Calendar.current.startOfDay(for: now)
         guard let found = await samples(of: HKObjectType.workoutType(), from: start, to: now) else { return nil }
-        return found.compactMap { $0 as? HKWorkout }.filter { $0.startDate >= start }
+        return found.compactMap { $0 as? HKWorkout }.filter {
+            $0.startDate >= start && filter.matches(activityType: $0.workoutActivityType.rawValue, start: $0.startDate)
+        }
     }
 }
 
@@ -164,7 +179,7 @@ enum HealthSync {
         for (habit, metric) in linked {
             // Değer okunamadıysa (ör. telefon kilitliyken Sağlık verisi kapalıdır)
             // eldeki ilerleme ve kayıtlar olduğu gibi kalır.
-            guard let value = await reader.todayTotal(for: metric) else {
+            guard let value = await reader.todayTotal(for: metric, filter: habit.workoutFilter) else {
                 // Uyku gibi verilerde "kayıt yok" da buraya düşer; dünkü değer ekranda kalmasın.
                 if metric.quantity == nil { HealthProgress.shared.values[habit.id] = nil }
                 continue

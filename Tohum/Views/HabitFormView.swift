@@ -29,6 +29,11 @@ struct HabitFormView: View {
     /// Bağlı Sağlık verisi; boş metin "yok" demek.
     @State private var metricRaw: String
     @State private var targetText: String
+    /// Antrenman alışkanlığının türü (0: her tür) ve saat aralığı.
+    @State private var workoutTypeRaw: Int
+    @State private var windowOn: Bool
+    @State private var windowStart: Date
+    @State private var windowEnd: Date
     /// Yatış saati hedefi (yalnızca saat ve dakikası kullanılır).
     @State private var bedtimeTarget: Date
     @AppStorage(HealthGoalNotifier.defaultsKey) private var goalNotifications = false
@@ -59,6 +64,11 @@ struct HabitFormView: View {
             _weekdays = State(initialValue: days)
             _timesPerWeek = State(initialValue: 3)
         }
+        _workoutTypeRaw = State(initialValue: habit?.workoutTypeRaw ?? 0)
+        let hasWindow = (habit?.windowStartMinute ?? -1) >= 0 && (habit?.windowEndMinute ?? -1) >= 0
+        _windowOn = State(initialValue: hasWindow)
+        _windowStart = State(initialValue: Self.date(fromMinute: hasWindow ? habit?.windowStartMinute ?? 300 : 300))
+        _windowEnd = State(initialValue: Self.date(fromMinute: hasWindow ? habit?.windowEndMinute ?? 660 : 660))
         let metric = HealthMetric(typeIdentifier: habit?.healthKitTypeIdentifier)
         _metricRaw = State(initialValue: metric?.rawValue ?? "")
         _targetText = State(initialValue: metric == nil || metric?.targetIsClockTime == true ? "" : Self.targetString(habit?.targetValue ?? 0))
@@ -69,6 +79,17 @@ struct HabitFormView: View {
 
     /// Sağlık verisi yalnızca işaretlenen alışkanlıklara bağlanır.
     private var metric: HealthMetric? { kind == .check ? HealthMetric(rawValue: metricRaw) : nil }
+
+    private var isWorkoutMetric: Bool { metric == .workoutCount || metric == .workoutMinutes }
+
+    private static func date(fromMinute minute: Int) -> Date {
+        Calendar.current.date(from: DateComponents(hour: minute / 60, minute: minute % 60)) ?? Date()
+    }
+
+    private static func minute(from date: Date) -> Int {
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+    }
 
     private static func targetString(_ value: Double) -> String {
         value.formatted(.number.precision(.fractionLength(0...1)).grouping(.never))
@@ -190,6 +211,21 @@ struct HabitFormView: View {
                                 Text(verbatim: metric.unitLabel).foregroundStyle(.secondary)
                             }
                         }
+                        if isWorkoutMetric {
+                            Picker("Antrenman türü", selection: $workoutTypeRaw) {
+                                Text("Hepsi").tag(0)
+                                ForEach(WorkoutKind.allCases) { option in
+                                    Label(option.title, systemImage: option.symbol).tag(Int(option.rawValue))
+                                }
+                            }
+                            .accessibilityIdentifier("workoutTypePicker")
+                            Toggle("Yalnızca belirli saatlerde", isOn: $windowOn)
+                                .accessibilityIdentifier("workoutWindowToggle")
+                            if windowOn {
+                                DatePicker("En erken", selection: $windowStart, displayedComponents: .hourAndMinute)
+                                DatePicker("En geç", selection: $windowEnd, displayedComponents: .hourAndMinute)
+                            }
+                        }
                         if metric != nil {
                             Toggle("Hedefe ulaşınca bildir", isOn: $goalNotifications)
                                 .accessibilityIdentifier("healthGoalNotifications")
@@ -200,7 +236,7 @@ struct HabitFormView: View {
                             if metric == .sleepHours || metric == .bedtime {
                                 Text("Uyku verisi için Sağlık uygulamasında uyku programının açık olması gerekir. Apple Watch yoksa süre, yatakta geçen zamana göre hesaplanır.")
                             } else if metric == .workoutCount || metric == .workoutMinutes {
-                                Text("Fitness uygulamasında ya da başka bir uygulamada kaydedip Sağlık'a yazılan antrenmanlar sayılır.")
+                                Text("Fitness uygulamasında, başka bir uygulamada ya da Tohum'da bu alışkanlığa uzun basıp başlattığın antrenmanlar sayılır. Saat aralığı seçersen yalnızca o aralıkta başlayanlar sayılır.")
                             }
                         }
                     }
@@ -279,6 +315,15 @@ struct HabitFormView: View {
         } else if target.healthKitTypeIdentifier != nil {
             target.healthKitTypeIdentifier = nil
             target.targetValue = 1
+        }
+        if isWorkoutMetric {
+            target.workoutTypeRaw = workoutTypeRaw
+            target.windowStartMinute = windowOn ? Self.minute(from: windowStart) : -1
+            target.windowEndMinute = windowOn ? Self.minute(from: windowEnd) : -1
+        } else {
+            target.workoutTypeRaw = 0
+            target.windowStartMinute = -1
+            target.windowEndMinute = -1
         }
         target.kind = kind
         target.dayPart = DayPart(rawValue: dayPartRaw)

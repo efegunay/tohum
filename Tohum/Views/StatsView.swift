@@ -89,7 +89,7 @@ private struct HabitStatsCard: View {
             let focusMinutes = FocusSession.totalMinutes(for: habit.id, in: context)
             if focusMinutes > 0 {
                 Label {
-                    Text("Toplam odak: \(Duration.seconds(focusMinutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))")
+                    Text("Toplam odak: \(FocusSession.durationText(minutes: focusMinutes))")
                 } icon: {
                     Image(systemName: "timer")
                 }

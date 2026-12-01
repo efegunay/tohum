@@ -94,7 +94,7 @@ private struct WeeklySummaryCard: View {
                 tile(value: Text(verbatim: "\(summary.marks)"), label: Text("İşaret"))
                 Divider()
                 tile(
-                    value: Text(Duration.seconds(summary.focusMinutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .narrow))),
+                    value: Text(verbatim: FocusSession.durationText(minutes: summary.focusMinutes)),
                     label: Text("Odak")
                 )
             }
@@ -115,6 +115,8 @@ private struct WeeklySummaryCard: View {
     private func tile(value: Text, label: Text) -> some View {
         VStack(spacing: 2) {
             value.font(.title2.weight(.semibold).monospacedDigit())
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
             label.font(.caption).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
