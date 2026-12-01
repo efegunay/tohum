@@ -1332,16 +1332,6 @@
         }
       }
     },
-    "Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If you pick a Health metric, the habit is marked on its own once today's value reaches the target, even if you don't open the app. The notification setting applies to all habits linked to Health data. Tohum only reads Health data and never sends it off your phone."
-          }
-        }
-      }
-    },
     "Hedefe ulaşınca bildir": {
       "localizations": {
         "en": {
@@ -1458,6 +1448,106 @@
           "stringUnit": {
             "state": "translated",
             "value": "Workouts recorded in the Fitness app or any other app that saves to Health are counted."
+          }
+        }
+      }
+    },
+    "Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini telefonundan dışarı göndermez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you pick a Health metric, the habit is marked on its own once today's value reaches the target, even if you don't open the app. The notification setting applies to all habits linked to Health data. Tohum never sends Health data off your phone."
+          }
+        }
+      }
+    },
+    "Odak sürelerini Sağlık'a yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save focus time to Health"
+          }
+        }
+      }
+    },
+    "Ruh halini Sağlık'a yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save mood to Health"
+          }
+        }
+      }
+    },
+    "Sağlık'a yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write to Health"
+          }
+        }
+      }
+    },
+    "Açarsan Tohum, biten odak oturumlarını farkındalık dakikası olarak, günlükte seçtiğin ruh halini de Ruh Hali kaydı olarak Sağlık uygulamasına yazar. Başka hiçbir şey yazmaz, yalnızca kendi yazdığı kayıtları değiştirir ve verilerin telefonundan dışarı gönderilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on, Tohum saves finished focus sessions as Mindful Minutes and the mood you pick in the journal as a State of Mind entry in the Health app. It writes nothing else, only changes entries it wrote itself, and your data never leaves your phone."
+          }
+        }
+      }
+    },
+    "Sağlık verisine bağlı bir alışkanlığın hedefi uygulama kapalıyken dolduğunda bildirim alırsın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You get a notification when a Health-linked habit reaches its target while the app is closed."
+          }
+        }
+      }
+    },
+    "Sağlık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
+          }
+        }
+      }
+    },
+    "Sağlık ayarları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health settings"
+          }
+        }
+      }
+    },
+    "Sağlık izni kapalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health access is off"
+          }
+        }
+      }
+    },
+    "Yazma izni verilmedi. Sağlık uygulamasında Paylaşım bölümünden Tohum için izinleri açabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write access was not granted. You can turn it on for Tohum under Sharing in the Health app."
           }
         }
       }

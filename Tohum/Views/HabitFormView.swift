@@ -101,7 +101,7 @@ struct HabitFormView: View {
                         }
                     } footer: {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.")
+                            Text("Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini telefonundan dışarı göndermez.")
                             if metric == .sleepHours || metric == .bedtime {
                                 Text("Uyku verisi için Sağlık uygulamasında uyku programının açık olması gerekir. Apple Watch yoksa süre, yatakta geçen zamana göre hesaplanır.")
                             } else if metric == .workoutCount || metric == .workoutMinutes {

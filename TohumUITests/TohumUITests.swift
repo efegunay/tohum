@@ -288,6 +288,29 @@ final class TohumUITests: XCTestCase {
         attachScreenshot("saglik-uyku")
     }
 
+    func testHealthSettingsOpenFromToday() {
+        app.terminate()
+        app.launchArguments.append("-uiTestingHealth")
+        app.launch()
+
+        let button = app.buttons["Sağlık ayarları"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5), "Bugün ekranında Sağlık ayarları düğmesi görünmeli")
+        button.tap()
+
+        XCTAssertTrue(app.navigationBars["Sağlık"].waitForExistence(timeout: 5))
+        // Sağlık'a yazma varsayılan olarak kapalıdır.
+        let focus = app.switches["healthWriteFocus"]
+        let mood = app.switches["healthWriteMood"]
+        XCTAssertTrue(focus.exists)
+        XCTAssertTrue(mood.exists)
+        XCTAssertEqual(focus.value as? String, "0")
+        XCTAssertEqual(mood.value as? String, "0")
+        attachScreenshot("saglik-ayarlari")
+
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
+    }
+
     /// Sağlık verisine bağlı bir alışkanlık ekler. `expecting`: seçimden sonra formda görünmesi gereken alanın kimliği.
     private func addHealthHabit(named name: String, metric: String, expecting identifier: String = "healthTarget") {
         app.buttons["Alışkanlık ekle"].tap()

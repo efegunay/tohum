@@ -20,6 +20,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Açarsan Tohum, biten odak oturumlarını farkındalık dakikası, günlükte seçtiğin ruh halini de Ruh Hali kaydı olarak Sağlık'a yazar. Varsayılan olarak kapalıdır.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>

@@ -105,6 +105,9 @@ struct JournalEditorView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Kaydet") {
                         JournalActions.save(date: date, mood: mood, text: text, prompt: prompt, in: context)
+                        // Kullanıcı açtıysa ruh hali Sağlık'a da yazılır.
+                        let savedMood = mood, day = date
+                        Task { await HealthWriter.recordMood(savedMood, day: day) }
                         dismiss()
                     }
                     .disabled(isEmpty && !hadEntry)

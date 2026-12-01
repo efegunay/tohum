@@ -10,6 +10,7 @@ struct TodayView: View {
     @State private var showingAdd = false
     @State private var editing: Habit?
     @State private var focusing: Habit?
+    @State private var showingHealthSettings = false
     /// Widget'tan yapılan işaretlerin uygulama öne gelince görünmesi için listeyi yeniler.
     @State private var refreshToken = UUID()
 
@@ -55,6 +56,14 @@ struct TodayView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Alışkanlık ekle", systemImage: "plus") { showingAdd = true }
                 }
+                if HealthWriter.showsSettings {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Sağlık ayarları", systemImage: "heart.text.square") { showingHealthSettings = true }
+                    }
+                }
+            }
+            .sheet(isPresented: $showingHealthSettings) {
+                HealthSettingsView()
             }
             .sheet(isPresented: $showingAdd) {
                 HabitFormView()

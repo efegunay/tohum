@@ -457,7 +457,7 @@ struct FocusSessionView: View {
         }
         stopTicker()
 
-        FocusSessionRecorder.save(
+        let session = FocusSessionRecorder.save(
             habit: habit,
             startedAt: startedAt,
             endedAt: now,
@@ -466,6 +466,9 @@ struct FocusSessionView: View {
             completed: completed,
             in: context
         )
+        // Kullanıcı açtıysa çalışılan süre Sağlık'a farkındalık dakikası olarak yazılır.
+        let minutes = session.actualMinutes
+        Task { await HealthWriter.recordFocus(endedAt: now, actualMinutes: minutes) }
         FocusBridge.clear()
         LiveActivityManager.shared.end()
         WidgetCenter.shared.reloadAllTimelines()
