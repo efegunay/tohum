@@ -291,6 +291,106 @@
           }
         }
       }
+    },
+    "Henüz istatistik yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No stats yet"
+          }
+        }
+      }
+    },
+    "Alışkanlık ekleyip işaretledikçe burada ilerlemeni göreceksin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add habits and check them off to see your progress here."
+          }
+        }
+      }
+    },
+    "İstatistik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stats"
+          }
+        }
+      }
+    },
+    "En uzun seri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longest streak"
+          }
+        }
+      }
+    },
+    "Seri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streak"
+          }
+        }
+      }
+    },
+    "Son 30 gün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 30 days"
+          }
+        }
+      }
+    },
+    "Son 5 haftada %lld gün tamamlandı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days completed in the last 5 weeks"
+          }
+        }
+      }
+    },
+    "Son 5 hafta. En sağ alttaki kare bugün.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 5 weeks. The bottom-right square is today."
+          }
+        }
+      }
+    },
+    "%@/%@ alışkanlık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@/%2$@ habits"
+          }
+        }
+      }
+    },
+    "%@/%@ tamamlandı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@/%2$@ done"
+          }
+        }
+      }
     }
   }
 }

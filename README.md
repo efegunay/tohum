@@ -4,7 +4,7 @@
 
 ## Durum
 
-Faz 1 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilirsin.
+Faz 1 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilir, ana ekran ve kilit ekranı widget'larını kullanabilir, istatistiklerini görebilirsin.
 
 ## Çalıştırma
 
