@@ -29,8 +29,11 @@ final class HealthBackground {
 
         for (metric, query) in queries where !wanted.contains(metric) {
             store.stop(query)
-            store.disableBackgroundDelivery(for: HKQuantityType(metric.quantityIdentifier)) { _, _ in }
             queries[metric] = nil
+            // Aynı Sağlık türünü dinleyen başka bir veri kaldıysa (ör. uyku süresi ve yatış saati) teslim açık kalır.
+            if !wanted.contains(where: { $0.sampleType == metric.sampleType }) {
+                store.disableBackgroundDelivery(for: metric.sampleType) { _, _ in }
+            }
         }
         for metric in wanted where queries[metric] == nil {
             start(metric)
@@ -38,7 +41,7 @@ final class HealthBackground {
     }
 
     private func start(_ metric: HealthMetric) {
-        let type = HKQuantityType(metric.quantityIdentifier)
+        let type = metric.sampleType
         let query = HKObserverQuery(sampleType: type, predicate: nil) { _, completion, error in
             Task { @MainActor in
                 if error != nil {
@@ -53,7 +56,8 @@ final class HealthBackground {
         }
         queries[metric] = query
         store.execute(query)
-        store.enableBackgroundDelivery(for: type, frequency: .hourly) { _, _ in }
+        // Adım gibi sık değişen verilerde iOS en fazla saatte bir uyandırır; uyku ve antrenman hemen bildirilir.
+        store.enableBackgroundDelivery(for: type, frequency: metric.quantity == nil ? .immediate : .hourly) { _, _ in }
     }
 
     private func handleUpdate() async {

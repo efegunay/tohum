@@ -267,4 +267,38 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(progress.waitForExistence(timeout: 5))
         attachScreenshot("saglik-isaretli")
     }
+
+    func testSleepAndBedtimeHabitsMarkThemselves() {
+        // Sahte Sağlık verisi: dün gece 23:30'da yatılmış, 7,5 saat uyunmuş.
+        app.terminate()
+        app.launchArguments.append("-uiTestingHealth")
+        app.launch()
+
+        addHealthHabit(named: "Uyku", metric: "Uyku süresi")
+        let sleep = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "7,5 / 7 saat")).firstMatch
+        XCTAssertTrue(sleep.waitForExistence(timeout: 5), "Uyku süresi ilerlemesi görünmeli")
+
+        addHealthHabit(named: "Erken yat", metric: "Yatış saati", expecting: "healthBedtimeTarget")
+        let bedtime = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "23:30 / 00:00")).firstMatch
+        XCTAssertTrue(bedtime.waitForExistence(timeout: 5), "Yatış saati ilerlemesi görünmeli")
+
+        // İkisi de hedefi tuttuğu için dokunmadan işaretlenir.
+        XCTAssertEqual(app.buttons.matching(identifier: "checkmark.circle.fill").count, 2)
+        XCTAssertFalse(app.buttons["Tamamlandı olarak işaretle"].exists)
+        attachScreenshot("saglik-uyku")
+    }
+
+    /// Sağlık verisine bağlı bir alışkanlık ekler. `expecting`: seçimden sonra formda görünmesi gereken alanın kimliği.
+    private func addHealthHabit(named name: String, metric: String, expecting identifier: String = "healthTarget") {
+        app.buttons["Alışkanlık ekle"].tap()
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(name)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch.tap()
+        app.buttons[metric].tap()
+        XCTAssertTrue(app.descendants(matching: .any)[identifier].waitForExistence(timeout: 5))
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))
+    }
 }

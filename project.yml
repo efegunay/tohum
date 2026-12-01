@@ -43,7 +43,7 @@ targets:
         UIBackgroundModes: [remote-notification]
         # Odak oturumu kilit ekranında ve Dynamic Island'da görünebilsin.
         NSSupportsLiveActivities: true
-        NSHealthShareUsageDescription: "Tohum, seçtiğin alışkanlıkları adım ve egzersiz gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz."
+        NSHealthShareUsageDescription: "Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum

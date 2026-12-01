@@ -38,7 +38,7 @@ struct HabitRow: View {
                     HStack(spacing: 4) {
                         Image(systemName: "heart.fill")
                         Text(verbatim: metric.progressText(
-                            value: HealthProgress.shared.values[habit.id] ?? 0,
+                            value: HealthProgress.shared.values[habit.id],
                             target: habit.targetValue
                         ))
                     }

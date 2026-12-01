@@ -19,6 +19,8 @@ struct HabitFormView: View {
     /// Bağlı Sağlık verisi; boş metin "yok" demek.
     @State private var metricRaw: String
     @State private var targetText: String
+    /// Yatış saati hedefi (yalnızca saat ve dakikası kullanılır).
+    @State private var bedtimeTarget: Date
     @AppStorage(HealthGoalNotifier.defaultsKey) private var goalNotifications = false
 
     private let icons = ["leaf", "book", "figure.run", "drop", "bed.double", "fork.knife", "brain.head.profile", "pencil"]
@@ -34,7 +36,10 @@ struct HabitFormView: View {
         _reminderTime = State(initialValue: Calendar.current.date(from: components) ?? Date())
         let metric = HealthMetric(typeIdentifier: habit?.healthKitTypeIdentifier)
         _metricRaw = State(initialValue: metric?.rawValue ?? "")
-        _targetText = State(initialValue: metric == nil ? "" : Self.targetString(habit?.targetValue ?? 0))
+        _targetText = State(initialValue: metric == nil || metric?.targetIsClockTime == true ? "" : Self.targetString(habit?.targetValue ?? 0))
+        let bedtimeValue = metric == .bedtime ? (habit?.targetValue ?? HealthMetric.bedtime.defaultTarget) : HealthMetric.bedtime.defaultTarget
+        let clock = HealthMetric.clock(fromBedtimeValue: bedtimeValue)
+        _bedtimeTarget = State(initialValue: Calendar.current.date(from: DateComponents(hour: clock.hour, minute: clock.minute)) ?? Date())
     }
 
     private var metric: HealthMetric? { HealthMetric(rawValue: metricRaw) }
@@ -75,7 +80,10 @@ struct HabitFormView: View {
                                 Text(verbatim: option.title).tag(option.rawValue)
                             }
                         }
-                        if let metric {
+                        if let metric, metric.targetIsClockTime {
+                            DatePicker("En geç yatış saati", selection: $bedtimeTarget, displayedComponents: .hourAndMinute)
+                                .accessibilityIdentifier("healthBedtimeTarget")
+                        } else if let metric {
                             HStack {
                                 Text("Günlük hedef")
                                 Spacer()
@@ -86,11 +94,20 @@ struct HabitFormView: View {
                                     .accessibilityIdentifier("healthTarget")
                                 Text(verbatim: metric.unitLabel).foregroundStyle(.secondary)
                             }
+                        }
+                        if metric != nil {
                             Toggle("Hedefe ulaşınca bildir", isOn: $goalNotifications)
                                 .accessibilityIdentifier("healthGoalNotifications")
                         }
                     } footer: {
-                        Text("Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.")
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Bir Sağlık verisi seçersen, bugünkü değer hedefe ulaşınca alışkanlık uygulamayı açmasan da kendiliğinden işaretlenir. Bildirim ayarı Sağlık verisine bağlı bütün alışkanlıklar için geçerlidir. Tohum Sağlık verilerini yalnızca okur ve telefonundan dışarı göndermez.")
+                            if metric == .sleepHours || metric == .bedtime {
+                                Text("Uyku verisi için Sağlık uygulamasında uyku programının açık olması gerekir. Apple Watch yoksa süre, yatakta geçen zamana göre hesaplanır.")
+                            } else if metric == .workoutCount || metric == .workoutMinutes {
+                                Text("Fitness uygulamasında ya da başka bir uygulamada kaydedip Sağlık'a yazılan antrenmanlar sayılır.")
+                            }
+                        }
                     }
                     .onChange(of: metricRaw) { _, _ in targetText = "" }
                 }
@@ -144,7 +161,11 @@ struct HabitFormView: View {
         }
         if let metric {
             target.healthKitTypeIdentifier = metric.typeIdentifier
-            target.targetValue = HealthMetric.parseTarget(targetText) ?? metric.defaultTarget
+            if metric.targetIsClockTime {
+                target.targetValue = HealthMetric.bedtimeValue(for: bedtimeTarget)
+            } else {
+                target.targetValue = HealthMetric.parseTarget(targetText) ?? metric.defaultTarget
+            }
         } else if target.healthKitTypeIdentifier != nil {
             target.healthKitTypeIdentifier = nil
             target.targetValue = 1

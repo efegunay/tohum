@@ -9,7 +9,8 @@ protocol HealthReading {
     var isAvailable: Bool { get }
     /// Okuma izni ister. İzin ekranı gösterilemediyse false döner.
     func requestAccess(to metrics: [HealthMetric]) async -> Bool
-    /// Bugün gece yarısından şu ana kadarki toplam. Veri yoksa nil.
+    /// Bugünün değeri: toplanan verilerde gece yarısından şu ana kadarki toplam, uykuda dün gece.
+    /// Veri yoksa ya da okunamadıysa nil.
     func todayTotal(for metric: HealthMetric) async -> Double?
 }
 
@@ -21,7 +22,7 @@ struct HealthKitReader: HealthReading {
 
     func requestAccess(to metrics: [HealthMetric]) async -> Bool {
         guard isAvailable, !metrics.isEmpty else { return false }
-        let types = Set(metrics.map { HKQuantityType($0.quantityIdentifier) as HKObjectType })
+        let types = Set(metrics.map { $0.sampleType as HKObjectType })
         do {
             try await store.requestAuthorization(toShare: [], read: types)
             return true
@@ -32,9 +33,25 @@ struct HealthKitReader: HealthReading {
 
     func todayTotal(for metric: HealthMetric) async -> Double? {
         guard isAvailable else { return nil }
-        let type = HKQuantityType(metric.quantityIdentifier)
-        let start = Calendar.current.startOfDay(for: Date())
-        let predicate = HKQuery.predicateForSamples(withStart: start, end: Date(), options: .strictStartDate)
+        let now = Date()
+        switch metric {
+        case .sleepHours:
+            return await lastNight(now: now)?.hours
+        case .bedtime:
+            return await lastNight(now: now).map { HealthMetric.bedtimeValue(for: $0.bedtime) }
+        case .workoutCount:
+            return await todaysWorkouts(now: now).map { Double($0.count) }
+        case .workoutMinutes:
+            return await todaysWorkouts(now: now).map { $0.reduce(0) { $0 + $1.duration } / 60 }
+        default:
+            guard let quantity = metric.quantity else { return nil }
+            return await todaySum(HKQuantityType(quantity.identifier), unit: quantity.unit, now: now)
+        }
+    }
+
+    private func todaySum(_ type: HKQuantityType, unit: HKUnit, now: Date) async -> Double? {
+        let start = Calendar.current.startOfDay(for: now)
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: now, options: .strictStartDate)
         return await withCheckedContinuation { continuation in
             let query = HKStatisticsQuery(
                 quantityType: type,
@@ -42,7 +59,7 @@ struct HealthKitReader: HealthReading {
                 options: .cumulativeSum
             ) { _, statistics, error in
                 if let sum = statistics?.sumQuantity() {
-                    continuation.resume(returning: sum.doubleValue(for: metric.hkUnit))
+                    continuation.resume(returning: sum.doubleValue(for: unit))
                 } else if error == nil || (error as? HKError)?.code == .errorNoData {
                     // Bugün henüz kayıt yok: değer sıfırdır. Böyle olmazsa gece yarısından
                     // sonra dünkü ilerleme ekranda kalırdı.
@@ -55,13 +72,60 @@ struct HealthKitReader: HealthReading {
             store.execute(query)
         }
     }
+
+    private func samples(of type: HKSampleType, from start: Date, to end: Date) async -> [HKSample]? {
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: [])
+        return await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(
+                sampleType: type,
+                predicate: predicate,
+                limit: HKObjectQueryNoLimit,
+                sortDescriptors: nil
+            ) { _, samples, error in
+                continuation.resume(returning: error == nil ? (samples ?? []) : nil)
+            }
+            store.execute(query)
+        }
+    }
+
+    /// Dün geceki uyku. Kayıt yoksa nil.
+    private func lastNight(now: Date) async -> SleepMath.Night? {
+        let window = SleepMath.window(for: now)
+        guard let found = await samples(of: HKCategoryType(.sleepAnalysis), from: window.start, to: min(window.end, now)) else { return nil }
+        let asleepValues = Set(HKCategoryValueSleepAnalysis.allAsleepValues.map(\.rawValue))
+        let intervals: [SleepMath.Interval] = found.compactMap { sample in
+            guard let category = sample as? HKCategorySample else { return nil }
+            if asleepValues.contains(category.value) {
+                return SleepMath.Interval(start: sample.startDate, end: sample.endDate, asleep: true)
+            }
+            if category.value == HKCategoryValueSleepAnalysis.inBed.rawValue {
+                return SleepMath.Interval(start: sample.startDate, end: sample.endDate, asleep: false)
+            }
+            return nil // uyanık geçen süre sayılmaz
+        }
+        return SleepMath.night(from: intervals, in: window)
+    }
+
+    /// Bugün başlayan antrenmanlar. Okunamadıysa nil, hiç yoksa boş liste.
+    private func todaysWorkouts(now: Date) async -> [HKWorkout]? {
+        let start = Calendar.current.startOfDay(for: now)
+        guard let found = await samples(of: HKObjectType.workoutType(), from: start, to: now) else { return nil }
+        return found.compactMap { $0 as? HKWorkout }.filter { $0.startDate >= start }
+    }
 }
 
-/// Ekran testleri için: bugün 9.000 adım atılmış gibi davranır.
+/// Ekran testleri için: bugün 9.000 adım atılmış, dün gece 23:30'da yatılıp 7,5 saat uyunmuş gibi davranır.
 struct StubHealthReader: HealthReading {
     var isAvailable: Bool { true }
     func requestAccess(to metrics: [HealthMetric]) async -> Bool { true }
-    func todayTotal(for metric: HealthMetric) async -> Double? { metric == .steps ? 9000 : 0 }
+    func todayTotal(for metric: HealthMetric) async -> Double? {
+        switch metric {
+        case .steps: 9000
+        case .sleepHours: 7.5
+        case .bedtime: HealthMetric.bedtimeValue(hour: 23, minute: 30)
+        default: 0
+        }
+    }
 }
 
 /// Bugünkü Sağlık değerleri; satırlar ilerlemeyi buradan gösterir.
@@ -84,8 +148,8 @@ enum HealthSync {
     /// Hedefe ulaşıldıysa ve gün henüz işaretlenmediyse işaretlenmeli.
     /// Kullanıcının kaldırdığı işaret geri konmaz diye bir kural yok: değer hedefin
     /// üstündeyse alışkanlık yapılmış sayılır.
-    static func shouldMark(value: Double, target: Double, alreadyDone: Bool) -> Bool {
-        !alreadyDone && target > 0 && value >= target
+    static func shouldMark(value: Double, target: Double, alreadyDone: Bool, metric: HealthMetric = .steps) -> Bool {
+        !alreadyDone && metric.isReached(value: value, target: target)
     }
 
     /// Sağlık verisine bağlı alışkanlıkların bugünkü değerini okur, hedefe ulaşanları işaretler.
@@ -111,12 +175,13 @@ enum HealthSync {
             // Değer okunamadıysa (ör. telefon kilitliyken Sağlık verisi kapalıdır)
             // eldeki ilerleme ve kayıtlar olduğu gibi kalır.
             guard let value = await reader.todayTotal(for: metric) else {
-                if HealthProgress.shared.values[habit.id] == nil { HealthProgress.shared.values[habit.id] = 0 }
+                // Uyku gibi verilerde "kayıt yok" da buraya düşer; dünkü değer ekranda kalmasın.
+                if metric.quantity == nil { HealthProgress.shared.values[habit.id] = nil }
                 continue
             }
             HealthProgress.shared.values[habit.id] = value
             let todaysLogs = (habit.logs ?? []).filter { $0.day == today }
-            if shouldMark(value: value, target: habit.targetValue, alreadyDone: !todaysLogs.isEmpty) {
+            if shouldMark(value: value, target: habit.targetValue, alreadyDone: !todaysLogs.isEmpty, metric: metric) {
                 context.insert(HabitLog(habit: habit, day: now, value: value, source: .healthKit))
                 reached.append(HealthGoalReached(habitID: habit.id, name: habit.name, metric: metric, target: habit.targetValue))
             } else if let log = todaysLogs.first(where: { $0.sourceRaw == LogSource.healthKit.rawValue }), log.value != value {

@@ -1361,6 +1361,106 @@
           }
         }
       }
+    },
+    "Uyku süresi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep duration"
+          }
+        }
+      }
+    },
+    "Yatış saati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedtime"
+          }
+        }
+      }
+    },
+    "Antrenman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout"
+          }
+        }
+      }
+    },
+    "Antrenman süresi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout duration"
+          }
+        }
+      }
+    },
+    "saat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hr"
+          }
+        }
+      }
+    },
+    "antrenman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "workout"
+          }
+        }
+      }
+    },
+    "Hedef %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target %@"
+          }
+        }
+      }
+    },
+    "En geç yatış saati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In bed by"
+          }
+        }
+      }
+    },
+    "Uyku verisi için Sağlık uygulamasında uyku programının açık olması gerekir. Apple Watch yoksa süre, yatakta geçen zamana göre hesaplanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep data needs a sleep schedule turned on in the Health app. Without an Apple Watch, duration is based on time in bed."
+          }
+        }
+      }
+    },
+    "Fitness uygulamasında ya da başka bir uygulamada kaydedip Sağlık'a yazılan antrenmanlar sayılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workouts recorded in the Fitness app or any other app that saves to Health are counted."
+          }
+        }
+      }
     }
   }
 }
