@@ -41,10 +41,13 @@ struct HabitRow: View {
                     }
                     let streak = StreakCalculator.currentStreak(completedDays: completedDays)
                     if streak > 0 {
-                        Label("\(streak)", systemImage: "flame.fill")
-                            .font(.caption)
-                            .foregroundStyle(.orange)
-                            .padding(.leading, 6)
+                        HStack(spacing: 2) {
+                            Image(systemName: "flame.fill")
+                            Text(verbatim: "\(streak)")
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .padding(.leading, 6)
                     }
                 }
             }
@@ -60,6 +63,8 @@ struct HabitRow: View {
             .accessibilityLabel(todayLog == nil ? Text("Tamamlandı olarak işaretle") : Text("İşareti kaldır"))
         }
         .padding(.vertical, 4)
+        // Ayırıcı çizgi satırın solundan başlasın (varsayılan, ilk yazının hizasını alıyordu).
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
     }
 
     private func toggle() {

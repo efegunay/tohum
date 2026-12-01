@@ -39,6 +39,8 @@ struct HabitFormView: View {
             Form {
                 Section {
                     TextField("Alışkanlığın adı", text: $name)
+                        // Otomatik düzeltme kısa adları başka kelimelere çeviriyordu.
+                        .autocorrectionDisabled()
                     Picker("İkon", selection: $icon) {
                         ForEach(icons, id: \.self) { symbol in
                             Image(systemName: symbol).tag(symbol)
