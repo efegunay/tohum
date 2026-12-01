@@ -1,0 +1,451 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D159243A462D715462D79FF /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111C700E97DFEA5CC4CA5D3B /* TodayView.swift */; };
+		1C38DBB6EA21A42151BD02B1 /* StreakCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */; };
+		5D248EA166EF21A8A8D85031 /* StreakCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */; };
+		7F095E69C3531A83AFC64742 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 958DAEA73D54530BDB411153 /* Habit.swift */; };
+		900B567FC50113C7964D1F28 /* TohumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77073509987260A4AD212DF1 /* TohumApp.swift */; };
+		93A9A7DE9E00B62CF88870C3 /* HabitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */; };
+		BB5FBBC16F0A4D688794F7EA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 72A39751EC3FD95A65563E8A /* Localizable.xcstrings */; };
+		C1E488B066B1BE2EB71E8075 /* AddHabitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4554FA935AAD65AA1B456E9C /* AddHabitView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0847A5C5BA123A0E30D0BE3D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F55F5E435AD4105DBF1D3A8C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 22B7E5C844DA99A69C3024F4;
+			remoteInfo = Tohum;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		111C700E97DFEA5CC4CA5D3B /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculator.swift; sourceTree = "<group>"; };
+		4554FA935AAD65AA1B456E9C /* AddHabitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddHabitView.swift; sourceTree = "<group>"; };
+		4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRow.swift; sourceTree = "<group>"; };
+		646B31C2134764AD6C415712 /* Tohum.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tohum.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		72A39751EC3FD95A65563E8A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		77073509987260A4AD212DF1 /* TohumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TohumApp.swift; sourceTree = "<group>"; };
+		81A1EEF4BED8457402F58488 /* TohumTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TohumTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		958DAEA73D54530BDB411153 /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculatorTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0DFAAD7DF5FAC8634B2C2471 /* TohumTests */ = {
+			isa = PBXGroup;
+			children = (
+				E5934A49250E828A08341E35 /* StreakCalculatorTests.swift */,
+			);
+			path = TohumTests;
+			sourceTree = "<group>";
+		};
+		13878F65EBD4C05D49C3A527 = {
+			isa = PBXGroup;
+			children = (
+				E21B3D73C8E6DCFDD2FABA35 /* Tohum */,
+				0DFAAD7DF5FAC8634B2C2471 /* TohumTests */,
+				99B1BF4225B1DE67884EB720 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2ECAC8BFA1236F3F5E905738 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4554FA935AAD65AA1B456E9C /* AddHabitView.swift */,
+				4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */,
+				111C700E97DFEA5CC4CA5D3B /* TodayView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		337779EA4DE7A596D7E19F7B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				958DAEA73D54530BDB411153 /* Habit.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4441B25E929D951507C4A576 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				3FFC1C1A6E499682C317B8F7 /* StreakCalculator.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		99B1BF4225B1DE67884EB720 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				646B31C2134764AD6C415712 /* Tohum.app */,
+				81A1EEF4BED8457402F58488 /* TohumTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E21B3D73C8E6DCFDD2FABA35 /* Tohum */ = {
+			isa = PBXGroup;
+			children = (
+				72A39751EC3FD95A65563E8A /* Localizable.xcstrings */,
+				77073509987260A4AD212DF1 /* TohumApp.swift */,
+				4441B25E929D951507C4A576 /* Logic */,
+				337779EA4DE7A596D7E19F7B /* Models */,
+				2ECAC8BFA1236F3F5E905738 /* Views */,
+			);
+			path = Tohum;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		22B7E5C844DA99A69C3024F4 /* Tohum */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 608CB9ABFC81D5CCFCCA628C /* Build configuration list for PBXNativeTarget "Tohum" */;
+			buildPhases = (
+				A421E4E0AA7FE8723D4D4853 /* Sources */,
+				4394F026930FE4B858CEEE2A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Tohum;
+			packageProductDependencies = (
+			);
+			productName = Tohum;
+			productReference = 646B31C2134764AD6C415712 /* Tohum.app */;
+			productType = "com.apple.product-type.application";
+		};
+		828C65AF98713BC3692253B0 /* TohumTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A66D2CFEE5D9EC734C45930 /* Build configuration list for PBXNativeTarget "TohumTests" */;
+			buildPhases = (
+				965F8F55C3897219907CAFC7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E9875A37E7E3AFB0AD0A1673 /* PBXTargetDependency */,
+			);
+			name = TohumTests;
+			packageProductDependencies = (
+			);
+			productName = TohumTests;
+			productReference = 81A1EEF4BED8457402F58488 /* TohumTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F55F5E435AD4105DBF1D3A8C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 601297FB0F1FD8CE910967C5 /* Build configuration list for PBXProject "Tohum" */;
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				tr,
+			);
+			mainGroup = 13878F65EBD4C05D49C3A527;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 99B1BF4225B1DE67884EB720 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				22B7E5C844DA99A69C3024F4 /* Tohum */,
+				828C65AF98713BC3692253B0 /* TohumTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4394F026930FE4B858CEEE2A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB5FBBC16F0A4D688794F7EA /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		965F8F55C3897219907CAFC7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C38DBB6EA21A42151BD02B1 /* StreakCalculatorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A421E4E0AA7FE8723D4D4853 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1E488B066B1BE2EB71E8075 /* AddHabitView.swift in Sources */,
+				7F095E69C3531A83AFC64742 /* Habit.swift in Sources */,
+				93A9A7DE9E00B62CF88870C3 /* HabitRow.swift in Sources */,
+				5D248EA166EF21A8A8D85031 /* StreakCalculator.swift in Sources */,
+				0D159243A462D715462D79FF /* TodayView.swift in Sources */,
+				900B567FC50113C7964D1F28 /* TohumApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E9875A37E7E3AFB0AD0A1673 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 22B7E5C844DA99A69C3024F4 /* Tohum */;
+			targetProxy = 0847A5C5BA123A0E30D0BE3D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1CD262B50629D948BB8446AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3A1BDD62817E6CD0360462EC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Tohum;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5EB7EE30ABB00F851878AD72 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.TohumTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tohum.app/Tohum";
+			};
+			name = Release;
+		};
+		7074CADCC2AE6F0802113312 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7EE67D0C34734CCB9BD08729 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.TohumTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tohum.app/Tohum";
+			};
+			name = Debug;
+		};
+		B86B19F18A9DF139D25113A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Tohum;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		601297FB0F1FD8CE910967C5 /* Build configuration list for PBXProject "Tohum" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1CD262B50629D948BB8446AF /* Debug */,
+				7074CADCC2AE6F0802113312 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		608CB9ABFC81D5CCFCCA628C /* Build configuration list for PBXNativeTarget "Tohum" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3A1BDD62817E6CD0360462EC /* Debug */,
+				B86B19F18A9DF139D25113A3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8A66D2CFEE5D9EC734C45930 /* Build configuration list for PBXNativeTarget "TohumTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7EE67D0C34734CCB9BD08729 /* Debug */,
+				5EB7EE30ABB00F851878AD72 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F55F5E435AD4105DBF1D3A8C /* Project object */;
+}
