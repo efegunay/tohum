@@ -44,4 +44,31 @@ enum ReminderScheduler {
         UNUserNotificationCenter.current()
             .removePendingNotificationRequests(withIdentifiers: [identifier(for: habitID)])
     }
+
+    /// Artık var olmayan ya da hatırlatıcısı kapatılmış alışkanlıklara ait bildirim kimlikleri.
+    static func staleIdentifiers(pending: [String], wanted: Set<String>) -> [String] {
+        pending.filter { $0.hasPrefix("habit-") && !wanted.contains($0) }
+    }
+
+    /// Bütün hatırlatıcıları veritabanındaki duruma getirir. iCloud'dan başka bir
+    /// cihazın değişiklikleri geldiğinde çağrılır: bildirimler cihaza özeldir,
+    /// bu yüzden her cihaz kendi bildirimlerini kendisi kurar.
+    static func syncAll(_ habits: [Habit]) async {
+        let center = UNUserNotificationCenter.current()
+        let withReminder = habits.filter { !$0.isArchived && $0.reminderHour != nil && $0.reminderMinute != nil }
+        let wanted = Set(withReminder.map { identifier(for: $0.id) })
+
+        let pending = await center.pendingNotificationRequests().map(\.identifier)
+        center.removePendingNotificationRequests(withIdentifiers: staleIdentifiers(pending: pending, wanted: wanted))
+
+        guard !withReminder.isEmpty else { return }
+        // Bu cihazda izin hiç sorulmadıysa şimdi sorulur (uygulama öndeyken görünür).
+        if await center.notificationSettings().authorizationStatus == .notDetermined {
+            _ = await requestAuthorization()
+        }
+        for habit in withReminder {
+            guard let hour = habit.reminderHour, let minute = habit.reminderMinute else { continue }
+            try? await center.add(makeRequest(habitID: habit.id, name: habit.name, hour: hour, minute: minute))
+        }
+    }
 }

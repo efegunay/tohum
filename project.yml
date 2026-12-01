@@ -25,7 +25,20 @@ targets:
     entitlements:
       path: Tohum/Tohum.entitlements
       properties:
+        aps-environment: development
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.efegunay.tohum]
+        com.apple.developer.icloud-services: [CloudKit]
         com.apple.security.application-groups: [group.com.efegunay.tohum]
+    # Xcode'un otomatik Info.plist'i UIBackgroundModes anahtarını üretmiyor
+    # (INFOPLIST_KEY_UIBackgroundModes yok sayılıyor); bu yüzden bu dosyadan okunur
+    # ve aşağıdaki INFOPLIST_KEY_ ayarlarıyla birleştirilir.
+    info:
+      path: Tohum/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # iCloud'dan gelen değişiklikler uygulama arkadayken de alınabilsin.
+        UIBackgroundModes: [remote-notification]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum

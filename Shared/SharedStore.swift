@@ -5,8 +5,41 @@ import SwiftData
 /// ikisinin de erişebildiği ortak klasörde (App Group) durur.
 enum SharedStore {
     static let appGroupID = "group.com.efegunay.tohum"
+    /// Kullanıcının kendi iCloud hesabındaki özel alan. Bizim sunucumuz yok.
+    static let cloudContainerID = "iCloud.com.efegunay.tohum"
 
     static let schema = Schema([Habit.self, HabitLog.self, JournalEntry.self])
+
+    /// Veritabanının nasıl açılacağı.
+    enum Mode: Equatable {
+        /// Diske yazmayan boş veritabanı (ekran testleri).
+        case memory
+        /// Yalnızca telefonda duran veritabanı.
+        case local
+        /// Telefonda durur, ayrıca kullanıcının iCloud hesabıyla eşitlenir.
+        case cloud
+    }
+
+    /// Hangi durumda hangi veritabanı açılır:
+    /// - Ekran testleri: boş ve geçici, kullanıcının verisine dokunmaz.
+    /// - Birim testleri: yerel, iCloud'a hiçbir şey göndermez.
+    /// - Widget: aynı dosyayı yerel olarak açar. Eşitlemeyi yalnızca uygulama yapar;
+    ///   kısa ömürlü widget süreci iCloud ile konuşmaz.
+    /// - Uygulama: iCloud ile eşitlenir.
+    static func mode(arguments: [String], environment: [String: String], isExtension: Bool) -> Mode {
+        if arguments.contains("-uiTesting") { return .memory }
+        if environment["XCTestConfigurationFilePath"] != nil { return .local }
+        if isExtension { return .local }
+        return .cloud
+    }
+
+    static var currentMode: Mode {
+        mode(
+            arguments: ProcessInfo.processInfo.arguments,
+            environment: ProcessInfo.processInfo.environment,
+            isExtension: Bundle.main.bundlePath.hasSuffix(".appex")
+        )
+    }
 
     /// Veritabanı dosyasının ortak klasördeki yeri.
     static var storeURL: URL {
@@ -17,24 +50,34 @@ enum SharedStore {
         return folder.appending(path: "Tohum.store")
     }
 
+    /// iCloud eşitlemesi bu çalıştırmada açık mı?
+    private(set) static var isCloudEnabled = false
+
     static let container: ModelContainer = {
-        // Ekran testleri her seferinde boş ve geçici bir veritabanıyla başlar;
-        // böylece testler kullanıcının gerçek verisine dokunmaz.
-        if ProcessInfo.processInfo.arguments.contains("-uiTesting"),
-           let memory = try? inMemoryContainer() {
-            return memory
+        switch currentMode {
+        case .memory:
+            if let memory = try? inMemoryContainer() { return memory }
+        case .cloud:
+            // iCloud açılamazsa (ör. imzalama eksikse) uygulama çökmesin,
+            // veriler telefonda kalmaya devam etsin.
+            if let cloud = try? diskContainer(cloudKitDatabase: .private(cloudContainerID)) {
+                isCloudEnabled = true
+                return cloud
+            }
+        case .local:
+            break
         }
-        let configuration = ModelConfiguration(
-            schema: schema,
-            url: storeURL,
-            cloudKitDatabase: .none   // iCloud senkronu ayrı bir adımda açılacak
-        )
         do {
-            return try ModelContainer(for: schema, configurations: [configuration])
+            return try diskContainer(cloudKitDatabase: .none)
         } catch {
             fatalError("Veritabanı açılamadı: \(error)")
         }
     }()
+
+    private static func diskContainer(cloudKitDatabase: ModelConfiguration.CloudKitDatabase) throws -> ModelContainer {
+        let configuration = ModelConfiguration(schema: schema, url: storeURL, cloudKitDatabase: cloudKitDatabase)
+        return try ModelContainer(for: schema, configurations: [configuration])
+    }
 
     /// Testler ve önizlemeler için, diske yazmayan boş veritabanı.
     static func inMemoryContainer() throws -> ModelContainer {

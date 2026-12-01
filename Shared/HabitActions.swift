@@ -8,8 +8,11 @@ enum HabitActions {
     static func toggleToday(_ habit: Habit, in context: ModelContext, source: LogSource = .manual, now: Date = Date()) -> Bool {
         let today = Calendar.current.startOfDay(for: now)
         let done: Bool
-        if let log = (habit.logs ?? []).first(where: { $0.day == today }) {
-            context.delete(log)
+        // İki cihazda aynı gün işaretlenmişse iCloud'dan sonra aynı güne ait
+        // birden fazla kayıt olabilir; işareti kaldırırken hepsi silinir.
+        let todaysLogs = (habit.logs ?? []).filter { $0.day == today }
+        if !todaysLogs.isEmpty {
+            todaysLogs.forEach(context.delete)
             done = false
         } else {
             context.insert(HabitLog(habit: habit, day: now, source: source))

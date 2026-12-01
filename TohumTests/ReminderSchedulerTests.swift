@@ -19,4 +19,11 @@ final class ReminderSchedulerTests: XCTestCase {
         XCTAssertEqual(trigger.dateComponents.hour, 21)
         XCTAssertEqual(trigger.dateComponents.minute, 30)
     }
+
+    func testStaleIdentifiersKeepsWantedAndForeignOnes() {
+        let keep = ReminderScheduler.identifier(for: UUID())
+        let gone = ReminderScheduler.identifier(for: UUID())
+        let stale = ReminderScheduler.staleIdentifiers(pending: [keep, gone, "baska-bir-bildirim"], wanted: [keep])
+        XCTAssertEqual(stale, [gone])
+    }
 }

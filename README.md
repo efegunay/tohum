@@ -4,7 +4,7 @@
 
 ## Durum
 
-Faz 1 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilir, ana ekran ve kilit ekranı widget'larını kullanabilir, istatistiklerini görebilirsin.
+Faz 1 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretleyebilir, seriyi ve son 7 günü görebilir, alışkanlık başına günlük hatırlatıcı kurabilir, ana ekran ve kilit ekranı widget'larını kullanabilir, istatistiklerini görebilirsin. Veriler aynı iCloud hesabındaki cihazlar arasında eşitlenir.
 
 ## Çalıştırma
 
@@ -15,12 +15,14 @@ Faz 1 sürüyor. Şu an alışkanlık ekleyip düzenleyebilir, bugünü işaretl
 Gerçek bir iPhone'da çalıştırmak için `Config/Local.xcconfig.example` dosyasını `Config/Local.xcconfig` adıyla kopyala ve içine kendi Apple Team ID'ni yaz, sonra `xcodegen generate` komutunu yeniden çalıştır.
 `Local.xcconfig` depoya girmez; simülatör için bu adım gerekmez.
 
+iCloud eşitlemesi `iCloud.com.efegunay.tohum` kapsayıcısını kullanır. Depoyu kendi hesabınla derliyorsan `project.yml`, `Tohum/Tohum.entitlements` ve `Shared/SharedStore.swift` içindeki bu adı (ve paket kimliklerini) kendi adınla değiştir. iCloud açılamazsa uygulama veriyi yalnızca telefonda tutarak çalışmaya devam eder.
+
 Gereken: Xcode 16 ya da üstü, iOS 18 ya da üstü.
 
 ## Yapı
 
 - `Shared`: uygulama ve widget ortak kodu. SwiftData modelleri, ortak veritabanı, seri hesabı, widget düğmesinin işlemi.
-- `Tohum/Logic`: hatırlatıcılar.
+- `Tohum/Logic`: hatırlatıcılar, iCloud'dan gelen değişikliklerin izlenmesi.
 - `TohumWidgets`: ana ekran ve kilit ekranı widget'ları.
 - `Tohum/Views`: SwiftUI ekranları.
 - `TohumTests`: birim testleri.

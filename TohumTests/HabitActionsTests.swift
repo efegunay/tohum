@@ -17,6 +17,21 @@ final class HabitActionsTests: XCTestCase {
         XCTAssertFalse(HabitActions.isDone(habit))
     }
 
+    func testUnmarkRemovesDuplicateLogsFromOtherDevices() throws {
+        let context = ModelContext(try SharedStore.inMemoryContainer())
+        let habit = Habit(name: "Su iç")
+        context.insert(habit)
+        // İki cihaz aynı günü işaretleyip iCloud'da buluşmuş gibi.
+        context.insert(HabitLog(habit: habit, day: Date(), source: .manual))
+        context.insert(HabitLog(habit: habit, day: Date(), source: .widget))
+        try context.save()
+        XCTAssertEqual(habit.logs?.count, 2)
+
+        XCTAssertFalse(HabitActions.toggleToday(habit, in: context))
+        XCTAssertFalse(HabitActions.isDone(habit))
+        XCTAssertEqual(habit.logs?.count, 0)
+    }
+
     func testActiveHabitsSkipsArchivedAndKeepsOrder() throws {
         let context = ModelContext(try SharedStore.inMemoryContainer())
         let second = Habit(name: "İkinci"); second.sortOrder = 1

@@ -5,14 +5,16 @@ import SwiftData
 struct TohumApp: App {
     init() {
         LegacyStoreMigration.runIfNeeded()
+        _ = SharedStore.container
+        Task { @MainActor in CloudSyncMonitor.shared.start() }
     }
 
     var body: some Scene {
         WindowGroup {
             RootView()
         }
-        // Veriler telefonda, widget ile ortak klasörde durur (bkz. Shared/SharedStore.swift).
-        // iCloud senkronu ayrı bir adımda açılacak; modeller buna hazır yazıldı.
+        // Veriler telefonda, widget ile ortak klasörde durur ve kullanıcının kendi
+        // iCloud hesabıyla eşitlenir (bkz. Shared/SharedStore.swift).
         .modelContainer(SharedStore.container)
     }
 }
