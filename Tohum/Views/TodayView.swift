@@ -19,6 +19,7 @@ struct TodayView: View {
     @State private var editing: Habit?
     @State private var focusing: Habit?
     @State private var showingNotificationSettings = false
+    @State private var showingQuickLog = false
     /// Uygulama kapanınca yarım kalan odak oturumu (varsa); kullanıcıya sorulur.
     @State private var interruptedFocus: FocusSnapshot?
     /// "Devam et" denince odak ekranına aktarılan kayıt.
@@ -134,6 +135,9 @@ struct TodayView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Bildirim ayarları", systemImage: "bell") { showingNotificationSettings = true }
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Su ve kafein", systemImage: "drop") { showingQuickLog = true }
+                }
                 if HealthWriter.showsSettings {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Sağlık ayarları", systemImage: "heart.text.square") { showingHealthSettings = true }
@@ -142,6 +146,9 @@ struct TodayView: View {
             }
             .sheet(isPresented: $showingOrganize) {
                 OrganizeView()
+            }
+            .sheet(isPresented: $showingQuickLog, onDismiss: { refreshToken = UUID() }) {
+                QuickLogView()
             }
             .sheet(isPresented: $showingNotificationSettings) {
                 NotificationSettingsView()

@@ -391,7 +391,40 @@ final class TohumUITests: XCTestCase {
         attachScreenshot("ruh-hali-takvimi")
         app.buttons["Önceki ay"].tap()
         XCTAssertTrue(app.buttons["Sonraki ay"].isEnabled)
+        app.buttons["Sonraki ay"].tap()
+
+        // Aylık grafik: ruh hali çizgisi ve karşılaştırma seçici.
+        app.buttons["moodTrends"].tap()
+        XCTAssertTrue(app.staticTexts["moodTrendsMonth"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["moodTrendsChart"].exists)
+        app.segmentedControls["moodCompanionPicker"].buttons["Odak"].tap()
+        XCTAssertTrue(app.staticTexts["moodCompanionEmpty"].waitForExistence(timeout: 5))
+        attachScreenshot("aylik-grafik")
+        app.navigationBars.buttons.firstMatch.tap()
         app.buttons["Bitti"].tap()
+    }
+
+    func testQuickLogWaterAndCaffeine() {
+        app.buttons["Su ve kafein"].tap()
+        let water = app.staticTexts["waterTotal"]
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        XCTAssertEqual(water.label, "Bugün 0 L")
+        XCTAssertFalse(app.buttons["intakeUndo"].exists)
+
+        app.buttons["water-200"].tap()
+        app.buttons["water-500"].tap()
+        XCTAssertTrue(app.staticTexts["Bugün 0,7 L"].waitForExistence(timeout: 5))
+        app.buttons["caffeine-filter"].tap()
+        XCTAssertTrue(app.staticTexts["Bugün 95 mg"].waitForExistence(timeout: 5))
+        attachScreenshot("su-ve-kafein")
+
+        // Geri al yalnızca son eklemeyi (kahveyi) siler.
+        app.swipeUp()
+        app.buttons["intakeUndo"].tap()
+        XCTAssertTrue(app.staticTexts["Bugün 0 mg"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Bugün 0,7 L"].exists)
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
     }
 
     func testWeeklySummaryWithStub() {
@@ -800,6 +833,8 @@ final class TohumUITests: XCTestCase {
         app.buttons["Antrenmanı başlat"].tap()
         XCTAssertTrue(app.staticTexts["workoutTimer"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.navigationBars["Yürüyüş"].exists)
+        // Sahte nabız: gerçek cihazda AirPods Pro 3 ya da saatten gelir.
+        XCTAssertTrue(app.descendants(matching: .any)["workoutHeartRate"].waitForExistence(timeout: 5))
         attachScreenshot("antrenman-ekrani")
         app.buttons["Küçült"].tap()
         let banner = app.buttons["activeWorkoutBanner"]

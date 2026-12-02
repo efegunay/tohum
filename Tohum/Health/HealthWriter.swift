@@ -63,6 +63,11 @@ enum HealthWriter {
         await requestShare([HKSampleType.stateOfMindType()])
     }
 
+    /// Su ve kafein hızlı eklemeleri için yazma izni.
+    static func requestIntakeAccess() async -> Bool {
+        await requestShare([HKQuantityType(.dietaryWater), HKQuantityType(.dietaryCaffeine)])
+    }
+
     private static func requestShare(_ types: Set<HKSampleType>) async -> Bool {
         guard isAvailable else { return false }
         do {

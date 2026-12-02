@@ -34,6 +34,13 @@ struct MoodCalendarView: View {
                     header
                     grid
                     summary
+                    NavigationLink {
+                        MoodTrendsView(month: month)
+                    } label: {
+                        Label("Aylık grafik", systemImage: "chart.xyaxis.line")
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("moodTrends")
                 }
                 .padding()
             }

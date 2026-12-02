@@ -60,7 +60,11 @@ enum WorkoutRecorder {
     static func start(for habit: Habit, now: Date = Date()) async -> Bool {
         if canWrite {
             do {
-                try await store.requestAuthorization(toShare: [HKObjectType.workoutType()], read: [HKObjectType.workoutType()])
+                // Nabız yalnızca antrenman ekranında gösterilir; izin verilmese de antrenman başlar.
+                try await store.requestAuthorization(
+                    toShare: [HKObjectType.workoutType()],
+                    read: [HKObjectType.workoutType(), HKQuantityType(.heartRate)]
+                )
             } catch {
                 return false
             }
@@ -68,7 +72,16 @@ enum WorkoutRecorder {
         } else if !isStub {
             return false
         }
-        active = Active(habitID: habit.id, habitName: habit.name, activityType: activityType(for: habit), startedAt: now)
+        let type = activityType(for: habit)
+        active = Active(habitID: habit.id, habitName: habit.name, activityType: type, startedAt: now)
+        await MainActor.run {
+            HeartRateMonitor.shared.reset()
+            // Ekran testlerinde nabız görünümü de denensin.
+            if isStub { HeartRateMonitor.shared.record(112) }
+        }
+        if canWrite, #available(iOS 26.0, *) {
+            _ = await LiveWorkout.shared.start(configuration: configuration(for: type), at: now)
+        }
         return true
     }
 
@@ -90,11 +103,12 @@ enum WorkoutRecorder {
         guard isWorthSaving(start: current.startedAt, end: now) else { return .tooShort }
         guard canWrite else { return isStub ? .saved : .failed }
 
-        let configuration = HKWorkoutConfiguration()
-        configuration.activityType = HKWorkoutActivityType(rawValue: current.activityType) ?? .walking
-        // Yalnızca açık havada yapılan türler "dış mekân" yazılır; yoga ya da kuvvet antrenmanı öyle görünmesin.
-        let outdoorKinds: [WorkoutKind] = [.walking, .running, .cycling, .hiking]
-        configuration.locationType = outdoorKinds.contains { $0.rawValue == current.activityType } ? .outdoor : .unknown
+        // Canlı oturum açıksa antrenmanı o kaydeder (nabız gibi ölçümlerle birlikte).
+        if #available(iOS 26.0, *), LiveWorkout.shared.isRunning {
+            if await LiveWorkout.shared.finish(at: now) { return .saved }
+        }
+
+        let configuration = configuration(for: current.activityType)
         let builder = HKWorkoutBuilder(healthStore: store, configuration: configuration, device: .local())
         do {
             try await builder.beginCollection(at: current.startedAt)
@@ -109,5 +123,21 @@ enum WorkoutRecorder {
     /// Antrenmanı Sağlık'a yazmadan bırakır.
     static func discard() {
         active = nil
+        if #available(iOS 26.0, *) { LiveWorkout.shared.discard() }
+    }
+
+    /// Uygulama açılırken: sistemde süren canlı oturum varsa yeniden bağlanır.
+    static func recoverLiveSession() async {
+        guard canWrite else { return }
+        if #available(iOS 26.0, *) { await LiveWorkout.shared.recover(keeping: active != nil) }
+    }
+
+    static func configuration(for activityType: UInt) -> HKWorkoutConfiguration {
+        let configuration = HKWorkoutConfiguration()
+        configuration.activityType = HKWorkoutActivityType(rawValue: activityType) ?? .walking
+        // Yalnızca açık havada yapılan türler "dış mekân" yazılır; yoga ya da kuvvet antrenmanı öyle görünmesin.
+        let outdoorKinds: [WorkoutKind] = [.walking, .running, .cycling, .hiking]
+        configuration.locationType = outdoorKinds.contains { $0.rawValue == activityType } ? .outdoor : .unknown
+        return configuration
     }
 }

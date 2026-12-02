@@ -1482,16 +1482,6 @@
         }
       }
     },
-    "Açarsan Tohum, biten odak oturumlarını farkındalık dakikası olarak, günlükte seçtiğin ruh halini de Ruh Hali kaydı olarak Sağlık uygulamasına yazar. Başka hiçbir şey yazmaz, yalnızca kendi yazdığı kayıtları değiştirir ve verilerin telefonundan dışarı gönderilmez.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When on, Tohum saves finished focus sessions as Mindful Minutes and the mood you pick in the journal as a State of Mind entry in the Health app. It writes nothing else, only changes entries it wrote itself, and your data never leaves your phone."
-          }
-        }
-      }
-    },
     "Sağlık verisine bağlı bir alışkanlığın hedefi uygulama kapalıyken dolduğunda bildirim alırsın.": {
       "localizations": {
         "en": {
@@ -4256,6 +4246,346 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open archive (%lld)"
+          }
+        }
+      }
+    },
+    "Bardak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass"
+          }
+        }
+      }
+    },
+    "Büyük bardak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large glass"
+          }
+        }
+      }
+    },
+    "Şişe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottle"
+          }
+        }
+      }
+    },
+    "Çay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tea"
+          }
+        }
+      }
+    },
+    "Türk kahvesi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turkish coffee"
+          }
+        }
+      }
+    },
+    "Espresso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espresso"
+          }
+        }
+      }
+    },
+    "Filtre kahve": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter coffee"
+          }
+        }
+      }
+    },
+    "Enerji içeceği": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energy drink"
+          }
+        }
+      }
+    },
+    "Bugün %@ L": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today %@ L"
+          }
+        }
+      }
+    },
+    "Bugün %lld mg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today %lld mg"
+          }
+        }
+      }
+    },
+    "Kafein": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caffeine"
+          }
+        }
+      }
+    },
+    "Miktarlar yaklaşık porsiyon değerleridir. Yetişkinler için sık anılan üst sınır günde 400 mg'dır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amounts are approximate serving values. A commonly cited upper limit for adults is 400 mg a day."
+          }
+        }
+      }
+    },
+    "Son eklemeyi geri al": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo last entry"
+          }
+        }
+      }
+    },
+    "Su ve kafeini Sağlık'a yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write water and caffeine to Health"
+          }
+        }
+      }
+    },
+    "Açarsan her ekleme Sağlık uygulamasına da yazılır; suya bağlı alışkanlığın böylece kendiliğinden ilerler. Kapalıyken sayaç yalnızca Tohum'da durur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on, each entry is also written to the Health app, so a habit linked to water moves forward by itself. When off, the counter stays only in Tohum."
+          }
+        }
+      }
+    },
+    "Su ve kafein": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water and caffeine"
+          }
+        }
+      }
+    },
+    "Açarsan Tohum, biten odak oturumlarını farkındalık dakikası olarak, günlükte seçtiğin ruh halini Ruh Hali kaydı olarak, hızlı eklediğin su ve kafeini de beslenme kaydı olarak Sağlık uygulamasına yazar. Başka hiçbir şey yazmaz, yalnızca kendi yazdığı kayıtları değiştirir ve verilerin telefonundan dışarı gönderilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on, Tohum writes finished focus sessions as mindful minutes, the mood you pick in the journal as a State of Mind entry, and the water and caffeine you quick add as nutrition entries to the Health app. It writes nothing else, changes only its own entries, and your data never leaves your phone."
+          }
+        }
+      }
+    },
+    "Uyku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep"
+          }
+        }
+      }
+    },
+    "%@ saat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ h"
+          }
+        }
+      }
+    },
+    "%lld adım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld steps"
+          }
+        }
+      }
+    },
+    "%lld dk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "Karşılaştır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare"
+          }
+        }
+      }
+    },
+    "Aylık grafik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly chart"
+          }
+        }
+      }
+    },
+    "Ruh hali": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mood"
+          }
+        }
+      }
+    },
+    "Gün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "Bu ay ruh hali işaretlenmedi. Günlükte ruh halini seçtikçe grafik dolar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mood marked this month. The chart fills as you pick your mood in the journal."
+          }
+        }
+      }
+    },
+    "Bu ay odak oturumu yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No focus sessions this month."
+          }
+        }
+      }
+    },
+    "Bu ay için Sağlık verisi yok. Sağlık uygulamasında Tohum'a okuma izni verdiysen veriler burada görünür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Health data for this month. If you allowed Tohum to read in the Health app, the data appears here."
+          }
+        }
+      }
+    },
+    "Bu bir ilişki gösterir, neden göstermez. Hesap telefonunda yapılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This shows a relationship, not a cause. It is calculated on your phone."
+          }
+        }
+      }
+    },
+    "Karşılaştırma için hem iyi hem keyifsiz en az ikişer gün gerekir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A comparison needs at least two good days and two low days."
+          }
+        }
+      }
+    },
+    "%@ atım/dk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bpm"
+          }
+        }
+      }
+    },
+    "ort. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "avg %@"
+          }
+        }
+      }
+    },
+    "AirPods Pro 3 ya da Apple Watch takılıysa nabzın burada görünür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your heart rate appears here if you are wearing AirPods Pro 3 or an Apple Watch."
+          }
+        }
+      }
+    },
+    "İyi hissettiğin günlerde ortalama %@, keyifsiz günlerde %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On days you felt good the average was %1$@, on low days %2$@."
           }
         }
       }

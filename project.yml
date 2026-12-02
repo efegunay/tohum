@@ -43,9 +43,9 @@ targets:
         UIBackgroundModes: [remote-notification]
         # Odak oturumu kilit ekranında ve Dynamic Island'da görünebilsin.
         NSSupportsLiveActivities: true
-        NSHealthShareUsageDescription: "Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz."
+        NSHealthShareUsageDescription: "Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek ve antrenman sırasında nabzını göstermek için bu verileri okur. Veriler telefonundan çıkmaz."
         NSMicrophoneUsageDescription: "Tohum, günlüğüne ses notu eklemek istediğinde kaydı almak için mikrofonu kullanır. Kayıt telefonunda ve kendi iCloud hesabında kalır."
-        NSHealthUpdateUsageDescription: "Tohum, sen açarsan biten odak oturumlarını farkındalık dakikası ve günlükteki ruh halini Ruh Hali kaydı olarak, uygulamadan başlattığın antrenmanları da antrenman olarak Sağlık'a yazar."
+        NSHealthUpdateUsageDescription: "Tohum, sen açarsan biten odak oturumlarını farkındalık dakikası ve günlükteki ruh halini Ruh Hali kaydı olarak, hızlı eklediğin su ve kafeini beslenme kaydı olarak, uygulamadan başlattığın antrenmanları da antrenman olarak Sağlık'a yazar."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.efegunay.tohum

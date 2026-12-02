@@ -19,6 +19,7 @@ struct TohumApp: App {
                 let habits = (try? SharedStore.container.mainContext.fetch(FetchDescriptor<Habit>())) ?? []
                 await ReminderScheduler.syncAll(habits)
             }
+            await WorkoutRecorder.recoverLiveSession()
         }
     }
 

@@ -30,6 +30,7 @@ struct WorkoutSessionView: View {
                 Text(session.startedAt, style: .timer)
                     .font(.system(size: 64, weight: .semibold, design: .rounded).monospacedDigit())
                     .accessibilityIdentifier("workoutTimer")
+                heartRate
                 Text("Ekranı kapatabilir ya da uygulamadan çıkabilirsin; süre işlemeye devam eder.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -84,6 +85,29 @@ struct WorkoutSessionView: View {
                         Text("Sağlık uygulamasında Paylaşım bölümünden Tohum'un antrenman yazma iznini kontrol et.")
                     }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var heartRate: some View {
+        if let bpm = HeartRateMonitor.shared.current {
+            HStack(spacing: 6) {
+                Image(systemName: "heart.fill").foregroundStyle(.red)
+                Text("\(HeartRateMath.text(bpm)) atım/dk")
+                    .font(.title3.weight(.semibold).monospacedDigit())
+                if let average = HeartRateMonitor.shared.average {
+                    Text("ort. \(HeartRateMath.text(average))")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("workoutHeartRate")
+        } else if WorkoutRecorder.canWrite {
+            Label("AirPods Pro 3 ya da Apple Watch takılıysa nabzın burada görünür.", systemImage: "heart")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
         }
     }
 
