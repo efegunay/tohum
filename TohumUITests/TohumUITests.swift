@@ -1060,6 +1060,8 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Yürüyüş"].exists)
         // Sahte nabız: gerçek cihazda AirPods Pro 3 ya da saatten gelir.
         XCTAssertTrue(app.descendants(matching: .any)["workoutHeartRate"].waitForExistence(timeout: 5))
+        // Sahte mesafe, adım ve kalori: gerçekte telefonun Sağlık'a yazdıklarından okunur.
+        XCTAssertTrue(app.descendants(matching: .any)["workoutStats"].waitForExistence(timeout: 5))
         attachScreenshot("antrenman-ekrani")
         app.buttons["Küçült"].tap()
         let banner = app.buttons["activeWorkoutBanner"]

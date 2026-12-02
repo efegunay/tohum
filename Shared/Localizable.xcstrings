@@ -6165,6 +6165,26 @@
           }
         }
       }
+    },
+    "Mesafe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance"
+          }
+        }
+      }
+    },
+    "Aktif kalori": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active calories"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

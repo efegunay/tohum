@@ -60,10 +60,11 @@ enum WorkoutRecorder {
     static func start(for habit: Habit, now: Date = Date()) async -> Bool {
         if canWrite {
             do {
-                // Nabız yalnızca antrenman ekranında gösterilir; izin verilmese de antrenman başlar.
+                // Nabız, mesafe, adım ve kalori yalnızca antrenman ekranında gösterilir;
+                // okuma izni verilmese de antrenman başlar.
                 try await store.requestAuthorization(
                     toShare: [HKObjectType.workoutType()],
-                    read: [HKObjectType.workoutType(), HKQuantityType(.heartRate)]
+                    read: Set([HKObjectType.workoutType(), HKQuantityType(.heartRate)]).union(WorkoutStats.readTypes)
                 )
             } catch {
                 return false

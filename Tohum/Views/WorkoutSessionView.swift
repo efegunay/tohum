@@ -30,6 +30,7 @@ struct WorkoutSessionView: View {
                 Text(session.startedAt, style: .timer)
                     .font(.system(size: 64, weight: .semibold, design: .rounded).monospacedDigit())
                     .accessibilityIdentifier("workoutTimer")
+                liveStats
                 heartRate
                 Text("Ekranı kapatabilir ya da uygulamadan çıkabilirsin; süre işlemeye devam eder.")
                     .font(.footnote)
@@ -50,6 +51,8 @@ struct WorkoutSessionView: View {
                     .accessibilityIdentifier("workoutDiscard")
             }
             .padding(24)
+            .onAppear { WorkoutStats.shared.start(for: session) }
+            .onDisappear { WorkoutStats.shared.stop() }
             .navigationTitle(Text(verbatim: kind.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -86,6 +89,37 @@ struct WorkoutSessionView: View {
                     }
             }
         }
+    }
+
+    /// Mesafe, adım ve kalori: telefonun Sağlık'a yazdıkları, başlangıçtan bu yana.
+    @ViewBuilder
+    private var liveStats: some View {
+        let values = WorkoutStats.shared.values
+        if values.meters != nil || values.steps != nil || values.kilocalories != nil {
+            HStack(spacing: 0) {
+                if let meters = values.meters {
+                    statTile(Text(verbatim: WorkoutStatsText.distance(meters)), label: Text("Mesafe"))
+                }
+                if let steps = values.steps {
+                    statTile(Text(verbatim: WorkoutStatsText.whole(steps)), label: Text("Adım"))
+                }
+                if let calories = values.kilocalories {
+                    statTile(Text(verbatim: "\(WorkoutStatsText.whole(calories)) kcal"), label: Text("Aktif kalori"))
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("workoutStats")
+        }
+    }
+
+    private func statTile(_ value: Text, label: Text) -> some View {
+        VStack(spacing: 2) {
+            value.font(.title3.weight(.semibold).monospacedDigit())
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            label.font(.caption).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder
