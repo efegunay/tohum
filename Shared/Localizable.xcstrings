@@ -5165,6 +5165,66 @@
           }
         }
       }
+    },
+    "Tek dokunuşla bugünkü suya ekle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to today's water with one tap."
+          }
+        }
+      }
+    },
+    "Miktar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount"
+          }
+        }
+      }
+    },
+    "Bardak (200 ml)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass (200 ml)"
+          }
+        }
+      }
+    },
+    "Büyük bardak (330 ml)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large glass (330 ml)"
+          }
+        }
+      }
+    },
+    "Şişe (500 ml)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottle (500 ml)"
+          }
+        }
+      }
+    },
+    "+%lld ml": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld ml"
+          }
+        }
+      }
     }
   }
 }

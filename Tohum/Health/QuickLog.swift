@@ -21,6 +21,7 @@ enum QuickLog {
     private static func save(_ day: IntakeDay) {
         IntakeStore.save(day)
         WidgetCenter.shared.reloadTimelines(ofKind: "WaterWidget")
+        ControlCenter.shared.reloadControls(ofKind: "com.efegunay.tohum.waterControl")
     }
 
     /// Su widget'ındaki düğme uygulamayı arka planda uyandırır; ekleme buradan,

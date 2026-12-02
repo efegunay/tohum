@@ -27,6 +27,7 @@ struct AddWaterIntent: LiveActivityIntent {
             IntakeStore.appendLocally(kind: .water, amount: amount)
         }
         WidgetCenter.shared.reloadAllTimelines()
+        ControlCenter.shared.reloadControls(ofKind: "com.efegunay.tohum.waterControl")
         return .result()
     }
 }

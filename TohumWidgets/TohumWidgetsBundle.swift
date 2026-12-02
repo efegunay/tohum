@@ -10,5 +10,6 @@ struct TohumWidgetsBundle: WidgetBundle {
         WaterWidget()
         FocusLiveActivity()
         HabitControl()
+        WaterControl()
     }
 }

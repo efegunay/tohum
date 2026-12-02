@@ -37,6 +37,7 @@
 		2FF31B090CB26B09A165EB42 /* Intake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EEC9BF51153EF6636987B7D /* Intake.swift */; };
 		359FC3F34B4225DF19E8ACEB /* FocusTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9690874F1990850996783B /* FocusTimerState.swift */; };
 		36376A22F23E7278723E9717 /* FocusTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9690874F1990850996783B /* FocusTimerState.swift */; };
+		36384D82D112EE6187B91215 /* WaterControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60E84BE79238407EC0108D54 /* WaterControl.swift */; };
 		39BC60C71A95EDF6BB522BA1 /* HabitActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539BA489564624215D27D5DE /* HabitActions.swift */; };
 		41F8CC843ACC61271F2FFFEF /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E1AB21FCD4873CE3E29550 /* SharedStore.swift */; };
 		446C087C7D7AFEFB0768FE58 /* SpeechAndMemoriesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53C7BAD0D9816ED4092E9084 /* SpeechAndMemoriesTests.swift */; };
@@ -248,6 +249,7 @@
 		5F4CBE3956CD3C5BD527B7D6 /* JournalExtrasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalExtrasTests.swift; sourceTree = "<group>"; };
 		5FB736375EC94143AB548CFF /* ToggleHabitIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleHabitIntent.swift; sourceTree = "<group>"; };
 		60D374BB742F14F38AA0ABCD /* FocusLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusLiveActivity.swift; sourceTree = "<group>"; };
+		60E84BE79238407EC0108D54 /* WaterControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterControl.swift; sourceTree = "<group>"; };
 		646B31C2134764AD6C415712 /* Tohum.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tohum.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		652E37F206DBAF300729CCD3 /* SmartReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartReminders.swift; sourceTree = "<group>"; };
 		6604F52B86E583F2E6E40241 /* Tohum.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tohum.entitlements; sourceTree = "<group>"; };
@@ -556,6 +558,7 @@
 				7D0A716B57167CBED41A3428 /* TodayWidget.swift */,
 				CFD563402CE56CB848320555 /* TohumWidgets.entitlements */,
 				7F509F048A995AC42242F246 /* TohumWidgetsBundle.swift */,
+				60E84BE79238407EC0108D54 /* WaterControl.swift */,
 				A96EBA1D713C67D9D65A8104 /* WaterWidget.swift */,
 			);
 			path = TohumWidgets;
@@ -925,6 +928,7 @@
 				974E0FDE42F288EFEFD302E1 /* TodayWidget.swift in Sources */,
 				9B8A548D74F56A95AD1CE963 /* ToggleHabitIntent.swift in Sources */,
 				1446413EEA639C01A5B78BFD /* TohumWidgetsBundle.swift in Sources */,
+				36384D82D112EE6187B91215 /* WaterControl.swift in Sources */,
 				CF6057FD5493CF21A5639E40 /* WaterIntent.swift in Sources */,
 				4B7C2B646B4DBD6F6AA74BA8 /* WaterWidget.swift in Sources */,
 				5422282D931A4462FA287620 /* WeekProgress.swift in Sources */,
