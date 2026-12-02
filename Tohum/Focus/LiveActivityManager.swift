@@ -22,9 +22,10 @@ final class LiveActivityManager {
             && ActivityAuthorizationInfo().areActivitiesEnabled
     }
 
-    /// O an kilit ekranında görünen durum (varsa).
+    /// O an kilit ekranında görünen durum (varsa). Sistemin bitirdiği (8 saat sonra) ya da
+    /// eskimiş görünüm sayılmaz: onunla kurtarılan oturum saatlerce sahte süre yazardı.
     var currentState: FocusActivityAttributes.ContentState? {
-        Activity<FocusActivityAttributes>.activities.first?.content.state
+        Activity<FocusActivityAttributes>.activities.first { $0.activityState == .active }?.content.state
     }
 
     func start(habitName: String, habitIcon: String, state: FocusActivityAttributes.ContentState) {

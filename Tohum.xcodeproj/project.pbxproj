@@ -29,6 +29,7 @@
 		1F2ECC1E222CEF23765BDE1D /* TohumUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD2B5DBF209995392F04FAD2 /* TohumUITests.swift */; };
 		2076A9983DC0E2CD060B407F /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = B46678A0BC80303DB1FF1598 /* Journal.swift */; };
 		220538FF0C2BC9237049CDB2 /* FocusSessionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECDBF94B5A48529C13EBB83 /* FocusSessionRecorder.swift */; };
+		2487A7BEEC022D8B7C00F338 /* LocalDayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D7E323FBC4A14BC5432DA57 /* LocalDayTests.swift */; };
 		24914493A7C6077210B2E33C /* FocusBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA55F7D61B9DDC80388B923F /* FocusBridge.swift */; };
 		267280A3582072EF9459E233 /* WorkoutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527390A02B5B131353CB32B3 /* WorkoutRecorder.swift */; };
 		269D1F1534C1B56BE2B13DE4 /* AISettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BE8169D4BD23BA5D96DD75 /* AISettings.swift */; };
@@ -89,6 +90,7 @@
 		8762E6C9DAB58039680090F6 /* HabitStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E50669084B470B42C395457 /* HabitStats.swift */; };
 		8A88B8F19CF584EB8F73222B /* HabitActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E84F7BCFF45CFB2834DAAD4 /* HabitActionsTests.swift */; };
 		8AD511D623CBB396B05FA9D7 /* FocusCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 427E959EB723769C3A23FD69 /* FocusCoach.swift */; };
+		8B36780E1F3D7953DD6C56FA /* LocalDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3718F03773E278DE9654F4 /* LocalDay.swift */; };
 		8CBFE352912C9BA4F1A6E4D0 /* HabitControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47296768F0F988AA81F32FA5 /* HabitControl.swift */; };
 		8E216607365A8917189885B0 /* RoutineFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0E9903DA1732785A2BA4C4 /* RoutineFlowView.swift */; };
 		900B567FC50113C7964D1F28 /* TohumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77073509987260A4AD212DF1 /* TohumApp.swift */; };
@@ -158,6 +160,7 @@
 		E43868372453EF41BDE233DA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E8AAF5DDA5133499BA6EA8DA /* Localizable.xcstrings */; };
 		E45F6ED32ABDD4469BA2CA67 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257C31983033FD8E824F4511 /* FocusSession.swift */; };
 		E4718C67847E62827573C2DF /* SharedHabitsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED41D23D466B4AA89ADAEC9 /* SharedHabitsTests.swift */; };
+		E64B4064B833F2FDFCB4C5BB /* LocalDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3718F03773E278DE9654F4 /* LocalDay.swift */; };
 		EDBFCFC2F3DB04EC73697BB6 /* HabitKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 249A9E1F6956BF2C06A904B6 /* HabitKind.swift */; };
 		EDFFEC7EDA504139BBE18B66 /* HealthSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C2B7CD6EDBAC040508632B /* HealthSync.swift */; };
 		EF5EE5624F08DE38A17DA827 /* FocusActivityIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B44D274DC48A9694631749F /* FocusActivityIntents.swift */; };
@@ -221,6 +224,7 @@
 		09027F7A18C468F330767AEF /* WorkoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTests.swift; sourceTree = "<group>"; };
 		09095235E60F19BF8C29CB6C /* FocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusView.swift; sourceTree = "<group>"; };
 		093BB776A4C1CCD034E71F94 /* TohumShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TohumShortcuts.swift; sourceTree = "<group>"; };
+		0B3718F03773E278DE9654F4 /* LocalDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDay.swift; sourceTree = "<group>"; };
 		0E9690874F1990850996783B /* FocusTimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerState.swift; sourceTree = "<group>"; };
 		0EEC9BF51153EF6636987B7D /* Intake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intake.swift; sourceTree = "<group>"; };
 		111C700E97DFEA5CC4CA5D3B /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
@@ -264,6 +268,7 @@
 		5B44D274DC48A9694631749F /* FocusActivityIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusActivityIntents.swift; sourceTree = "<group>"; };
 		5B8E672DC40B277304911ECD /* JournalExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalExtras.swift; sourceTree = "<group>"; };
 		5C6ADB1587A6B21EEAAE2FFC /* HealthSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSettingsView.swift; sourceTree = "<group>"; };
+		5D7E323FBC4A14BC5432DA57 /* LocalDayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDayTests.swift; sourceTree = "<group>"; };
 		5F4CBE3956CD3C5BD527B7D6 /* JournalExtrasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalExtrasTests.swift; sourceTree = "<group>"; };
 		5FB736375EC94143AB548CFF /* ToggleHabitIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleHabitIntent.swift; sourceTree = "<group>"; };
 		60D374BB742F14F38AA0ABCD /* FocusLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusLiveActivity.swift; sourceTree = "<group>"; };
@@ -385,6 +390,7 @@
 				24E1A3A860E892CEBEA63561 /* JournalAITests.swift */,
 				5F4CBE3956CD3C5BD527B7D6 /* JournalExtrasTests.swift */,
 				D8A16C6F6B70EA0F2D2FA794 /* JournalTests.swift */,
+				5D7E323FBC4A14BC5432DA57 /* LocalDayTests.swift */,
 				DBC847453249EBF9C8B8B483 /* OrganizeAndGoalTests.swift */,
 				C6F31E8B88742203EAA9460C /* PrivacyAndBackupTests.swift */,
 				165BA7667C955EB40D3C27BB /* ReminderSchedulerTests.swift */,
@@ -522,6 +528,7 @@
 				8E50669084B470B42C395457 /* HabitStats.swift */,
 				0EEC9BF51153EF6636987B7D /* Intake.swift */,
 				462584BF3C8A189CC3507D05 /* JournalAttachment.swift */,
+				0B3718F03773E278DE9654F4 /* LocalDay.swift */,
 				E8AAF5DDA5133499BA6EA8DA /* Localizable.xcstrings */,
 				D9E1AB21FCD4873CE3E29550 /* SharedStore.swift */,
 				D6542B2B05C0FE162393FDEA /* StreakCalculator.swift */,
@@ -827,6 +834,7 @@
 				C4F0E94769B6391C018D5949 /* JournalAITests.swift in Sources */,
 				B7495AFF072CEB48FC1B143C /* JournalExtrasTests.swift in Sources */,
 				CF437FD807DE4EE22E64FCA2 /* JournalTests.swift in Sources */,
+				2487A7BEEC022D8B7C00F338 /* LocalDayTests.swift in Sources */,
 				80A3778FFEDF9A7F17AAB2C6 /* OrganizeAndGoalTests.swift in Sources */,
 				BBDBCAFE4F269ECA7BD9BF39 /* PrivacyAndBackupTests.swift in Sources */,
 				67C32A37803DB5163E9204A3 /* ReminderSchedulerTests.swift in Sources */,
@@ -903,6 +911,7 @@
 				F5CC352F105272894E3990D7 /* LegacyStoreMigration.swift in Sources */,
 				F72F56C9560193327DE26B18 /* LiveActivityManager.swift in Sources */,
 				0DF250D178153B31D3114CC1 /* LiveWorkout.swift in Sources */,
+				E64B4064B833F2FDFCB4C5BB /* LocalDay.swift in Sources */,
 				51F044EDAF9E305FF2E22818 /* MoodCalendarView.swift in Sources */,
 				2DF278EBF43A97EA7CAE37AD /* MoodTrends.swift in Sources */,
 				FECECA0E654038A1CA0F00DC /* MoodTrendsView.swift in Sources */,
@@ -969,6 +978,7 @@
 				6BD3C4258FD2752B6C43594A /* HabitWidgets.swift in Sources */,
 				2FF31B090CB26B09A165EB42 /* Intake.swift in Sources */,
 				F7A0DC19222BA58B7AA3DA7A /* JournalAttachment.swift in Sources */,
+				8B36780E1F3D7953DD6C56FA /* LocalDay.swift in Sources */,
 				F71FD374AD62E006CCDFC185 /* SharedStore.swift in Sources */,
 				C941A686D531D52248FF0EDA /* StreakCalculator.swift in Sources */,
 				974E0FDE42F288EFEFD302E1 /* TodayWidget.swift in Sources */,

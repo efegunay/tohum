@@ -812,16 +812,6 @@
         }
       }
     },
-    "Açarsan Tohum haftada bir, uygulamayı açtığında Dosyalar uygulamasındaki Tohum klasörüne bir yedek yazar ve son dört yedeği tutar. Dosyalar şifrelenmez; günlük kilidi bu dosyaları korumaz.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When on, once a week when you open the app Tohum writes a backup to the Tohum folder in the Files app and keeps the last four. The files are not encrypted; the journal lock does not protect them."
-          }
-        }
-      }
-    },
     "Açarsan Tohum, biten odak oturumlarını farkındalık dakikası olarak, günlükte seçtiğin ruh halini Ruh Hali kaydı olarak, hızlı eklediğin su ve kafeini de beslenme kaydı olarak Sağlık uygulamasına yazar. Başka hiçbir şey yazmaz, yalnızca kendi yazdığı kayıtları değiştirir ve verilerin telefonundan dışarı gönderilmez.": {
       "localizations": {
         "en": {
@@ -1190,16 +1180,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete key"
-          }
-        }
-      }
-    },
-    "Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yorum istediğinde yazın, ruh halin ve bugünkü alışkanlıklarının adları telefonundan doğrudan %@ sunucularına gönderilir; arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi %@ hesabına yansır.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your key is stored only in this phone's Keychain. When you ask for a comment, your entry, mood and the names of today's habits are sent from your phone directly to %@ servers; there is no server of ours in between. Usage is billed to your own %@ account."
           }
         }
       }
@@ -2534,16 +2514,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The file could not be read."
-          }
-        }
-      }
-    },
-    "Düğmeye basınca son yedi günün günlük yazıları, ruh halleri ve alışkanlık sayıları seçtiğin AI'a gönderilir. Sağlık verileri gönderilmez.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When you tap the button, the last seven days of journal entries, moods and habit counts are sent to the AI you chose. Health data is never sent."
           }
         }
       }
@@ -6182,6 +6152,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "Active calories"
+          }
+        }
+      }
+    },
+    "%@ ve bütün kayıtları kalıcı olarak silinir. Arşivlersen geçmişi saklanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ and all of its history will be permanently deleted. Archive it to keep the history."
+          }
+        }
+      }
+    },
+    "Günlük kaydı silinsin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete journal entry?"
+          }
+        }
+      }
+    },
+    "Yazı, fotoğraflar ve ses kayıtları kalıcı olarak silinir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The text, photos and voice notes will be permanently deleted."
+          }
+        }
+      }
+    },
+    "%lld alışkanlık seni bekliyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld habits are waiting for you"
+          }
+        }
+      }
+    },
+    "Açarsan Tohum haftada bir, uygulamayı açtığında Dosyalar uygulamasındaki Tohum klasörüne bir yedek yazar ve son dört yedeği tutar. Günlük kilitli olduğu için günlük yazıları bu yedeklere girmez; onlar için yukarıdaki \"Yedek al\" düğmesini kullan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on, once a week when you open the app Tohum writes a backup to the Tohum folder in the Files app and keeps the last four. Because the journal is locked, journal entries are left out of these backups; use the \"Back up\" button above for them."
+          }
+        }
+      }
+    },
+    "Açarsan Tohum haftada bir, uygulamayı açtığında Dosyalar uygulamasındaki Tohum klasörüne bir yedek yazar ve son dört yedeği tutar. Dosyalar şifrelenmez; içinde günlük yazıların da olur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on, once a week when you open the app Tohum writes a backup to the Tohum folder in the Files app and keeps the last four. The files are not encrypted and include your journal entries."
+          }
+        }
+      }
+    },
+    "Veriler açılamadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open your data"
+          }
+        }
+      }
+    },
+    "Tohum veritabanını şu an açamadı. Verilerin silinmedi. Uygulamayı tamamen kapatıp yeniden aç; sorun sürerse telefonu yeniden başlat ya da tohumsupport@gmail.com adresine yaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum couldn't open its database right now. Your data has not been deleted. Quit the app completely and open it again; if the problem continues, restart your phone or write to tohumsupport@gmail.com."
+          }
+        }
+      }
+    },
+    "Değişiklikler kaydedilmesin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard changes?"
+          }
+        }
+      }
+    },
+    "Değişiklikleri sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard changes"
+          }
+        }
+      }
+    },
+    "Düzenlemeye devam et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep editing"
+          }
+        }
+      }
+    },
+    "Yazmaya devam et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep writing"
+          }
+        }
+      }
+    },
+    "Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yalnızca bir düğmeye bastığında, telefonundan doğrudan %@ sunucularına gönderilir: günlük yorumunda o günün yazısı, ruh halin ve bugünkü alışkanlıklarının adları; haftalık özette son yedi günün yazıları, ruh halleri ve alışkanlıkların kaç gün yapıldığı; alışkanlık önerisinde alışkanlıklarının adları. Sağlık verisine bağlı alışkanlıklar ve Sağlık verileri gönderilmez. Arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi %@ hesabına yansır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your key is stored only in this phone's Keychain. Only when you tap a button is anything sent from your phone directly to %@ servers: for a journal comment, that day's entry, your mood and the names of today's habits; for the weekly summary, the last seven days' entries, moods and how many days each habit was done; for habit suggestions, your habit names. Habits linked to Health data and Health data itself are never sent. There is no server of ours in between. Usage is billed to your own %@ account."
+          }
+        }
+      }
+    },
+    "Düğmeye basınca son yedi günün günlük yazıları, ruh halleri, alışkanlıklarının adları ve kaç gün yapıldıkları seçtiğin AI'a gönderilir. Sağlık verisine bağlı alışkanlıklar ve Sağlık verileri gönderilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you tap the button, the last seven days of journal entries and moods, your habit names and how many days each was done are sent to the AI you chose. Habits linked to Health data and Health data itself are never sent."
           }
         }
       }

@@ -44,7 +44,7 @@ struct SingleHabitProvider: AppIntentTimelineProvider {
         let chosen = configuration.habit.flatMap { HabitIntentStore.habit(id: $0.id, in: context) }
         let habit = chosen.flatMap { $0.isArchived ? nil : $0 }
             ?? HabitActions.activeHabits(in: context).first
-        return SingleHabitEntry(date: Date(), habit: habit.map(HabitSnapshot.init))
+        return SingleHabitEntry(date: Date(), habit: habit.map { HabitSnapshot($0) })
     }
 }
 

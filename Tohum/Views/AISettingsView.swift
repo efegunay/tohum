@@ -111,7 +111,7 @@ struct AISettingsView: View {
         } header: {
             Text("\(company) API anahtarı")
         } footer: {
-            Text("Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yorum istediğinde yazın, ruh halin ve bugünkü alışkanlıklarının adları telefonundan doğrudan \(company) sunucularına gönderilir; arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi \(company) hesabına yansır.")
+            Text("Anahtarın yalnızca bu telefonun Anahtar Zinciri'nde saklanır. Yalnızca bir düğmeye bastığında, telefonundan doğrudan \(company) sunucularına gönderilir: günlük yorumunda o günün yazısı, ruh halin ve bugünkü alışkanlıklarının adları; haftalık özette son yedi günün yazıları, ruh halleri ve alışkanlıkların kaç gün yapıldığı; alışkanlık önerisinde alışkanlıklarının adları. Sağlık verisine bağlı alışkanlıklar ve Sağlık verileri gönderilmez. Arada bizim bir sunucumuz yoktur. Kullanım ücreti kendi \(company) hesabına yansır.")
         }
         Section {
             TextField(provider.defaultModel, text: $modelDraft)

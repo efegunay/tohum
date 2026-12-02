@@ -8,6 +8,17 @@ struct StatsView: View {
     @State private var showingData = false
     @AppStorage(HealthInsights.defaultsKey) private var insightsEnabled = false
     @State private var healthHistory: [HealthMetric: [Date: Double]] = [:]
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+    /// Özet bütün alışkanlıkların bütün geçmişini tarar: ekranı dondurmasın diye arka planda hesaplanır.
+    @State private var summary: StatsSummary?
+
+    /// İşaretler değişince (kayıt ya da sekmeye dönüş) özet yeniden hesaplanır.
+    @State private var summaryToken = UUID()
+
+    private var summaryKey: [AnyHashable] {
+        [habits.map(\.persistentModelID), scenePhase == .active, summaryToken]
+    }
 
     var body: some View {
         NavigationStack {
@@ -21,14 +32,23 @@ struct StatsView: View {
                 } else {
                     List {
                         Section {
-                            SummaryRow(habits: habits)
+                            SummaryRow(summary: summary)
                         }
                         WeeklyInsightsSections(habits: habits, history: healthHistory)
+                        // Kartlar göründükçe hesaplanır; yüzlerce alışkanlıkta hepsi birden hesaplanmaz.
                         ForEach(habits) { habit in
                             Section {
                                 HabitStatsCard(habit: habit, stats: HabitStats(habit: habit))
                             }
                         }
+                    }
+                    .task(id: summaryKey) {
+                        let loaded = await StatsSummary.load(from: context.container)
+                        if loaded != summary { summary = loaded }
+                    }
+                    .onAppear { summaryToken = UUID() }
+                    .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { _ in
+                        summaryToken = UUID()
                     }
                     .readableWidth()
                 }
@@ -59,17 +79,13 @@ struct StatsView: View {
 }
 
 private struct SummaryRow: View {
-    let habits: [Habit]
+    let summary: StatsSummary?
 
     var body: some View {
-        // Bugün planlı olmayan alışkanlıklar paydaya girmez (yapıldıysa yine sayılır).
-        let today = habits.filter { HabitActions.isDone($0) || ($0.schedule.isScheduled(on: Date()) && !HabitActions.isSkipped($0)) }
-        let done = today.filter { HabitActions.isDone($0) }.count
-        let best = habits.map { HabitStats(habit: $0).longestStreak }.max() ?? 0
         HStack {
-            StatTile(value: Text(verbatim: "\(done)/\(today.count)"), label: Text("Bugün"))
+            StatTile(value: Text(verbatim: summary.map { "\($0.doneToday)/\($0.expectedToday)" } ?? "–"), label: Text("Bugün"))
             Divider()
-            StatTile(value: Text(verbatim: "\(best)"), label: Text("En uzun seri"))
+            StatTile(value: Text(verbatim: summary.map { String($0.bestStreak) } ?? "–"), label: Text("En uzun seri"))
         }
     }
 }
@@ -176,4 +192,24 @@ private struct StatTile: View {
 #Preview {
     StatsView()
         .modelContainer(try! SharedStore.inMemoryContainer())
+}
+
+struct StatsSummary: Equatable, Sendable {
+    let doneToday: Int
+    /// Bugün planlı olmayan alışkanlıklar paydaya girmez (yapıldıysa yine sayılır).
+    let expectedToday: Int
+    let bestStreak: Int
+
+    static func load(from container: ModelContainer) async -> StatsSummary {
+        await Task.detached(priority: .userInitiated) {
+            let habits = HabitActions.activeHabits(in: ModelContext(container))
+            let now = Date()
+            let today = habits.filter { HabitActions.isDone($0, on: now) || ($0.schedule.isScheduled(on: now) && !HabitActions.isSkipped($0, on: now)) }
+            return StatsSummary(
+                doneToday: today.filter { HabitActions.isDone($0, on: now) }.count,
+                expectedToday: today.count,
+                bestStreak: habits.map { HabitStats(habit: $0, today: now).longestStreak }.max() ?? 0
+            )
+        }.value
+    }
 }

@@ -7,6 +7,20 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        if SharedStore.didFailToOpen {
+            StoreFailureView()
+        } else {
+            tabs
+                // Günlük kilitliyken uygulama değiştiricideki anlık görüntü içeriği göstermesin.
+                .overlay {
+                    if scenePhase != .active, JournalLock.shared.isEnabled {
+                        PrivacyCurtain()
+                    }
+                }
+        }
+    }
+
+    private var tabs: some View {
         TabView {
             Tab("Bugün", systemImage: "checkmark.circle") {
                 TodayView()
@@ -28,7 +42,7 @@ struct RootView: View {
             if habitCount == 0 || IntroView.isForced {
                 showingIntro = true
             } else {
-                UserDefaults.standard.set(true, forKey: IntroView.defaultsKey)
+                IntroView.markSeen()
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -40,9 +54,34 @@ struct RootView: View {
         }
         .fullScreenCover(isPresented: $showingIntro) {
             IntroView {
-                UserDefaults.standard.set(true, forKey: IntroView.defaultsKey)
+                IntroView.markSeen()
                 showingIntro = false
             }
         }
     }
 }
+
+/// Uygulama arka plana geçerken ekranı örter.
+private struct PrivacyCurtain: View {
+    var body: some View {
+        ZStack {
+            Color(.systemBackground)
+            Image(systemName: "leaf.fill")
+                .font(.system(size: 56))
+                .foregroundStyle(.green)
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// Veritabanı açılamadığında, boş ekranla veri kaybolmuş gibi görünmesin diye.
+private struct StoreFailureView: View {
+    var body: some View {
+        ContentUnavailableView {
+            Label("Veriler açılamadı", systemImage: "exclamationmark.triangle")
+        } description: {
+            Text("Tohum veritabanını şu an açamadı. Verilerin silinmedi. Uygulamayı tamamen kapatıp yeniden aç; sorun sürerse telefonu yeniden başlat ya da tohumsupport@gmail.com adresine yaz.")
+        }
+    }
+}
+

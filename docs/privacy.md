@@ -35,7 +35,12 @@ Günlük kilidini açarsan Face ID kullanılır. Yüz verine Tohum erişemez; do
 AI özelliği varsayılan olarak kapalıdır. Açarsan iki seçeneğin var:
 
 - **Cihaz üstü Apple modeli:** Yazın telefondan çıkmaz.
-- **Kendi API anahtarınla Claude (Anthropic), ChatGPT (OpenAI) ya da Gemini (Google):** Bir yorum istediğinde o günkü yazın, ruh halin ve bugünkü alışkanlıklarının adları telefonundan doğrudan seçtiğin sağlayıcıya gönderilir. Arada bizim bir sunucumuz yoktur. Anahtarın yalnızca cihazının Anahtar Zinciri'nde saklanır. Bu sağlayıcıların verini nasıl işlediği kendi gizlilik politikalarına bağlıdır.
+- **Kendi API anahtarınla Claude (Anthropic), ChatGPT (OpenAI) ya da Gemini (Google):** Yalnızca ilgili düğmeye bastığında, telefonundan doğrudan seçtiğin sağlayıcıya şunlar gönderilir:
+  - **Günlük yorumu:** o günkü yazın, ruh halin ve bugünkü alışkanlıklarının adları ile yapılıp yapılmadıkları.
+  - **Haftalık özet:** son yedi günün günlük yazıları ve ruh halleri, alışkanlıklarının adları ve her birinin kaç gün yapıldığı.
+  - **Alışkanlık önerisi:** alışkanlıklarının adları.
+
+  Sağlık verisine bağlı alışkanlıklar (ör. adım ya da uyku hedefi) bu isteklere hiç eklenmez, çünkü durumları Sağlık verisinden türer. Arada bizim bir sunucumuz yoktur. Anahtarın yalnızca cihazının Anahtar Zinciri'nde saklanır. Bu sağlayıcıların verini nasıl işlediği kendi gizlilik politikalarına bağlıdır.
 
 ## Bildirimler
 
@@ -96,7 +101,12 @@ If you turn on the journal lock, Face ID is used. Tohum has no access to your fa
 The AI feature is off by default. If you turn it on, you have two options:
 
 - **Apple's on-device model:** your text never leaves your device.
-- **Claude (Anthropic), ChatGPT (OpenAI) or Gemini (Google) with your own API key:** when you ask for a comment, that day's entry, your mood and the names of today's habits are sent from your device directly to the provider you chose. There is no server of ours in between. Your key is stored only in your device's Keychain. How these providers handle your data is governed by their own privacy policies.
+- **Claude (Anthropic), ChatGPT (OpenAI) or Gemini (Google) with your own API key:** only when you tap the relevant button, the following is sent from your device directly to the provider you chose:
+  - **Journal comment:** that day's entry, your mood, and the names of today's habits with whether they were done.
+  - **Weekly summary:** the last seven days' entries and moods, your habit names and how many days each was done.
+  - **Habit suggestions:** your habit names.
+
+  Habits linked to Health data (such as a step or sleep goal) are never included, because their status comes from Health data. There is no server of ours in between. Your key is stored only in your device's Keychain. How these providers handle your data is governed by their own privacy policies.
 
 ## Notifications
 

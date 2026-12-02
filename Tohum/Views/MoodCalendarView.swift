@@ -52,7 +52,7 @@ struct MoodCalendarView: View {
                 }
             }
             .sheet(item: $editing) { day in
-                JournalEditorView(date: day.date)
+                JournalEditorView(date: day.date).journalLockCover()
             }
         }
     }

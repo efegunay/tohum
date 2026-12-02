@@ -53,6 +53,10 @@ enum SharedStore {
     /// iCloud eşitlemesi bu çalıştırmada açık mı?
     private(set) static var isCloudEnabled = false
 
+    /// Depo dosyası açılamadı; uygulama geçici, boş bir veritabanıyla açıldı.
+    /// Her açılışta çökmek yerine kullanıcıya ne olduğunu anlatan bir ekran gösterilir.
+    private(set) static var didFailToOpen = false
+
     static let container: ModelContainer = {
         switch currentMode {
         case .memory:
@@ -80,6 +84,10 @@ enum SharedStore {
                 lastError = error
             }
         }
+        // Depo dosyasına yine dokunulmaz; bir sonraki açılışta yeniden denenir.
+        _ = lastError
+        didFailToOpen = true
+        if let memory = try? inMemoryContainer() { return memory }
         fatalError("Veritabanı açılamadı: \(String(describing: lastError))")
     }()
 

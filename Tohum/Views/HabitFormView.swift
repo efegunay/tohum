@@ -49,6 +49,22 @@ struct HabitFormView: View {
     @State private var suggestionsLoading = false
     @State private var suggestionsError: String?
 
+    /// Açılıştaki değerler; değişiklik varsa sayfa uyarısız kapanmaz.
+    @State private var initialSignature: String?
+    @State private var confirmingDiscard = false
+
+    private var signature: String {
+        [name, icon, "\(reminderOn)", "\(reminderTime)", frequencyMode, "\(weekdays.sorted())", "\(timesPerWeek)",
+         kind.rawValue, countTargetText, unit, dayPartRaw, metricRaw, targetText, "\(workoutTypeRaw)",
+         "\(windowOn)", "\(windowStart)", "\(windowEnd)", "\(bedtimeTarget)", colorRaw,
+         "\(goalOn)", "\(goalTarget)", "\(goalDays)", "\(restartGoal)"].joined(separator: "|")
+    }
+
+    private var hasChanges: Bool {
+        guard let initialSignature else { return false }
+        return signature != initialSignature
+    }
+
     private let icons = HabitIcons.all
     private let goalDayOptions = [7, 14, 21, 30, 60, 90]
 
@@ -390,11 +406,19 @@ struct HabitFormView: View {
                 }
             }
             .keyboardDismissable()
+            .interactiveDismissDisabled(hasChanges)
+            .onAppear { if initialSignature == nil { initialSignature = signature } }
             .navigationTitle(habit == nil ? Text("Yeni alışkanlık") : Text("Alışkanlığı düzenle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Vazgeç") { dismiss() }
+                    Button("Vazgeç") {
+                        if hasChanges { confirmingDiscard = true } else { dismiss() }
+                    }
+                    .confirmationDialog("Değişiklikler kaydedilmesin mi?", isPresented: $confirmingDiscard, titleVisibility: .visible) {
+                        Button("Değişiklikleri sil", role: .destructive) { dismiss() }
+                        Button("Düzenlemeye devam et", role: .cancel) {}
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {

@@ -49,12 +49,12 @@ extension Habit {
     /// Yapıldı olarak işaretlenen günler ("atlandı" kayıtları hariç).
     var completedDays: Set<Date> {
         if kind == .quit { return cleanDays() }
-        return Set((logs ?? []).filter(\.isCompletion).map(\.day))
+        return Set((logs ?? []).filter(\.isCompletion).map(\.localDay))
     }
 
     /// Seriyi bozmadan atlanan günler (hastalık, tatil).
     var skippedDays: Set<Date> {
-        Set((logs ?? []).filter(\.isSkip).map(\.day))
+        Set((logs ?? []).filter(\.isSkip).map(\.localDay))
     }
 
     var currentStreak: Int {

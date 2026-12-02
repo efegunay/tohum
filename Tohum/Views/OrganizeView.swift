@@ -69,6 +69,7 @@ struct OrganizeView: View {
                     ReminderScheduler.cancel(habitID: habit.id)
                     context.delete(habit)
                     try? context.save()
+                    ReminderScheduler.resync(in: context)
                     WidgetCenter.shared.reloadAllTimelines()
                 }
                 Button("Vazgeç", role: .cancel) {}
@@ -97,6 +98,7 @@ struct OrganizeView: View {
         HabitActions.setArchived(habit, value, in: context)
         if value {
             ReminderScheduler.cancel(habitID: habit.id)
+            ReminderScheduler.resync(in: context)
         } else {
             ReminderScheduler.sync(habit)
         }

@@ -131,10 +131,11 @@ struct JournalEditorView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Vazgeç") {
-                        dictation.stop()
-                        recorder.cancel()
-                        player.stop()
-                        dismiss()
+                        if hasChanges { confirmingDiscard = true } else { discard() }
+                    }
+                    .confirmationDialog("Değişiklikler kaydedilmesin mi?", isPresented: $confirmingDiscard, titleVisibility: .visible) {
+                        Button("Değişiklikleri sil", role: .destructive) { discard() }
+                        Button("Yazmaya devam et", role: .cancel) {}
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -160,6 +161,7 @@ struct JournalEditorView: View {
                 }
             }
             .onAppear(perform: load)
+            .interactiveDismissDisabled(hasChanges)
             .onChange(of: pickedPhotos) { _, items in
                 guard !items.isEmpty else { return }
                 pickedPhotos = []
@@ -442,6 +444,22 @@ struct JournalEditorView: View {
     }
 
     @State private var hadEntry = false
+    /// Açılıştaki yazı ve ruh hali; değişiklik varsa sayfa uyarısız kapanmaz.
+    @State private var initialText = ""
+    @State private var initialMood: JournalMood?
+    @State private var confirmingDiscard = false
+
+    private var hasChanges: Bool {
+        loaded && (text != initialText || mood != initialMood || !removedIDs.isEmpty
+            || drafts.contains { !$0.isSaved } || recorder.isRecording)
+    }
+
+    private func discard() {
+        dictation.stop()
+        recorder.cancel()
+        player.stop()
+        dismiss()
+    }
 
     private func load() {
         guard !loaded else { return }
@@ -455,6 +473,8 @@ struct JournalEditorView: View {
         } else {
             prompt = JournalPrompts.prompt(for: date)
         }
+        initialText = text
+        initialMood = mood
         drafts = JournalActions.attachments(for: date, in: context).compactMap { saved in
             saved.data.map {
                 DraftAttachment(
@@ -476,7 +496,8 @@ extension JournalEditorView {
             date: date, mood: mood, text: text, prompt: prompt, keepEmpty: !drafts.isEmpty, in: context
         ) else { return }
         hadEntry = true
-        let habits = Calendar.current.isDateInToday(date) ? HabitActions.activeHabits(in: context) : []
+        // Sağlık verisiyle işaretlenen alışkanlıkların durumu Sağlık'tan türer; AI'a gönderilmez.
+        let habits = Calendar.current.isDateInToday(date) ? HabitActions.activeHabits(in: context).filter(\.isAIShareable) : []
         let input = JournalAIInput(
             text: entry.text,
             moodLabel: mood?.label,

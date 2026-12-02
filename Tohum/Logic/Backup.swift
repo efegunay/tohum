@@ -101,9 +101,12 @@ enum Backup {
 
     // MARK: Dışa aktarma
 
-    static func make(in context: ModelContext, now: Date = Date()) -> BackupFile {
+    /// `includeJournal` false: günlük yazıları dosyaya girmez (günlük kilitliyken otomatik yedek).
+    static func make(in context: ModelContext, now: Date = Date(), includeJournal: Bool = true) -> BackupFile {
         let habits = (try? context.fetch(FetchDescriptor<Habit>(sortBy: [SortDescriptor(\.sortOrder)]))) ?? []
-        let journal = (try? context.fetch(FetchDescriptor<JournalEntry>(sortBy: [SortDescriptor(\.date)]))) ?? []
+        let journal = includeJournal
+            ? ((try? context.fetch(FetchDescriptor<JournalEntry>(sortBy: [SortDescriptor(\.date)]))) ?? [])
+            : []
         let focus = (try? context.fetch(FetchDescriptor<FocusSession>(sortBy: [SortDescriptor(\.startedAt)]))) ?? []
         return BackupFile(
             exportedAt: now,
@@ -195,7 +198,7 @@ enum Backup {
     /// Yedeği var olan verinin üstüne ekler. Hiçbir şeyi silmez ve değiştirmez:
     /// aynı kimlikli kayıtlar atlanır, bir güne ikinci günlük kaydı eklenmez.
     @discardableResult
-    static func restore(_ file: BackupFile, in context: ModelContext, calendar: Calendar = .current) -> RestoreResult {
+    static func restore(_ file: BackupFile, in context: ModelContext, calendar: Calendar = .current, saveEachHabit: Bool = false) -> RestoreResult {
         var result = RestoreResult()
 
         let existingHabits = (try? context.fetch(FetchDescriptor<Habit>())) ?? []
@@ -233,16 +236,17 @@ enum Backup {
             }
             let knownLogs = Set((habit.logs ?? []).map(\.id))
             // Aynı güne ikinci kayıt eklenmez (ör. iki cihazda ayrı ayrı işaretlenmiş gün).
-            var knownDays = Set((habit.logs ?? []).map(\.day))
-            for log in record.logs where !knownLogs.contains(log.id) && !knownDays.contains(log.day) {
+            var knownDays = Set((habit.logs ?? []).map(\.localDay))
+            for log in record.logs where !knownLogs.contains(log.id) && !knownDays.contains(LocalDay.normalize(log.day)) {
                 let restored = HabitLog(habit: habit, day: log.day, value: log.value, source: LogSource(rawValue: log.sourceRaw) ?? .manual)
                 restored.id = log.id
                 restored.day = log.day
                 restored.createdAt = log.createdAt
                 context.insert(restored)
-                knownDays.insert(log.day)
+                knownDays.insert(LocalDay.normalize(log.day))
                 result.logs += 1
             }
+            if saveEachHabit { try? context.save() }
         }
 
         let existingJournal = (try? context.fetch(FetchDescriptor<JournalEntry>())) ?? []

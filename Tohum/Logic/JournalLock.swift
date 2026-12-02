@@ -3,7 +3,8 @@ import LocalAuthentication
 import Observation
 
 /// Günlük kilidi: açıksa Günlük sekmesi Face ID, Touch ID ya da telefon parolasıyla açılır.
-/// Uygulama arka plana geçince yeniden kilitlenir. Ayar bu cihaza özeldir.
+/// Uygulama arka plana geçince yeniden kilitlenir. Ayar iCloud anahtar-değer deposuyla
+/// aynı hesaptaki cihazlara da geçer: bir cihazda kilitlenen günlük diğerlerinde açık kalmaz.
 @MainActor
 @Observable
 final class JournalLock {
@@ -12,6 +13,8 @@ final class JournalLock {
 
     private(set) var isEnabled: Bool
     private(set) var isUnlocked = false
+    /// Aynı anda birden çok kilit örtüsü görünür (liste + açık sayfa); tek kimlik sorulsun.
+    private var isAuthenticating = false
 
     /// Günlük şu anda gizli mi?
     var isLocked: Bool { isEnabled && !isUnlocked }
@@ -25,9 +28,35 @@ final class JournalLock {
             || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
     }
 
+    /// Testlerde iCloud'a yazılmaz.
+    private static var cloud: NSUbiquitousKeyValueStore? { isStubbed ? nil : .default }
+
     init() {
         // Testlerde ayar diske yazılmaz; her açılış kilitsiz başlar.
         isEnabled = Self.isStubbed ? false : UserDefaults.standard.bool(forKey: Self.defaultsKey)
+        guard let cloud = Self.cloud else { return }
+        NotificationCenter.default.addObserver(
+            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: cloud, queue: .main
+        ) { _ in
+            Task { @MainActor in JournalLock.shared.applyCloudValue() }
+        }
+        cloud.synchronize()
+        if cloud.object(forKey: Self.defaultsKey) == nil {
+            // İlk kez: bu cihazdaki ayar buluta taşınır.
+            if isEnabled { cloud.set(true, forKey: Self.defaultsKey) }
+        } else {
+            applyCloudValue()
+        }
+    }
+
+    /// Başka bir cihazda kilit açıldı ya da kapatıldı.
+    func applyCloudValue() {
+        guard let remote = Self.cloud?.object(forKey: Self.defaultsKey) as? Bool, remote != isEnabled else { return }
+        // Parolası olmayan cihazda kilit kurulamaz; kurulsa günlük bir daha açılamazdı.
+        if remote, !Self.canAuthenticate { return }
+        isEnabled = remote
+        if remote { isUnlocked = false }
+        UserDefaults.standard.set(remote, forKey: Self.defaultsKey)
     }
 
     func lock() {
@@ -38,6 +67,9 @@ final class JournalLock {
     @discardableResult
     func unlock() async -> Bool {
         guard isLocked else { return true }
+        guard !isAuthenticating else { return false }
+        isAuthenticating = true
+        defer { isAuthenticating = false }
         let ok = await Self.authenticate(reason: String(localized: "Günlüğünü açmak için"))
         if ok { isUnlocked = true }
         return ok
@@ -60,6 +92,7 @@ final class JournalLock {
         isEnabled = on
         isUnlocked = true
         if !Self.isStubbed { UserDefaults.standard.set(on, forKey: Self.defaultsKey) }
+        Self.cloud?.set(on, forKey: Self.defaultsKey)
         return .changed
     }
 

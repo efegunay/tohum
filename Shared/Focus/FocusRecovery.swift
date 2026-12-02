@@ -20,10 +20,14 @@ struct FocusSnapshot: Codable, Equatable, Identifiable {
 
     /// Kilit ekranındaki sayaç hâlâ duruyorsa değerleri ondan günceller:
     /// uygulama kapalıyken de saymaya devam etmiştir. Yoksa son kayıt geçerlidir.
+    /// Kronometre ve süre aşımı sınırsız sayar; uygulama kapalıyken en fazla bu kadar sayılır.
+    static let maxUnattendedSeconds: TimeInterval = 4 * 3600
+
     func caughtUp(live: FocusActivityAttributes.ContentState?, now: Date) -> FocusSnapshot {
         guard let live else { return self }
         var copy = self
-        copy.timer.sync(from: live, now: now)
+        let reference = live.countsDown ? now : min(now, savedAt.addingTimeInterval(Self.maxUnattendedSeconds))
+        copy.timer.sync(from: live, now: reference)
         if live.phase == .onBreak {
             copy.isOnBreak = true
             copy.breakStartedAt = live.pausedAt ?? breakStartedAt ?? now

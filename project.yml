@@ -30,6 +30,8 @@ targets:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.background-delivery: true
         com.apple.developer.icloud-services: [CloudKit]
+        # Günlük kilidi ayarı aynı iCloud hesabındaki cihazlar arasında eşitlenir.
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
         com.apple.security.application-groups: [group.com.efegunay.tohum]
     # Xcode'un otomatik Info.plist'i UIBackgroundModes anahtarını üretmiyor
     # (INFOPLIST_KEY_UIBackgroundModes yok sayılıyor); bu yüzden bu dosyadan okunur

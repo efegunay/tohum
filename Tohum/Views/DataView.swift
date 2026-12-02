@@ -17,6 +17,7 @@ struct DataView: View {
     @State private var showingMessage = false
     @AppStorage(AutoBackup.enabledKey) private var autoBackup = false
     @State private var lastBackup = AutoBackup.lastRun
+    @State private var restoring = false
 
     var body: some View {
         NavigationStack {
@@ -47,7 +48,7 @@ struct DataView: View {
                 }
 
                 Section {
-                    Toggle("Otomatik haftalık yedek", isOn: $autoBackup)
+                    Toggle("Otomatik haftalık yedek", isOn: autoBackupBinding)
                         .accessibilityIdentifier("autoBackupToggle")
                     if let lastBackup {
                         LabeledContent("Son yedek") {
@@ -64,15 +65,26 @@ struct DataView: View {
                 } header: {
                     Text("Otomatik yedek")
                 } footer: {
-                    Text("Açarsan Tohum haftada bir, uygulamayı açtığında Dosyalar uygulamasındaki Tohum klasörüne bir yedek yazar ve son dört yedeği tutar. Dosyalar şifrelenmez; günlük kilidi bu dosyaları korumaz.")
+                    if JournalLock.shared.isEnabled {
+                        Text("Açarsan Tohum haftada bir, uygulamayı açtığında Dosyalar uygulamasındaki Tohum klasörüne bir yedek yazar ve son dört yedeği tutar. Günlük kilitli olduğu için günlük yazıları bu yedeklere girmez; onlar için yukarıdaki \"Yedek al\" düğmesini kullan.")
+                    } else {
+                        Text("Açarsan Tohum haftada bir, uygulamayı açtığında Dosyalar uygulamasındaki Tohum klasörüne bir yedek yazar ve son dört yedeği tutar. Dosyalar şifrelenmez; içinde günlük yazıların da olur.")
+                    }
                 }
 
                 Section {
                     Button {
                         importing = true
                     } label: {
-                        Label("Yedekten geri yükle", systemImage: "arrow.down.doc")
+                        HStack {
+                            Label("Yedekten geri yükle", systemImage: "arrow.down.doc")
+                            if restoring {
+                                Spacer()
+                                ProgressView()
+                            }
+                        }
                     }
+                    .disabled(restoring)
                     .accessibilityIdentifier("importBackup")
                 } header: {
                     Text("Geri yükle")
@@ -112,12 +124,23 @@ struct DataView: View {
     }
 
     private func backupNow() {
-        do {
-            try AutoBackup.runNow(in: context)
-            lastBackup = AutoBackup.lastRun
-        } catch {
-            show(error.localizedDescription)
+        Task {
+            guard await confirmIdentity() else { return }
+            do {
+                try AutoBackup.runNow(in: context)
+                lastBackup = AutoBackup.lastRun
+            } catch {
+                show(error.localizedDescription)
+            }
         }
+    }
+
+    /// Otomatik yedeği açmak da kilitliyken kimlik ister.
+    private var autoBackupBinding: Binding<Bool> {
+        Binding(get: { autoBackup }, set: { on in
+            guard on else { autoBackup = false; return }
+            Task { if await confirmIdentity() { autoBackup = true } }
+        })
     }
 
     /// Günlük kilitliyse, günlüğü içeren dosyalar kimlik doğrulanmadan dışarı verilmez.
@@ -168,22 +191,37 @@ struct DataView: View {
         }
     }
 
+    /// Büyük yedekler dakikalar sürebilir: ayrı bir bağlamda, ekranı dondurmadan yüklenir
+    /// ve her alışkanlıktan sonra kaydedilir (yarıda kalırsa o ana kadarkiler kalır).
     private func restore(from url: URL) {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let file: BackupFile
         do {
-            let file = try Backup.decode(try Data(contentsOf: url))
-            let result = Backup.restore(file, in: context)
-            WidgetCenter.shared.reloadAllTimelines()
-            if result.isEmpty {
-                show(String(localized: "Yedekteki her şey zaten telefonda. Eklenecek yeni kayıt yok."))
-            } else {
-                show(String(localized: "Geri yüklendi: \(result.habits) alışkanlık, \(result.logs) işaret, \(result.journal) günlük kaydı, \(result.focus) odak oturumu."))
-            }
+            file = try Backup.decode(try Data(contentsOf: url))
         } catch let error as BackupError {
             show(error.localizedDescription)
+            return
         } catch {
             show(String(localized: "Dosya okunamadı."))
+            return
+        }
+        restoring = true
+        let container = context.container
+        Task.detached(priority: .userInitiated) {
+            let background = ModelContext(container)
+            background.autosaveEnabled = false
+            let result = Backup.restore(file, in: background, saveEachHabit: true)
+            await MainActor.run {
+                restoring = false
+                WidgetCenter.shared.reloadAllTimelines()
+                ReminderScheduler.resync(in: context)
+                if result.isEmpty {
+                    show(String(localized: "Yedekteki her şey zaten telefonda. Eklenecek yeni kayıt yok."))
+                } else {
+                    show(String(localized: "Geri yüklendi: \(result.habits) alışkanlık, \(result.logs) işaret, \(result.journal) günlük kaydı, \(result.focus) odak oturumu."))
+                }
+            }
         }
     }
 

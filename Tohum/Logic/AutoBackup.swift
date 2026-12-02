@@ -44,14 +44,19 @@ enum AutoBackup {
         return Array(ours.dropFirst(keep))
     }
 
-    /// Yedeği hemen yazar ve eski dosyaları temizler.
+    /// Yedeği hemen yazar ve eski dosyaları temizler. Klasör Dosyalar uygulamasında
+    /// göründüğü için günlük kilitliyken günlük yazıları otomatik yedeğe girmez; onlar
+    /// yalnızca kimlik doğrulanarak alınan "Yedek al" dosyasında olur.
     @MainActor
     @discardableResult
-    static func runNow(in context: ModelContext, now: Date = Date()) throws -> URL {
+    static func runNow(in context: ModelContext, now: Date = Date(), includeJournal: Bool? = nil) throws -> URL {
         let folder = directory
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appending(path: fileName(now: now))
-        try Backup.encode(Backup.make(in: context, now: now)).write(to: url, options: .atomic)
+        let withJournal = includeJournal ?? !JournalLock.shared.isEnabled
+        let file = Backup.make(in: context, now: now, includeJournal: withJournal)
+        // Telefon kilitliyken dosya okunamaz (yalnızca uygulama açıkken yazılır).
+        try Backup.encode(file).write(to: url, options: [.atomic, .completeFileProtection])
         UserDefaults.standard.set(now.timeIntervalSince1970, forKey: lastKey)
         let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
         for name in stale(names: names) {

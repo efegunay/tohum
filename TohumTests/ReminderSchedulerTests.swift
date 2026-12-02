@@ -42,4 +42,34 @@ final class ReminderSchedulerTests: XCTestCase {
         XCTAssertEqual(daily.map(\.identifier), [ReminderScheduler.identifier(for: id)])
         XCTAssertTrue(ReminderScheduler.allIdentifiers(for: id).contains(ReminderScheduler.identifier(for: id, weekday: 7)))
     }
+
+    private func reminder(_ name: String, _ hour: Int, _ minute: Int, _ weekdays: Set<Int>? = nil) -> ReminderScheduler.Reminder {
+        .init(habitID: UUID(), name: name, hour: hour, minute: minute, weekdays: weekdays)
+    }
+
+    func testPlanKeepsOneRequestPerHabitWhenUnderBudget() {
+        let plan = ReminderScheduler.plan([reminder("A", 8, 0), reminder("B", 9, 0, [2, 4])])
+        XCTAssertEqual(plan.count, 3)
+        XCTAssertTrue(plan.allSatisfy { $0.content.categoryIdentifier == NotificationActions.category })
+    }
+
+    func testPlanNeverExceedsBudget() {
+        // 200 alışkanlık, hepsi farklı dakikalarda ve haftanın belirli günlerinde: 1000 istek olurdu.
+        let many = (0..<200).map { reminder("H\($0)", 6 + $0 % 16, $0 % 60, [2, 3, 4, 5, 6]) }
+        let plan = ReminderScheduler.plan(many)
+        XCTAssertLessThanOrEqual(plan.count, ReminderScheduler.budget)
+        XCTAssertEqual(Set(plan.map(\.identifier)).count, plan.count)
+        // Her alışkanlığın adı bir bildirimde geçer.
+        let text = plan.map { $0.content.title + " " + $0.content.body }.joined(separator: " ")
+        for index in 0..<200 { XCTAssertTrue(text.contains("H\(index)")) }
+    }
+
+    func testPlanGroupsSameTimeFirst() {
+        // 60 alışkanlık aynı saatte: tek bildirimde toplanır.
+        let same = (0..<60).map { reminder("H\($0)", 9, 0) }
+        let plan = ReminderScheduler.plan(same)
+        XCTAssertEqual(plan.count, 1)
+        XCTAssertTrue(plan[0].identifier.hasPrefix("habit-"))
+        XCTAssertEqual((plan[0].trigger as? UNCalendarNotificationTrigger)?.dateComponents.hour, 9)
+    }
 }

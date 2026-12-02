@@ -22,7 +22,8 @@ struct HabitStats: Equatable {
         calendar: Calendar = .current,
         brokenToday: Bool = false
     ) {
-        let days = Set(completedDays.map { calendar.startOfDay(for: $0) })
+        let tz = calendar.timeZone
+        let days = Set(completedDays.map { DayNumber.start(of: DayNumber.number(of: $0, in: tz), calendar: calendar) })
         let start = calendar.startOfDay(for: today)
 
         currentStreak = brokenToday ? 0 : StreakCalculator.currentStreak(completedDays: days, skippedDays: skippedDays, schedule: schedule, today: today, calendar: calendar)

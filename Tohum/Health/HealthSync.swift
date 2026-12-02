@@ -185,7 +185,7 @@ enum HealthSync {
                 continue
             }
             HealthProgress.shared.values[habit.id] = value
-            let todaysLogs = (habit.logs ?? []).filter { $0.day == today }
+            let todaysLogs = (habit.logs ?? []).filter { $0.localDay == today }
             // "Atlandı" kaydı işaret sayılmaz: gün atlanmış olsa da hedefe ulaşıldıysa atlama kalkar ve gün işaretlenir.
             if shouldMark(value: value, target: habit.targetValue, alreadyDone: todaysLogs.contains(where: \.isCompletion), metric: metric) {
                 todaysLogs.forEach(context.delete)

@@ -50,27 +50,27 @@ extension Habit {
     /// Sayılan alışkanlıkta bugüne kadar sayılan miktar.
     func countToday(now: Date = Date()) -> Double {
         let today = Calendar.current.startOfDay(for: now)
-        return (logs ?? []).first { $0.day == today && !$0.isSkip && !$0.isSlip }?.value ?? 0
+        return (logs ?? []).first { $0.localDay == today && !$0.isSkip && !$0.isSlip }?.value ?? 0
     }
 
     /// Bırakma alışkanlığında kaçamak olan günler.
     var slipDays: Set<Date> {
-        Set((logs ?? []).filter(\.isSlip).map(\.day))
+        Set((logs ?? []).filter(\.isSlip).map(\.localDay))
     }
 
     /// Bırakma alışkanlığında tutan günler: oluşturulduğu günden bugüne, kaçamak olmayan her gün.
     func cleanDays(today: Date = Date(), calendar: Calendar = .current) -> Set<Date> {
-        let slips = slipDays
-        var result: Set<Date> = []
-        var cursor = calendar.startOfDay(for: createdAt)
-        let end = calendar.startOfDay(for: today)
+        let tz = calendar.timeZone
+        let slips = Set(slipDays.map { DayNumber.number(of: $0, in: tz) })
+        let first = DayNumber.number(of: createdAt, in: tz)
+        let end = DayNumber.number(of: today, in: tz)
         // Çok eski bir tarih verilirse sonsuza gitmesin.
-        var guardCount = 0
-        while cursor <= end, guardCount < 20_000 {
-            if !slips.contains(cursor) { result.insert(cursor) }
-            guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
-            cursor = next
-            guardCount += 1
+        guard first <= end else { return [] }
+        let start = max(first, end - 20_000)
+        var result: Set<Date> = []
+        result.reserveCapacity(end - start + 1)
+        for day in start...end where !slips.contains(day) {
+            result.insert(DayNumber.start(of: day, calendar: calendar))
         }
         return result
     }

@@ -132,7 +132,10 @@ final class TohumUITests: XCTestCase {
         addHabit("Su ic")
 
         app.cells.containing(.staticText, identifier: "Su ic").firstMatch.swipeLeft()
-        app.buttons["Sil"].tap()
+        app.buttons["Sil"].firstMatch.tap()
+        // Silme onay ister; kayıtlar onaysız gitmez.
+        XCTAssertTrue(app.staticTexts["Alışkanlık silinsin mi?"].waitForExistence(timeout: 5))
+        app.buttons["Sil"].firstMatch.tap()
 
         XCTAssertTrue(app.staticTexts["Henüz alışkanlık yok"].waitForExistence(timeout: 5))
     }
@@ -376,7 +379,8 @@ final class TohumUITests: XCTestCase {
         app.activate()
         let unlock = app.buttons["journalUnlock"]
         XCTAssertTrue(unlock.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["Bugünü yaz"].exists)
+        // Kilit ekranı açık sayfaları kapatmadan üstünü örter: altındaki günlüğe dokunulamaz.
+        XCTAssertFalse(app.buttons["Bugünü yaz"].exists && app.buttons["Bugünü yaz"].isHittable)
         attachScreenshot("gunluk-kilitli")
         unlock.tap()
         XCTAssertTrue(app.buttons["Bugünü yaz"].waitForExistence(timeout: 5))

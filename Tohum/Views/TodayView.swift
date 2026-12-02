@@ -33,6 +33,8 @@ struct TodayView: View {
     @State private var workoutDenied = false
     /// Widget'tan yapılan işaretlerin uygulama öne gelince görünmesi için listeyi yeniler.
     @State private var refreshToken = UUID()
+    /// Silme her zaman onay ister; tam kaydırma yalnızca arşivler (geri alınabilir).
+    @State private var deleting: Habit?
 
     var body: some View {
         NavigationStack {
@@ -79,7 +81,6 @@ struct TodayView: View {
                                 ForEach(group.habits) { habit in
                                     row(for: habit)
                                 }
-                                .onDelete { delete(at: $0, in: group.habits) }
                             } header: {
                                 if let part = group.part {
                                     HStack {
@@ -118,6 +119,18 @@ struct TodayView: View {
                 }
             }
             .navigationTitle("Bugün")
+            .confirmationDialog(
+                "Alışkanlık silinsin mi?",
+                isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+                titleVisibility: .visible,
+                presenting: deleting
+            ) { habit in
+                Button("Sil", role: .destructive) { delete(habit) }
+                Button("Arşivle", systemImage: "archivebox") { archive(habit) }
+                Button("Vazgeç", role: .cancel) {}
+            } message: { habit in
+                Text("\(habit.name) ve bütün kayıtları kalıcı olarak silinir. Arşivlersen geçmişi saklanır.")
+            }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     refreshToken = UUID()
@@ -125,6 +138,11 @@ struct TodayView: View {
                     activeWorkout = WorkoutRecorder.active
                     Task { await HealthSync.syncToday(in: context) }
                 }
+            }
+            // Uygulama açıkken gece yarısı geçerse ekran dünü göstermeye devam etmesin.
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+                refreshToken = UUID()
+                WidgetCenter.shared.reloadAllTimelines()
             }
             .task {
                 checkInterruptedFocus()
@@ -322,6 +340,11 @@ struct TodayView: View {
                     skipButton(for: habit).tint(.indigo)
                 }
             }
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                Button("Sil", systemImage: "trash", role: .destructive) { deleting = habit }
+                Button("Arşivle", systemImage: "archivebox") { archive(habit) }
+                    .tint(.gray)
+            }
             .contextMenu {
                 Button("Odaklan", systemImage: "timer") { focusing = habit }
                 if offersWorkout(habit) {
@@ -338,20 +361,23 @@ struct TodayView: View {
                     skipButton(for: habit)
                 }
                 Button("Düzenle", systemImage: "pencil") { editing = habit }
-                Button("Arşivle", systemImage: "archivebox") {
-                    ReminderScheduler.cancel(habitID: habit.id)
-                    HabitActions.setArchived(habit, true, in: context)
-                    WidgetCenter.shared.reloadAllTimelines()
-                }
+                Button("Arşivle", systemImage: "archivebox") { archive(habit) }
+                Button("Sil", systemImage: "trash", role: .destructive) { deleting = habit }
             }
     }
 
-    private func delete(at offsets: IndexSet, in shown: [Habit]) {
-        for index in offsets {
-            ReminderScheduler.cancel(habitID: shown[index].id)
-            context.delete(shown[index])
-        }
+    private func archive(_ habit: Habit) {
+        ReminderScheduler.cancel(habitID: habit.id)
+        HabitActions.setArchived(habit, true, in: context)
+        ReminderScheduler.resync(in: context)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private func delete(_ habit: Habit) {
+        ReminderScheduler.cancel(habitID: habit.id)
+        context.delete(habit)
         try? context.save()
+        ReminderScheduler.resync(in: context)
         WidgetCenter.shared.reloadAllTimelines()
     }
 }

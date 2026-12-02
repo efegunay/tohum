@@ -16,7 +16,18 @@ struct IntroView: View {
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("-uiTestingIntro") { return true }
         if arguments.contains("-uiTesting") { return false }
-        return !UserDefaults.standard.bool(forKey: defaultsKey)
+        if UserDefaults.standard.bool(forKey: defaultsKey) { return false }
+        // Aynı iCloud hesabındaki başka bir cihazda tanıtım görüldüyse yeni cihazda gösterilmez:
+        // iCloud içe aktarması bitmeden şablon seçilirse alışkanlıklar ikişer olurdu.
+        return !NSUbiquitousKeyValueStore.default.bool(forKey: defaultsKey)
+    }
+
+    /// Tanıtım bitti: bu cihazda ve iCloud hesabındaki öteki cihazlarda bir daha gösterilmez.
+    static func markSeen() {
+        UserDefaults.standard.set(true, forKey: defaultsKey)
+        guard !ProcessInfo.processInfo.arguments.contains("-uiTesting"),
+              !ProcessInfo.processInfo.arguments.contains("-uiTestingIntro") else { return }
+        NSUbiquitousKeyValueStore.default.set(true, forKey: defaultsKey)
     }
 
     let onFinish: () -> Void
@@ -178,7 +189,9 @@ struct IntroView: View {
         guard !chosen.isEmpty else { return }
         let existing = (try? context.fetch(FetchDescriptor<Habit>())) ?? []
         var order = (existing.map(\.sortOrder).max() ?? -1) + 1
-        for template in chosen {
+        // iCloud'dan gelmiş aynı adlı alışkanlık varsa ikincisi eklenmez.
+        let existingNames = Set(existing.map { $0.name.lowercased() })
+        for template in chosen where !existingNames.contains(template.name.lowercased()) {
             let habit = Habit(name: template.name, icon: template.icon)
             habit.kind = template.kind
             if template.kind == .count {

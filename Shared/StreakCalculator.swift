@@ -15,24 +15,27 @@ enum StreakCalculator {
         today: Date = Date(),
         calendar: Calendar = .current
     ) -> Int {
-        let days = Set(completedDays.map { calendar.startOfDay(for: $0) })
-        let skipped = Set(skippedDays.map { calendar.startOfDay(for: $0) })
-        guard let earliest = days.min() else { return 0 }
         if case .weekly(let times) = schedule {
+            let days = Set(completedDays.map { calendar.startOfDay(for: $0) })
+            let skipped = Set(skippedDays.map { calendar.startOfDay(for: $0) })
+            guard !days.isEmpty else { return 0 }
             return currentWeekStreak(days: days, skipped: skipped, times: times, today: today, calendar: calendar)
         }
-        var cursor = calendar.startOfDay(for: today)
+        let tz = calendar.timeZone
+        let days = Set(completedDays.map { DayNumber.number(of: $0, in: tz) })
+        let skipped = Set(skippedDays.map { DayNumber.number(of: $0, in: tz) })
+        guard let earliest = days.min() else { return 0 }
+        var cursor = DayNumber.number(of: today, in: tz)
         var streak = 0
         var isToday = true
         while cursor >= earliest {
             if days.contains(cursor) {
                 streak += 1
-            } else if !isToday, schedule.isScheduled(on: cursor, calendar: calendar), !skipped.contains(cursor) {
+            } else if !isToday, schedule.isScheduled(dayNumber: cursor), !skipped.contains(cursor) {
                 break
             }
             isToday = false
-            guard let previous = calendar.date(byAdding: .day, value: -1, to: cursor) else { break }
-            cursor = previous
+            cursor -= 1
         }
         return streak
     }
@@ -43,23 +46,24 @@ enum StreakCalculator {
         schedule: HabitSchedule = .everyDay,
         calendar: Calendar = .current
     ) -> Int {
-        let days = Set(completedDays.map { calendar.startOfDay(for: $0) })
-        let skipped = Set(skippedDays.map { calendar.startOfDay(for: $0) })
-        guard let first = days.min(), let last = days.max() else { return 0 }
         if case .weekly(let times) = schedule {
+            let days = Set(completedDays.map { calendar.startOfDay(for: $0) })
+            let skipped = Set(skippedDays.map { calendar.startOfDay(for: $0) })
+            guard !days.isEmpty else { return 0 }
             return longestWeekStreak(days: days, skipped: skipped, times: times, calendar: calendar)
         }
+        let tz = calendar.timeZone
+        let days = Set(completedDays.map { DayNumber.number(of: $0, in: tz) })
+        let skipped = Set(skippedDays.map { DayNumber.number(of: $0, in: tz) })
+        guard let first = days.min(), let last = days.max() else { return 0 }
         var best = 0, run = 0
-        var cursor = first
-        while cursor <= last {
+        for cursor in first...last {
             if days.contains(cursor) {
                 run += 1
                 best = max(best, run)
-            } else if schedule.isScheduled(on: cursor, calendar: calendar), !skipped.contains(cursor) {
+            } else if schedule.isScheduled(dayNumber: cursor), !skipped.contains(cursor) {
                 run = 0
             }
-            guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
-            cursor = next
         }
         return best
     }

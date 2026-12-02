@@ -12,6 +12,8 @@ struct JournalView: View {
     @State private var weeklySummary = WeeklySummaryStore.summary()?.text
     @State private var weeklyError: String?
     @State private var weeklyLoading = false
+    /// Kaydırarak silinen günlük kayıtları onaydan sonra silinir.
+    @State private var deletingEntries: [JournalEntry] = []
 
     private var isSearching: Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -21,8 +23,11 @@ struct JournalView: View {
         JournalSearch.filter(entries, query: query)
     }
 
-    /// Gün başına ek sayıları (fotoğraf, ses). Yalnızca tür ve gün okunur, içerik yüklenmez.
-    private var attachmentCounts: [Date: (photos: Int, audio: Int)] {
+    /// Gün başına ek sayıları (fotoğraf, ses). Ekler değişince bir kez hesaplanır; her satırda
+    /// bütün ekleri yeniden saymak binlerce kayıtta ekranı saniyelerce donduruyordu.
+    @State private var attachmentCounts: [Date: (photos: Int, audio: Int)] = [:]
+
+    private func countAttachments() {
         var result: [Date: (photos: Int, audio: Int)] = [:]
         for attachment in attachments {
             let day = Calendar.current.startOfDay(for: attachment.day)
@@ -30,7 +35,7 @@ struct JournalView: View {
             if attachment.kind == .photo { counts.photos += 1 } else { counts.audio += 1 }
             result[day] = counts
         }
-        return result
+        attachmentCounts = result
     }
 
     private func counts(for entry: JournalEntry) -> (photos: Int, audio: Int) {
@@ -53,24 +58,28 @@ struct JournalView: View {
     @State private var lock = JournalLock.shared
     @State private var lockUnavailable = false
 
+    /// Kilit, açık ekranın yerine geçmez, üstünü örter: arka plana geçip dönünce yazılan
+    /// taslak ve açık sayfalar kaybolmaz. Açık sayfalar da kendi örtüsünü taşır.
     var body: some View {
-        if lock.isLocked {
-            JournalLockedView(lock: lock)
-        } else {
-            unlocked
-        }
+        unlocked.journalLockCover()
     }
 
     private var unlocked: some View {
         NavigationStack {
             List {
-                if isSearching {
+                // Kilitliyken satırlar hiç çizilmez (ekran okuyucu da göremez); açık sayfalar
+                // ve onların taslakları ise listenin üstündeki sayfa düzenleyicilerine bağlı kalır.
+                if lock.isLocked {
+                    EmptyView()
+                } else if isSearching {
                     searchSection
                 } else {
                     journalSections
                 }
             }
             .readableWidth()
+            .onAppear(perform: countAttachments)
+            .onChange(of: attachments.map(\.persistentModelID)) { countAttachments() }
             .searchable(text: $query, prompt: Text("Günlükte ara"))
             .navigationTitle("Günlük")
             .toolbar {
@@ -96,19 +105,32 @@ struct JournalView: View {
                     Button("AI ayarları", systemImage: "sparkles") { showingAISettings = true }
                 }
             }
+            .confirmationDialog(
+                "Günlük kaydı silinsin mi?",
+                isPresented: Binding(get: { !deletingEntries.isEmpty }, set: { if !$0 { deletingEntries = [] } }),
+                titleVisibility: .visible
+            ) {
+                Button("Sil", role: .destructive) {
+                    deletingEntries.forEach { JournalActions.delete($0, in: context) }
+                    deletingEntries = []
+                }
+                Button("Vazgeç", role: .cancel) { deletingEntries = [] }
+            } message: {
+                Text("Yazı, fotoğraflar ve ses kayıtları kalıcı olarak silinir.")
+            }
             .alert("Kilit kurulamadı", isPresented: $lockUnavailable) {
                 Button("Tamam") {}
             } message: {
                 Text("Günlük kilidi için telefonda parola, Face ID ya da Touch ID açık olmalı.")
             }
             .sheet(item: $editingDate) { item in
-                JournalEditorView(date: item.date)
+                JournalEditorView(date: item.date).journalLockCover()
             }
             .sheet(isPresented: $showingAISettings) {
                 AISettingsView()
             }
             .sheet(isPresented: $showingMoodCalendar) {
-                MoodCalendarView()
+                MoodCalendarView().journalLockCover()
             }
         }
     }
@@ -247,7 +269,7 @@ struct JournalView: View {
             Text("Haftalık özet")
         } footer: {
             if JournalAI.isEnabled {
-                Text("Düğmeye basınca son yedi günün günlük yazıları, ruh halleri ve alışkanlık sayıları seçtiğin AI'a gönderilir. Sağlık verileri gönderilmez.")
+                Text("Düğmeye basınca son yedi günün günlük yazıları, ruh halleri, alışkanlıklarının adları ve kaç gün yapıldıkları seçtiğin AI'a gönderilir. Sağlık verisine bağlı alışkanlıklar ve Sağlık verileri gönderilmez.")
             }
         }
     }
@@ -260,7 +282,8 @@ struct JournalView: View {
         let days = entries
             .filter { window.contains(calendar.startOfDay(for: $0.date)) }
             .map { WeeklySummaryDay(date: $0.date, moodLabel: JournalMood(rawValue: $0.mood)?.label, text: $0.text) }
-        let habits = HabitActions.activeHabits(in: context).map {
+        // Sağlık verisiyle işaretlenen alışkanlıkların durumu Sağlık'tan türer; AI'a gönderilmez.
+        let habits = HabitActions.activeHabits(in: context).filter(\.isAIShareable).map {
             WeeklySummaryHabit(name: $0.name, doneDays: $0.completedDays.intersection(window).count, isQuit: $0.kind == .quit)
         }
         guard !days.isEmpty || !habits.isEmpty else {
@@ -282,8 +305,7 @@ struct JournalView: View {
     }
 
     private func delete(at offsets: IndexSet) {
-        let targets = offsets.map { pastEntries[$0] }
-        targets.forEach { JournalActions.delete($0, in: context) }
+        deletingEntries = offsets.map { pastEntries[$0] }
     }
 }
 
@@ -346,6 +368,30 @@ private struct JournalEntryRow: View {
 }
 
 /// Günlük kilitliyken görünen ekran. Açılınca kimlik doğrulamayı kendisi ister.
+private struct JournalLockCover: ViewModifier {
+    @State private var lock = JournalLock.shared
+
+    func body(content: Content) -> some View {
+        ZStack {
+            // Kilitliyken içerik görünmez ve erişilebilirlik ağacından çıkar, ama yerinde kalır.
+            content
+                .opacity(lock.isLocked ? 0 : 1)
+                .allowsHitTesting(!lock.isLocked)
+                .accessibilityHidden(lock.isLocked)
+            if lock.isLocked {
+                JournalLockedView(lock: lock)
+                    .background(Color(.systemBackground))
+                    .ignoresSafeArea()
+            }
+        }
+    }
+}
+
+extension View {
+    /// Günlük kilitliyken içeriği gizler ama ekranı (ve yazılan taslağı) yerinde tutar.
+    func journalLockCover() -> some View { modifier(JournalLockCover()) }
+}
+
 struct JournalLockedView: View {
     let lock: JournalLock
 

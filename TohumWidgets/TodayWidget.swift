@@ -17,15 +17,21 @@ struct HabitSnapshot: Identifiable {
 }
 
 extension HabitSnapshot {
-    init(_ habit: Habit) {
+    /// `now`: hangi günün durumu (gece yarısı girdisi için yarın).
+    init(_ habit: Habit, now: Date = Date()) {
         let isCount = habit.kind == .count
+        let isDone = HabitActions.isDone(habit, on: now)
+        let streak = habit.kind == .quit && !isDone ? 0 : StreakCalculator.currentStreak(
+            completedDays: habit.kind == .quit ? habit.cleanDays(today: now) : habit.completedDays,
+            skippedDays: habit.skippedDays, schedule: habit.schedule, today: now
+        )
         self.init(
             id: habit.id,
             name: habit.name,
             icon: habit.icon,
-            isDone: HabitActions.isDone(habit),
-            streak: habit.currentStreak,
-            progress: isCount ? "\(HabitCountFormat.text(habit.countToday()))/\(HabitCountFormat.text(habit.targetValue))" : nil,
+            isDone: isDone,
+            streak: streak,
+            progress: isCount ? "\(HabitCountFormat.text(habit.countToday(now: now)))/\(HabitCountFormat.text(habit.targetValue))" : nil,
             isQuit: habit.kind == .quit
         )
     }
@@ -56,13 +62,14 @@ struct TodayProvider: TimelineProvider {
         // Gece yarısı yeni gün başlar: işaretler sıfırlanmış haliyle yeniden çizilir.
         let calendar = Calendar.current
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: Date())) ?? Date().addingTimeInterval(3600)
-        completion(Timeline(entries: [load()], policy: .after(tomorrow)))
+        // Sistem yenilemeyi geciktirse bile gece yarısında boş işaretli gün hazır beklesin.
+        completion(Timeline(entries: [load(), load(at: tomorrow)], policy: .after(tomorrow)))
     }
 
-    private func load() -> TodayEntry {
+    private func load(at date: Date = Date()) -> TodayEntry {
         let context = ModelContext(SharedStore.container)
-        let habits = HabitActions.activeHabits(in: context).map(HabitSnapshot.init)
-        return TodayEntry(date: Date(), habits: habits)
+        let habits = HabitActions.activeHabits(in: context).map { HabitSnapshot($0, now: date) }
+        return TodayEntry(date: date, habits: habits)
     }
 }
 
