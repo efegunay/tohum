@@ -259,6 +259,26 @@ final class TohumUITests: XCTestCase {
         app.buttons["introNext"].tap()
         XCTAssertTrue(app.staticTexts["Verin sende kalır"].waitForExistence(timeout: 5))
         app.buttons["introNext"].tap()
+
+        // Son sayfada ilk alışkanlıklar seçilir; seçilenler listeye eklenir.
+        XCTAssertTrue(app.staticTexts["Nereden başlamak istersin?"].waitForExistence(timeout: 5))
+        app.buttons["introTemplate-read"].tap()
+        app.buttons["introTemplate-water"].tap()
+        XCTAssertTrue(app.buttons["introTemplate-read"].isSelected)
+        attachScreenshot("tanitim-secim")
+        app.buttons["introNext"].tap()
+        XCTAssertTrue(app.staticTexts["Kitap oku"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Su iç"].exists)
+    }
+
+    func testIntroWithoutPickingStartsEmpty() {
+        app.terminate()
+        app.launchArguments.append("-uiTestingIntro")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Tohum'a hoş geldin"].waitForExistence(timeout: 5))
+        for _ in 0..<3 { app.buttons["introNext"].tap() }
+        XCTAssertTrue(app.staticTexts["Nereden başlamak istersin?"].waitForExistence(timeout: 5))
+        app.buttons["introNext"].tap()
         XCTAssertTrue(app.staticTexts["Henüz alışkanlık yok"].waitForExistence(timeout: 5))
     }
 

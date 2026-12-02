@@ -6004,6 +6004,148 @@
           }
         }
       }
+    },
+    "Yap, say ya da bırak: kitap, su, sigara": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do, count or quit: reading, water, smoking"
+          }
+        }
+      }
+    },
+    "Seriler, haftalık hedefler ve rozetler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streaks, weekly goals and badges"
+          }
+        }
+      }
+    },
+    "Sabah ve akşam rutinleri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning and evening routines"
+          }
+        }
+      }
+    },
+    "Ruh hali takvimi ve aylık grafik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mood calendar and monthly chart"
+          }
+        }
+      }
+    },
+    "Ses notu ve konuşarak yazma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice notes and dictation"
+          }
+        }
+      }
+    },
+    "Odak oturumu ve mola önerisi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus sessions and break reminders"
+          }
+        }
+      }
+    },
+    "Widget'lar ve kilit ekranı düğmeleri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets and Lock Screen buttons"
+          }
+        }
+      }
+    },
+    "İstersen Sağlık ile otomatik işaretleme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional auto check-off with Health"
+          }
+        }
+      }
+    },
+    "Bir alışkanlığı biriyle paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share a habit with someone"
+          }
+        }
+      }
+    },
+    "Nereden başlamak istersin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where would you like to start?"
+          }
+        }
+      }
+    },
+    "Birkaçını seç, hemen listende olsun. Sonra istediğin gibi değiştirebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a few and they'll be on your list right away. You can change them any time."
+          }
+        }
+      }
+    },
+    "Kendim ekleyeceğim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'll add my own"
+          }
+        }
+      }
+    },
+    "%lld alışkanlıkla başla": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Start with %lld habit"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Start with %lld habits"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "version": "1.0"
