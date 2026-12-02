@@ -35,6 +35,12 @@ struct BackupFile: Codable, Equatable {
         var isArchived: Bool
         var sortOrder: Int
         var createdAt: Date
+        // Sonradan eklenen alanlar opsiyoneldir ki eski yedekler de okunabilsin.
+        var goalTarget: Int?
+        var goalDays: Int?
+        var goalStartedAt: Date?
+        var goalReachedAt: Date?
+        var badgeCount: Int?
         var logs: [LogRecord]
     }
 
@@ -111,6 +117,8 @@ enum Backup {
                     reminderHour: habit.reminderHour, reminderMinute: habit.reminderMinute,
                     healthKitTypeIdentifier: habit.healthKitTypeIdentifier,
                     isArchived: habit.isArchived, sortOrder: habit.sortOrder, createdAt: habit.createdAt,
+                    goalTarget: habit.goalTarget, goalDays: habit.goalDays, goalStartedAt: habit.goalStartedAt,
+                    goalReachedAt: habit.goalReachedAt, badgeCount: habit.badgeCount,
                     logs: (habit.logs ?? []).sorted { $0.day < $1.day }.map {
                         BackupFile.LogRecord(id: $0.id, day: $0.day, value: $0.value, sourceRaw: $0.sourceRaw, createdAt: $0.createdAt)
                     }
@@ -214,6 +222,11 @@ enum Backup {
                 habit.isArchived = record.isArchived
                 habit.sortOrder = record.sortOrder
                 habit.createdAt = record.createdAt
+                habit.goalTarget = record.goalTarget ?? 0
+                habit.goalDays = record.goalDays ?? 0
+                habit.goalStartedAt = record.goalStartedAt
+                habit.goalReachedAt = record.goalReachedAt
+                habit.badgeCount = record.badgeCount ?? 0
                 context.insert(habit)
                 habitsByID[record.id] = habit
                 result.habits += 1

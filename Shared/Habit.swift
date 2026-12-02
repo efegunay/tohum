@@ -47,6 +47,14 @@ final class Habit {
     var reminderHour: Int?
     var reminderMinute: Int?
     var healthKitTypeIdentifier: String?
+    /// Timed goal ("20 times in 30 days"). 0 means no goal.
+    var goalTarget: Int = 0
+    var goalDays: Int = 0
+    var goalStartedAt: Date?
+    /// Set when the current goal was reached (a badge was awarded for it).
+    var goalReachedAt: Date?
+    /// Number of goals reached so far.
+    var badgeCount: Int = 0
     var isArchived: Bool = false
     var sortOrder: Int = 0
     var createdAt: Date = Date()

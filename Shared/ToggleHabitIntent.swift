@@ -20,7 +20,8 @@ struct ToggleHabitIntent: AppIntent {
         let context = ModelContext(SharedStore.container)
         var descriptor = FetchDescriptor<Habit>(predicate: #Predicate { $0.id == uuid })
         descriptor.fetchLimit = 1
-        if let habit = try context.fetch(descriptor).first {
+        // Arşivlenmiş alışkanlık eski bir widget'tan işaretlenmez.
+        if let habit = try context.fetch(descriptor).first, !habit.isArchived {
             if habit.kind == .count, !HabitActions.isDone(habit) {
                 // Sayılan alışkanlıkta her dokunuş bir artırır.
                 HabitActions.increment(habit, in: context, source: .widget)

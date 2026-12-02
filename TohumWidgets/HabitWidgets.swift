@@ -40,7 +40,9 @@ struct SingleHabitProvider: AppIntentTimelineProvider {
     private func load(_ configuration: SingleHabitConfiguration) -> SingleHabitEntry {
         let context = ModelContext(SharedStore.container)
         // Alışkanlık seçilmediyse listedeki ilk alışkanlık gösterilir.
-        let habit = configuration.habit.flatMap { HabitIntentStore.habit(id: $0.id, in: context) }
+        // Seçilen alışkanlık arşivlendiyse de ilk etkin alışkanlığa düşülür.
+        let chosen = configuration.habit.flatMap { HabitIntentStore.habit(id: $0.id, in: context) }
+        let habit = chosen.flatMap { $0.isArchived ? nil : $0 }
             ?? HabitActions.activeHabits(in: context).first
         return SingleHabitEntry(date: Date(), habit: habit.map(HabitSnapshot.init))
     }

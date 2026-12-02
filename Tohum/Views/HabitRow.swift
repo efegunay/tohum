@@ -34,7 +34,7 @@ struct HabitRow: View {
             Image(systemName: habit.icon)
                 .font(.title3)
                 .frame(width: 32)
-                .foregroundStyle(.green)
+                .foregroundStyle(habit.color)
 
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
@@ -87,6 +87,9 @@ struct HabitRow: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("scheduleNote")
+                }
+                if let goal = habit.goal {
+                    GoalBar(goal: goal, color: habit.color)
                 }
             }
 
@@ -150,5 +153,36 @@ struct HabitRow: View {
         }
         HabitActions.toggleToday(habit, in: context)
         WidgetCenter.shared.reloadAllTimelines()
+    }
+}
+
+/// Süreli hedefin ilerleme çubuğu ve kısa durumu.
+struct GoalBar: View {
+    let goal: GoalProgress
+    var color: Color = .green
+
+    private var note: Text {
+        switch goal.state {
+        case .reached: Text("Hedef tamamlandı: \(goal.done)/\(goal.target)")
+        case .expired: Text("Hedef süresi doldu: \(goal.done)/\(goal.target)")
+        case .active: Text("Hedef \(goal.done)/\(goal.target), \(goal.daysLeft) gün kaldı")
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            ProgressView(value: goal.fraction)
+                .tint(goal.state == .expired ? .secondary : color)
+            HStack(spacing: 4) {
+                if goal.state == .reached {
+                    Image(systemName: "rosette").foregroundStyle(.orange)
+                }
+                note
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("goalBar")
     }
 }

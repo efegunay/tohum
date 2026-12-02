@@ -196,6 +196,12 @@ enum HealthSync {
             }
         }
         try? context.save()
+        // Sağlık verisiyle işaretlenen gün de süreli hedefe sayılır.
+        for goal in reached {
+            if let habit = linked.first(where: { $0.0.id == goal.habitID })?.0 {
+                HabitActions.settleGoal(habit, in: context, now: now)
+            }
+        }
         if !reached.isEmpty { WidgetCenter.shared.reloadAllTimelines() }
         return reached
     }

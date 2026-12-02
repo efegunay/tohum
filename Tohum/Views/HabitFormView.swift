@@ -38,13 +38,26 @@ struct HabitFormView: View {
     @State private var bedtimeTarget: Date
     @AppStorage(HealthGoalNotifier.defaultsKey) private var goalNotifications = false
 
-    private let icons = ["leaf", "book", "figure.run", "drop", "bed.double", "fork.knife", "brain.head.profile", "pencil"]
+    @State private var colorRaw: String
+    /// Süreli hedef: "goalDays günde goalTarget kez".
+    @State private var goalOn: Bool
+    @State private var goalTarget: Int
+    @State private var goalDays: Int
+    @State private var restartGoal = false
+
+    private let icons = HabitIcons.all
+    private let goalDayOptions = [7, 14, 21, 30, 60, 90]
 
     init(habit: Habit? = nil) {
         self.habit = habit
         _name = State(initialValue: habit?.name ?? "")
         _icon = State(initialValue: habit?.icon ?? "leaf")
         _reminderOn = State(initialValue: habit?.reminderHour != nil)
+        _colorRaw = State(initialValue: HabitColor(rawValue: habit?.colorName ?? "")?.rawValue ?? HabitColor.green.rawValue)
+        let hasGoal = (habit?.goalTarget ?? 0) > 0 && (habit?.goalDays ?? 0) > 0
+        _goalOn = State(initialValue: hasGoal)
+        _goalTarget = State(initialValue: hasGoal ? habit?.goalTarget ?? 20 : 20)
+        _goalDays = State(initialValue: hasGoal ? habit?.goalDays ?? 30 : 30)
         let kind = habit?.kind ?? .check
         _kind = State(initialValue: kind)
         _countTargetText = State(initialValue: kind == .count ? Self.targetString(habit?.targetValue ?? 8) : "")
@@ -89,6 +102,8 @@ struct HabitFormView: View {
         return ReminderSuggestion.usualMinute(dates: dates)
     }
 
+    private var selectedColor: Color { (HabitColor(rawValue: colorRaw) ?? .green).color }
+
     private var isWorkoutMetric: Bool { metric == .workoutCount || metric == .workoutMinutes }
 
     private static func date(fromMinute minute: Int) -> Date {
@@ -115,13 +130,58 @@ struct HabitFormView: View {
                     TextField("Alışkanlığın adı", text: $name)
                         // Otomatik düzeltme kısa adları başka kelimelere çeviriyordu.
                         .autocorrectionDisabled()
-                    Picker("İkon", selection: $icon) {
-                        ForEach(icons, id: \.self) { symbol in
-                            Image(systemName: symbol).tag(symbol)
+                }
+                Section {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(icons, id: \.self) { symbol in
+                                Button {
+                                    icon = symbol
+                                } label: {
+                                    Image(systemName: symbol)
+                                        .font(.body)
+                                        .frame(width: 40, height: 40)
+                                        .foregroundStyle(icon == symbol ? Color.white : selectedColor)
+                                        .background(icon == symbol ? selectedColor : selectedColor.opacity(0.12), in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text("Simge"))
+                                .accessibilityValue(Text(verbatim: symbol))
+                                .accessibilityAddTraits(icon == symbol ? .isSelected : [])
+                                .accessibilityIdentifier("icon-\(symbol)")
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ForEach(HabitColor.allCases) { option in
+                                Button {
+                                    colorRaw = option.rawValue
+                                } label: {
+                                    Circle()
+                                        .fill(option.color)
+                                        .frame(width: 28, height: 28)
+                                        .overlay {
+                                            if colorRaw == option.rawValue {
+                                                Image(systemName: "checkmark")
+                                                    .font(.caption.weight(.bold))
+                                                    .foregroundStyle(.white)
+                                            }
+                                        }
+                                        .padding(3)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text(verbatim: option.label))
+                                .accessibilityAddTraits(colorRaw == option.rawValue ? .isSelected : [])
+                                .accessibilityIdentifier("color-\(option.rawValue)")
+                            }
                         }
                     }
-                    .pickerStyle(.segmented)
+                } header: {
+                    Text("Simge ve renk")
                 }
+                .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 0))
                 if habit == nil && trimmedName.isEmpty {
                     Section {
                         ScrollView(.horizontal, showsIndicators: false) {
@@ -238,6 +298,35 @@ struct HabitFormView: View {
                         }
                     }
                 }
+                Section {
+                    Toggle("Süreli hedef", isOn: $goalOn)
+                        .accessibilityIdentifier("goalToggle")
+                    if goalOn {
+                        Picker("Süre", selection: $goalDays) {
+                            ForEach(goalDayOptions, id: \.self) { days in
+                                Text("\(days) gün").tag(days)
+                            }
+                        }
+                        .accessibilityIdentifier("goalDays")
+                        Stepper(value: $goalTarget, in: 1...max(1, goalDays)) {
+                            Text("\(goalTarget) kez")
+                        }
+                        .accessibilityIdentifier("goalTarget")
+                        if let current = habit?.goal, current.state != .active, !restartGoal {
+                            Button("Hedefi yeniden başlat") { restartGoal = true }
+                                .accessibilityIdentifier("goalRestart")
+                        }
+                    }
+                } header: {
+                    Text("Hedef")
+                } footer: {
+                    if goalOn {
+                        Text("\(goalDays) gün içinde \(goalTarget) kez yapınca hedef tamamlanır ve bir rozet kazanırsın. Hedef kaydettiğin gün başlar.")
+                    }
+                }
+                .onChange(of: goalDays) { _, days in
+                    goalTarget = min(goalTarget, days)
+                }
                 if HealthSync.reader.isAvailable, kind == .check {
                     Section {
                         Picker("Sağlık verisi", selection: $metricRaw) {
@@ -337,6 +426,13 @@ struct HabitFormView: View {
         }
         target.name = trimmedName
         target.icon = icon
+        target.colorName = colorRaw
+        if goalOn {
+            let changed = target.goalTarget != goalTarget || target.goalDays != goalDays || target.goalStartedAt == nil
+            if changed || restartGoal { target.startGoal(target: goalTarget, days: goalDays) }
+        } else if target.goalTarget > 0 {
+            target.clearGoal()
+        }
 
         switch frequencyMode {
         case "weekly":

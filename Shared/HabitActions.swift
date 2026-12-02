@@ -23,6 +23,7 @@ enum HabitActions {
                 done = true
             }
             try? context.save()
+            settleGoal(habit, in: context, now: now)
             return done
         }
         // "Atlandı" ve ara sayım kayıtları işaret sayılmaz: böyle bir günde dokunulursa gün işaretlenir.
@@ -36,6 +37,7 @@ enum HabitActions {
             done = true
         }
         try? context.save()
+        settleGoal(habit, in: context, now: now)
         return done
     }
 
@@ -98,7 +100,36 @@ enum HabitActions {
             context.insert(HabitLog(habit: habit, day: now, value: newValue, source: newValue >= target ? source : .partial))
         }
         try? context.save()
+        settleGoal(habit, in: context, now: now)
         return newValue
+    }
+
+    /// Kayıt değiştikten sonra süreli hedefi kontrol eder: ulaşıldıysa rozet verir.
+    /// Kayıtlar önce kaydedilir ki ilişki (habit.logs) güncel olsun.
+    static func settleGoal(_ habit: Habit, in context: ModelContext, now: Date = Date()) {
+        guard habit.goalTarget > 0 else { return }
+        let hadBadge = habit.goalReachedAt != nil
+        habit.settleGoal(now: now)
+        if hadBadge != (habit.goalReachedAt != nil) { try? context.save() }
+    }
+
+    /// Alışkanlığı arşive alır ya da geri getirir. Kayıtlar silinmez.
+    static func setArchived(_ habit: Habit, _ archived: Bool, in context: ModelContext) {
+        habit.isArchived = archived
+        if !archived {
+            // Geri gelen alışkanlık listenin sonuna eklenir.
+            let last = activeHabits(in: context).filter { $0.id != habit.id }.map(\.sortOrder).max() ?? -1
+            habit.sortOrder = last + 1
+        }
+        try? context.save()
+    }
+
+    /// Sürükleyerek sıralama: verilen sıraya göre `sortOrder` yeniden yazılır.
+    static func reorder(_ habits: [Habit], in context: ModelContext) {
+        for (index, habit) in habits.enumerated() where habit.sortOrder != index {
+            habit.sortOrder = index
+        }
+        try? context.save()
     }
 
     static func activeHabits(in context: ModelContext) -> [Habit] {

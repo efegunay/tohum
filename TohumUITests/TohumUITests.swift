@@ -260,6 +260,55 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
     }
 
+    func testArchiveAndRestoreHabit() {
+        addHabit("Kitap oku")
+        app.buttons["organize"].tap()
+        XCTAssertTrue(app.navigationBars["Sırala ve arşivle"].waitForExistence(timeout: 5))
+        attachScreenshot("sirala-arsivle")
+
+        let row = app.staticTexts["Kitap oku"].firstMatch
+        row.swipeLeft()
+        app.buttons["Arşivle"].tap()
+        XCTAssertTrue(app.staticTexts["Arşiv"].waitForExistence(timeout: 5))
+        app.buttons["Bitti"].tap()
+
+        // Tek alışkanlık arşive gidince boş ekran arşivi açma düğmesi gösterir.
+        XCTAssertTrue(app.staticTexts["Henüz alışkanlık yok"].waitForExistence(timeout: 5))
+        app.buttons["openArchive"].tap()
+        app.staticTexts["Kitap oku"].firstMatch.swipeLeft()
+        app.buttons["Geri getir"].tap()
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.buttons["Tamamlandı olarak işaretle"].waitForExistence(timeout: 5))
+    }
+
+    func testGoalColorAndIconInForm() {
+        app.buttons["Alışkanlık ekle"].tap()
+        let field = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Koşu")
+        app.buttons["icon-figure.run"].tap()
+        app.buttons["color-orange"].tap()
+        attachScreenshot("form-simge-renk")
+
+        let goal = app.switches["goalToggle"]
+        var swipes = 0
+        while !goal.isHittable && swipes < 5 {
+            app.swipeUp()
+            swipes += 1
+        }
+        goal.switches.firstMatch.exists ? goal.switches.firstMatch.tap() : goal.tap()
+        XCTAssertTrue(app.staticTexts["20 kez"].waitForExistence(timeout: 5))
+        attachScreenshot("form-hedef")
+        app.buttons["Ekle"].tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)["goalBar"].waitForExistence(timeout: 5))
+        app.buttons["Tamamlandı olarak işaretle"].tap()
+        let note = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Hedef 1/20'")).firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        attachScreenshot("bugun-hedef")
+    }
+
     func testStatsEmptyState() {
         app.tabBars.buttons["İstatistik"].tap()
         XCTAssertTrue(app.staticTexts["Henüz istatistik yok"].waitForExistence(timeout: 5))
@@ -414,8 +463,9 @@ final class TohumUITests: XCTestCase {
         field.tap()
         field.typeText("Yürüyüş")
         // Menü düğmesinin etiketi seçili değeri de içerir ("Sağlık verisi, Yok").
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch.tap()
+        openHealthPicker()
         app.buttons["Adım"].tap()
+        revealInForm(app.switches["healthGoalNotifications"])
         XCTAssertTrue(app.textFields["healthTarget"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.switches["healthGoalNotifications"].exists)
         attachScreenshot("saglik-formu")
@@ -686,6 +736,26 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))
     }
 
+    /// Seçimden sonra beliren alanlar ekranın altında kalırsa formu yukarı kaydırır.
+    private func revealInForm(_ element: XCUIElement) {
+        for _ in 0..<3 where !element.waitForExistence(timeout: 2) {
+            app.swipeUp()
+        }
+    }
+
+    /// Formdaki "Sağlık verisi" menüsünü açar. Hedef bölümü eklendikten sonra menü
+    /// ekranın altında kalabiliyor; görünene kadar kaydırılır.
+    private func openHealthPicker() {
+        // Menü düğmesinin etiketi seçili değeri de içerir ("Sağlık verisi, Yok").
+        // Klavye açıksa formun alt kısmını örter; satır sonu onu kapatır.
+        if app.keyboards.firstMatch.exists { app.typeText("\n") }
+        let picker = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch
+        for _ in 0..<4 where !(picker.exists && picker.isHittable) {
+            app.swipeUp()
+        }
+        picker.tap()
+    }
+
     /// Sağlık verisine bağlı bir alışkanlık ekler. `expecting`: seçimden sonra formda görünmesi gereken alanın kimliği.
     func testWorkoutHabitFormAndSession() {
         app.terminate()
@@ -700,7 +770,7 @@ final class TohumUITests: XCTestCase {
         // Satır sonu klavyeyi kapatır; yoksa formun alt kısmı klavyenin altında kalıyor.
         field.typeText("Sabah yuruyusu\n")
         XCTAssertFalse(app.buttons["workoutTypePicker"].exists)
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch.tap()
+        openHealthPicker()
         app.buttons["Antrenman"].tap()
         let typePicker = app.buttons["workoutTypePicker"]
         XCTAssertTrue(typePicker.waitForExistence(timeout: 5))
@@ -751,8 +821,9 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText(name)
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch.tap()
+        openHealthPicker()
         app.buttons[metric].tap()
+        revealInForm(app.descendants(matching: .any)[identifier])
         XCTAssertTrue(app.descendants(matching: .any)[identifier].waitForExistence(timeout: 5))
         app.buttons["Ekle"].tap()
         XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))

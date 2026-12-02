@@ -7,6 +7,9 @@ struct TodayView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder)
     private var habits: [Habit]
+    @Query(filter: #Predicate<Habit> { $0.isArchived })
+    private var archivedHabits: [Habit]
+    @State private var showingOrganize = false
     /// Bir Odak modu filtre uyguluyorsa yalnızca seçilen alışkanlıklar.
     private var visibleHabits: [Habit] {
         FocusFilterStore.visible(habits, ids: FocusFilterStore.habitIDs) { $0.id }
@@ -33,11 +36,16 @@ struct TodayView: View {
         NavigationStack {
             Group {
                 if habits.isEmpty {
-                    ContentUnavailableView(
-                        "Henüz alışkanlık yok",
-                        systemImage: "leaf",
-                        description: Text("İlk alışkanlığını eklemek için + düğmesine dokun.")
-                    )
+                    ContentUnavailableView {
+                        Label("Henüz alışkanlık yok", systemImage: "leaf")
+                    } description: {
+                        Text("İlk alışkanlığını eklemek için + düğmesine dokun.")
+                    } actions: {
+                        if !archivedHabits.isEmpty {
+                            Button("Arşivi aç (\(archivedHabits.count))") { showingOrganize = true }
+                                .accessibilityIdentifier("openArchive")
+                        }
+                    }
                 } else {
                     List {
                         if visibleHabits.count < habits.count {
@@ -89,6 +97,19 @@ struct TodayView: View {
                                 }
                             }
                         }
+                        Section {
+                            Button {
+                                showingOrganize = true
+                            } label: {
+                                Label {
+                                    archivedHabits.isEmpty ? Text("Sırala ve arşivle") : Text("Sırala ve arşiv (\(archivedHabits.count))")
+                                } icon: {
+                                    Image(systemName: "arrow.up.arrow.down")
+                                }
+                                .font(.subheadline)
+                            }
+                            .accessibilityIdentifier("organize")
+                        }
                     }
                     .id(refreshToken)
                 }
@@ -118,6 +139,9 @@ struct TodayView: View {
                         Button("Sağlık ayarları", systemImage: "heart.text.square") { showingHealthSettings = true }
                     }
                 }
+            }
+            .sheet(isPresented: $showingOrganize) {
+                OrganizeView()
             }
             .sheet(isPresented: $showingNotificationSettings) {
                 NotificationSettingsView()
@@ -283,6 +307,11 @@ struct TodayView: View {
                     skipButton(for: habit)
                 }
                 Button("Düzenle", systemImage: "pencil") { editing = habit }
+                Button("Arşivle", systemImage: "archivebox") {
+                    ReminderScheduler.cancel(habitID: habit.id)
+                    HabitActions.setArchived(habit, true, in: context)
+                    WidgetCenter.shared.reloadAllTimelines()
+                }
             }
     }
 

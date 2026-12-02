@@ -77,7 +77,16 @@ private struct HabitStatsCard: View {
             Label {
                 Text(verbatim: habit.name).font(.headline)
             } icon: {
-                Image(systemName: habit.icon).foregroundStyle(.green)
+                Image(systemName: habit.icon).foregroundStyle(habit.color)
+            }
+            if habit.badgeCount > 0 {
+                Label {
+                    Text("\(habit.badgeCount) hedef tamamlandı")
+                } icon: {
+                    Image(systemName: "rosette").foregroundStyle(.orange)
+                }
+                .font(.caption)
+                .accessibilityIdentifier("badges")
             }
 
             HStack {
