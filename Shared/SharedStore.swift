@@ -67,12 +67,25 @@ enum SharedStore {
         case .local:
             break
         }
-        do {
-            return try diskContainer(cloudKitDatabase: .none)
-        } catch {
-            fatalError("Veritabanı açılamadı: \(error)")
+        // Güncellemeden sonraki ilk açılışta uygulama ve widget aynı anda şema geçişi
+        // yapmaya kalkarsa biri "depo sürümü uyuşmuyor" hatası alabilir. Öteki süreç geçişi
+        // bitirince depo açılır; bu yüzden hemen çökmek yerine kısa aralıklarla yeniden denenir.
+        // Depo dosyasına burada dokunulmaz: silinmez, taşınmaz, üzerine yazılmaz.
+        var lastError: Error?
+        for attempt in 0..<openAttempts {
+            if attempt > 0 { Thread.sleep(forTimeInterval: retryDelay) }
+            do {
+                return try diskContainer(cloudKitDatabase: .none)
+            } catch {
+                lastError = error
+            }
         }
+        fatalError("Veritabanı açılamadı: \(String(describing: lastError))")
     }()
+
+    /// Depo açılamazsa toplam kaç kez denenir ve denemeler arasında ne kadar beklenir.
+    private static let openAttempts = 4
+    private static let retryDelay: TimeInterval = 0.5
 
     private static func diskContainer(cloudKitDatabase: ModelConfiguration.CloudKitDatabase) throws -> ModelContainer {
         let configuration = ModelConfiguration(schema: schema, url: storeURL, cloudKitDatabase: cloudKitDatabase)
