@@ -10,6 +10,9 @@ struct TohumApp: App {
         _ = SharedStore.container
         NotificationActions.shared.register()
         QuickLog.installWidgetBridge()
+        #if DEBUG
+        DemoData.loadIfRequested(into: SharedStore.container.mainContext)
+        #endif
         Task { @MainActor in
             CloudSyncMonitor.shared.start()
             // Uygulama Sağlık verisi için arka planda uyandırıldığında da buradan geçer.

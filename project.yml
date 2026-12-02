@@ -39,6 +39,8 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Yalnızca Apple'ın kendi şifrelemesi (HTTPS, CloudKit) kullanılıyor; ihracat beyanı gerekmez.
+        ITSAppUsesNonExemptEncryption: false
         # iCloud'dan gelen değişiklikler uygulama arkadayken de alınabilsin.
         UIBackgroundModes: [remote-notification]
         # Odak oturumu kilit ekranında ve Dynamic Island'da görünebilsin.

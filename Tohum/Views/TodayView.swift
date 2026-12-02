@@ -142,6 +142,7 @@ struct TodayView: View {
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Su ve kafein", systemImage: "drop") { showingQuickLog = true }
+                        .accessibilityIdentifier("openQuickLog")
                 }
                 if HealthWriter.showsSettings {
                     ToolbarItem(placement: .topBarLeading) {

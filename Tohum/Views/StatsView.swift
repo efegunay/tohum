@@ -6,6 +6,8 @@ struct StatsView: View {
     private var habits: [Habit]
     @State private var showingYear = false
     @State private var showingData = false
+    @AppStorage(HealthInsights.defaultsKey) private var insightsEnabled = false
+    @State private var healthHistory: [HealthMetric: [Date: Double]] = [:]
 
     var body: some View {
         NavigationStack {
@@ -21,7 +23,7 @@ struct StatsView: View {
                         Section {
                             SummaryRow(habits: habits)
                         }
-                        WeeklyInsightsSections(habits: habits)
+                        WeeklyInsightsSections(habits: habits, history: healthHistory)
                         ForEach(habits) { habit in
                             Section {
                                 HabitStatsCard(habit: habit, stats: HabitStats(habit: habit))
@@ -30,6 +32,12 @@ struct StatsView: View {
                     }
                     .readableWidth()
                 }
+            }
+            .task(id: insightsEnabled) {
+                guard insightsEnabled else { return }
+                let loaded = await WeeklyInsightsSections.loadHistory()
+                // Aynı veri yeniden gelince listeyi boşuna yeniden çizme.
+                if loaded != healthHistory { healthHistory = loaded }
             }
             .navigationTitle("İstatistik")
             .toolbar {
@@ -71,8 +79,6 @@ private struct HabitStatsCard: View {
     let stats: HabitStats
     @Environment(\.modelContext) private var context
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
-
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label {
@@ -98,11 +104,16 @@ private struct HabitStatsCard: View {
                 StatTile(value: Text(stats.completionRate, format: .percent.precision(.fractionLength(0))), label: Text("Son 30 gün"))
             }
 
-            LazyVGrid(columns: columns, spacing: 4) {
-                ForEach(Array(stats.recentDays.enumerated()), id: \.offset) { _, done in
-                    RoundedRectangle(cornerRadius: 3)
-                        .fill(done ? Color.green : Color.secondary.opacity(0.15))
-                        .aspectRatio(1, contentMode: .fit)
+            // Liste satırında tembel ızgara geç boyutlanıp kaydırma yerini oynatıyordu; düz ızgara.
+            Grid(horizontalSpacing: 4, verticalSpacing: 4) {
+                ForEach(Array(stride(from: 0, to: stats.recentDays.count, by: 7)), id: \.self) { start in
+                    GridRow {
+                        ForEach(start..<min(start + 7, stats.recentDays.count), id: \.self) { index in
+                            RoundedRectangle(cornerRadius: 3)
+                                .fill(stats.recentDays[index] ? Color.green : Color.secondary.opacity(0.15))
+                                .aspectRatio(1, contentMode: .fit)
+                        }
+                    }
                 }
             }
             // iPad'de kareler dev olmasın; iPhone'da satır zaten bu genişlikte.

@@ -4,9 +4,11 @@ import SwiftData
 /// İstatistik ekranının üstündeki "Bu hafta" kartı ve Sağlık içgörüleri.
 struct WeeklyInsightsSections: View {
     let habits: [Habit]
+    /// Sağlık geçmişi üst ekranda bir kez yüklenir. Burada yüklenince bölüm listede her
+    /// göründüğünde yeniden yükleniyor, liste kayarken boyu değişip yukarı atıyordu.
+    let history: [HealthMetric: [Date: Double]]
     @Query private var sessions: [FocusSession]
     @AppStorage(HealthInsights.defaultsKey) private var insightsEnabled = false
-    @State private var history: [HealthMetric: [Date: Double]] = [:]
 
     private var habitDays: [InsightMath.HabitDays] {
         habits.map { InsightMath.HabitDays(createdAt: $0.createdAt, completedDays: $0.completedDays) }
@@ -67,16 +69,15 @@ struct WeeklyInsightsSections: View {
             } footer: {
                 Text("Son 30 günün verisinden telefonunda hesaplanır. Bunlar birer ilişkidir, kesin neden değildir.")
             }
-            .task { await load() }
         }
     }
 
-    private func load() async {
+    static func loadHistory() async -> [HealthMetric: [Date: Double]] {
         var loaded: [HealthMetric: [Date: Double]] = [:]
         for metric in HealthInsights.metrics {
             loaded[metric] = await HealthInsights.reader.dailyValues(for: metric, days: HealthInsights.windowDays, now: Date())
         }
-        history = loaded
+        return loaded
     }
 }
 

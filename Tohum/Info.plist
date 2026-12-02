@@ -18,6 +18,14 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CKSharingSupported</key>
+	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Tohum, sen açarsan günlüğünü Face ID ile kilitler.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek ve antrenman sırasında nabzını göstermek için bu verileri okur. Veriler telefonundan çıkmaz.</string>
 	<key>NSHealthUpdateUsageDescription</key>
@@ -26,19 +34,13 @@
 	<string>Tohum, günlüğüne ses notu eklemek ya da konuşarak yazmak istediğinde mikrofonu kullanır. Kayıt telefonunda ve kendi iCloud hesabında kalır.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Tohum, sen istediğinde konuşmanı ve ses notlarını günlük yazısına çevirmek için konuşma tanımayı kullanır. Mümkün olan dillerde tanıma telefonda yapılır.</string>
-	<key>NSFaceIDUsageDescription</key>
-	<string>Tohum, sen açarsan günlüğünü Face ID ile kilitler.</string>
-	<key>UIFileSharingEnabled</key>
-	<true/>
-	<key>LSSupportsOpeningDocumentsInPlace</key>
-	<true/>
-	<key>CKSharingSupported</key>
-	<true/>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
 </dict>
 </plist>

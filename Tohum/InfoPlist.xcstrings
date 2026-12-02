@@ -1,0 +1,125 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum"
+          }
+        }
+      }
+    },
+    "CFBundleName": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum"
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum reads Health data such as steps, exercise, sleep and workouts to check off the habits you choose automatically and to show your heart rate during a workout. The data does not leave your phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek ve antrenman sırasında nabzını göstermek için bu verileri okur. Veriler telefonundan çıkmaz."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum uses speech recognition, when you ask it to, to turn your speech and voice notes into journal text. Where the language allows, recognition happens on your phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum, sen istediğinde konuşmanı ve ses notlarını günlük yazısına çevirmek için konuşma tanımayı kullanır. Mümkün olan dillerde tanıma telefonda yapılır."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you turn it on, Tohum locks your journal with Face ID."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum, sen açarsan günlüğünü Face ID ile kilitler."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum uses the microphone when you want to add a voice note to your journal or dictate. Recordings stay on your phone and in your own iCloud account."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum, günlüğüne ses notu eklemek ya da konuşarak yazmak istediğinde mikrofonu kullanır. Kayıt telefonunda ve kendi iCloud hesabında kalır."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you turn it on, Tohum writes finished focus sessions as mindful minutes, your journal mood as a State of Mind entry, the water and caffeine you log as nutrition, and workouts you start in the app as workouts to Health."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum, sen açarsan biten odak oturumlarını farkındalık dakikası ve günlükteki ruh halini Ruh Hali kaydı olarak, hızlı eklediğin su ve kafeini beslenme kaydı olarak, uygulamadan başlattığın antrenmanları da antrenman olarak Sağlık'a yazar."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

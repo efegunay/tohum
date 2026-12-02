@@ -76,6 +76,7 @@ struct JournalView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Ruh hali takvimi", systemImage: "calendar") { showingMoodCalendar = true }
+                        .accessibilityIdentifier("openMoodCalendar")
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
