@@ -53,6 +53,32 @@ final class HealthExtrasTests: XCTestCase {
         XCTAssertEqual(undone.entries.count, before)
     }
 
+    @MainActor
+    func testWaterIntentWithoutAppBridgeAddsToCounter() async throws {
+        // Widget uygulamaya ulaşamazsa ekleme yalnızca sayaca yazılır.
+        let saved = IntakeBridge.addWater
+        IntakeBridge.addWater = nil
+        defer { IntakeBridge.addWater = saved }
+        let before = IntakeStore.today().total(.water)
+        _ = try await AddWaterIntent(milliliters: 500).perform()
+        XCTAssertEqual(IntakeStore.today().total(.water), before + 500)
+        // Saçma miktarlar yok sayılır.
+        _ = try await AddWaterIntent(milliliters: 0).perform()
+        _ = try await AddWaterIntent(milliliters: 99_999).perform()
+        XCTAssertEqual(IntakeStore.today().total(.water), before + 500)
+        _ = await QuickLog.undoLast()
+    }
+
+    @MainActor
+    func testWaterIntentUsesAppBridge() async throws {
+        let saved = IntakeBridge.addWater
+        defer { IntakeBridge.addWater = saved }
+        var received: [Double] = []
+        IntakeBridge.addWater = { received.append($0) }
+        _ = try await AddWaterIntent(milliliters: 200).perform()
+        XCTAssertEqual(received, [200])
+    }
+
     // MARK: Aylık ruh hali grafiği
 
     func testMoodScoresAreOrdered() {

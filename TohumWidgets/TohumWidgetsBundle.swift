@@ -7,6 +7,7 @@ struct TohumWidgetsBundle: WidgetBundle {
         TodayWidget()
         SingleHabitWidget()
         WeekWidget()
+        WaterWidget()
         FocusLiveActivity()
         HabitControl()
     }

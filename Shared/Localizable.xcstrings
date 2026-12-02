@@ -5115,6 +5115,56 @@
           }
         }
       }
+    },
+    "Bugün ne kadar su içtiğini gör, dokunarak ekle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how much water you drank today and tap to add."
+          }
+        }
+      }
+    },
+    "Su ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add water"
+          }
+        }
+      }
+    },
+    "Bugünkü suya ekler.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds to today's water."
+          }
+        }
+      }
+    },
+    "Mililitre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milliliters"
+          }
+        }
+      }
+    },
+    "%lld ml su ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add %lld ml of water"
+          }
+        }
+      }
     }
   }
 }
