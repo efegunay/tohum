@@ -4589,6 +4589,16 @@
           }
         }
       }
+    },
+    "Klavyeyi kapat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide keyboard"
+          }
+        }
+      }
     }
   }
 }

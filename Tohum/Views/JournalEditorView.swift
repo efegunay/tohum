@@ -114,6 +114,7 @@ struct JournalEditorView: View {
                     }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(Text(date, format: .dateTime.day().month(.wide)))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

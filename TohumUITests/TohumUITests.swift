@@ -83,6 +83,23 @@ final class TohumUITests: XCTestCase {
         attachScreenshot("hatirlatici-formu")
     }
 
+    func testNumberKeyboardCanBeDismissed() {
+        app.buttons["Alışkanlık ekle"].tap()
+        let name = app.textFields["Alışkanlığın adı"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap()
+        name.typeText("Su")
+        app.segmentedControls["kindPicker"].buttons["Say"].tap()
+        let target = app.textFields["countTarget"]
+        XCTAssertTrue(target.waitForExistence(timeout: 5))
+        target.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.buttons["dismissKeyboard"].tap()
+        let gone = NSPredicate(format: "exists == false")
+        expectation(for: gone, evaluatedWith: app.keyboards.firstMatch)
+        waitForExpectations(timeout: 5)
+    }
+
     func testDeleteReturnsToEmptyState() {
         addHabit("Su ic")
 

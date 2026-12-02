@@ -382,6 +382,7 @@ struct HabitFormView: View {
                     .onChange(of: metricRaw) { _, _ in targetText = "" }
                 }
             }
+            .keyboardDismissable()
             .navigationTitle(habit == nil ? Text("Yeni alışkanlık") : Text("Alışkanlığı düzenle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

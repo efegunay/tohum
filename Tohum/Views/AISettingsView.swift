@@ -51,6 +51,7 @@ struct AISettingsView: View {
                     cloudSections(for: provider)
                 }
             }
+            .keyboardDismissable()
             .navigationTitle("AI ayarları")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

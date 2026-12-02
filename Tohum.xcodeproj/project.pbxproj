@@ -27,6 +27,7 @@
 		24914493A7C6077210B2E33C /* FocusBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA55F7D61B9DDC80388B923F /* FocusBridge.swift */; };
 		267280A3582072EF9459E233 /* WorkoutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527390A02B5B131353CB32B3 /* WorkoutRecorder.swift */; };
 		269D1F1534C1B56BE2B13DE4 /* AISettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BE8169D4BD23BA5D96DD75 /* AISettings.swift */; };
+		281517EA29EF2525E2FC7D71 /* KeyboardDismiss.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9BDF6633106F1F5E84B1AE5 /* KeyboardDismiss.swift */; };
 		2A8039043A3A295DCB899271 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 947E05BD1014475910FA3AE7 /* Assets.xcassets */; };
 		2DF278EBF43A97EA7CAE37AD /* MoodTrends.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34E3BB063BA4548F21BEE79 /* MoodTrends.swift */; };
 		359FC3F34B4225DF19E8ACEB /* FocusTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9690874F1990850996783B /* FocusTimerState.swift */; };
@@ -266,6 +267,7 @@
 		B46678A0BC80303DB1FF1598 /* Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Journal.swift; sourceTree = "<group>"; };
 		B7F414FF7431FA10FD283CE1 /* WorkoutFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutFilter.swift; sourceTree = "<group>"; };
 		B8F813D0E2915B0AFC2FCAF6 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
+		B9BDF6633106F1F5E84B1AE5 /* KeyboardDismiss.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDismiss.swift; sourceTree = "<group>"; };
 		BD7EA3712E14EE8579BB6323 /* HealthHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHistory.swift; sourceTree = "<group>"; };
 		C056C6E4BB18C999E19C9397 /* FocusActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusActivityAttributes.swift; sourceTree = "<group>"; };
 		C27A7D507D44BD1839E11250 /* Insights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Insights.swift; sourceTree = "<group>"; };
@@ -378,6 +380,7 @@
 				F44330BB7298CA8B1BED8349 /* IntroView.swift */,
 				73A697F977FEC2E967D101C6 /* JournalEditorView.swift */,
 				C50CC83A04B9766EF1390CBE /* JournalView.swift */,
+				B9BDF6633106F1F5E84B1AE5 /* KeyboardDismiss.swift */,
 				F45C34E6E88F740334D6211D /* MoodCalendarView.swift */,
 				E8726506A86DA806BB1E1B80 /* MoodTrendsView.swift */,
 				E3B5DE02AD1EEABE54630A5B /* NotificationSettingsView.swift */,
@@ -789,6 +792,7 @@
 				6D08A26CE61DC0DDFB66E9AA /* JournalExtras.swift in Sources */,
 				CAAE59F5E21539AA486451B4 /* JournalMedia.swift in Sources */,
 				CE0274BBB3F1140A5C6EFD2B /* JournalView.swift in Sources */,
+				281517EA29EF2525E2FC7D71 /* KeyboardDismiss.swift in Sources */,
 				E0311C79252E2E6D34FCE052 /* KeychainStore.swift in Sources */,
 				F5CC352F105272894E3990D7 /* LegacyStoreMigration.swift in Sources */,
 				F72F56C9560193327DE26B18 /* LiveActivityManager.swift in Sources */,
