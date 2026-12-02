@@ -132,3 +132,11 @@ TEST_RUNNER_SHOTS_DIR=/klasör TEST_RUNNER_SHOTS_LANG=tr xcodebuild test -scheme
 ```
 
 iPhone 6.9" için iPhone 17 Pro Max (1320x2868), iPad 13" için iPad Pro 13-inch (2064x2752) kullanılır. Dil için `SHOTS_LANG=en`. Saat 9:41 için önce `xcrun simctl status_bar <id> override --time 9:41 --batteryLevel 100`.
+
+## Mağaza görselleri
+
+`Design/store-images/make.py`, yukarıdaki ekran görüntülerini başlıklı mağaza görsellerine çevirir (Google Chrome ile). Görüntüler `<klasör>/shots/{iphone,ipad}/{tr,en}/` altında olmalı; çıktı `<klasör>/market/out/` klasörüne yazılır:
+
+```bash
+python3 Design/store-images/make.py <klasör>
+```
