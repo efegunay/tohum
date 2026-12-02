@@ -117,6 +117,18 @@ Tohum collects no data. No analytics, ads or tracking. The source code is open.
 - **Yaş sınırı:** 4+
 - **Uygulama gizliliği (App Privacy):** "Veri toplanmıyor" (Data Not Collected). Veriler yalnızca cihazda ve kullanıcının kendi iCloud özel alanında. AI isteği kullanıcının kendi anahtarıyla doğrudan sağlayıcıya gider; geliştirici bu veriyi almaz.
 - **Şifreleme:** ITSAppUsesNonExemptEncryption = NO (Info.plist'te var).
-- **Gizlilik politikası adresi:** docs/privacy.md'nin yayımlandığı herkese açık sayfa (henüz yok).
-- **Destek adresi:** GitHub Issues sayfası ya da bir e-posta (henüz yok).
+- **Gizlilik politikası adresi:** https://efegunay.github.io/tohum-site/privacy.html (kaynağı: github.com/efegunay/tohum-site; bu dosyayla aynı tutulmalı)
+- **Destek URL'si:** https://efegunay.github.io/tohum-site/ (destek e-postası tohumsupport@gmail.com sayfada yazıyor)
 - **İnceleme notu:** Hesap gerekmez. Sağlık özellikleri isteğe bağlıdır. AI özelliği varsayılan kapalıdır; bulut sağlayıcılar kullanıcının kendi API anahtarını ister, cihaz üstü seçenek anahtarsız çalışır.
+
+## Ekran görüntüleri
+
+`StoreScreenshotTests` örnek veriyle (`-uiTesting -demoData`) beş ekranı çeker: Bugün, Günlük, İstatistik, Su ve kafein, Ruh hali takvimi.
+
+```bash
+TEST_RUNNER_SHOTS_DIR=/klasör TEST_RUNNER_SHOTS_LANG=tr xcodebuild test -scheme Tohum \
+  -only-testing:TohumUITests/StoreScreenshotTests \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro Max"
+```
+
+iPhone 6.9" için iPhone 17 Pro Max (1320x2868), iPad 13" için iPad Pro 13-inch (2064x2752) kullanılır. Dil için `SHOTS_LANG=en`. Saat 9:41 için önce `xcrun simctl status_bar <id> override --time 9:41 --batteryLevel 100`.

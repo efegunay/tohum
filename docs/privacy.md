@@ -55,7 +55,7 @@ Bu politika değişirse güncel hali bu sayfada yayımlanır ve yukarıdaki tari
 
 ## İletişim
 
-Sorularını uygulamanın GitHub sayfasındaki "Issues" bölümünden iletebilirsin.
+Soruların ve önerilerin için: tohumsupport@gmail.com
 
 ---
 
@@ -116,4 +116,4 @@ If this policy changes, the updated version will be published on this page and t
 
 ## Contact
 
-You can send questions through the "Issues" section of the app's GitHub page.
+For questions and feedback: tohumsupport@gmail.com

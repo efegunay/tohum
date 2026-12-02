@@ -43,6 +43,11 @@ final class StoreScreenshotTests: XCTestCase {
         save("2-gunluk")
 
         app.buttons["openMoodCalendar"].tap()
+        // Ayın ilk günlerinde takvim boş görünmesin: dolu olan önceki aya geç.
+        if Calendar.current.component(.day, from: Date()) < 15 {
+            let previous = app.buttons.matching(NSPredicate(format: "label IN %@", ["Önceki ay", "Previous month"])).firstMatch
+            if previous.waitForExistence(timeout: 3) { previous.tap() }
+        }
         sleep(2)
         save("5-ruh-hali")
     }

@@ -63,11 +63,19 @@ enum DemoData {
             habit.dayPart = spec.dayPart
             habit.sortOrder = order
             habit.createdAt = calendar.date(byAdding: .day, value: -60, to: today) ?? today
-            if order == 0 {
-                habit.reminderHour = 21
-                habit.reminderMinute = 30
-            }
             context.insert(habit)
+            // Kitap ve İspanyolca için son günlerde odak oturumları.
+            if order == 0 || order == 5 {
+                for offset in 0..<6 {
+                    guard let start = calendar.date(byAdding: .minute, value: -(offset * 1440 + 180), to: now) else { continue }
+                    let minutes = [25, 40, 30, 45, 25, 35][offset]
+                    let session = FocusSession(habitID: habit.id, startedAt: start, plannedMinutes: minutes)
+                    session.actualMinutes = minutes
+                    session.endedAt = start.addingTimeInterval(Double(minutes) * 60)
+                    session.completed = true
+                    context.insert(session)
+                }
+            }
             guard spec.kind != .quit else { continue }
             for offset in 1...34 {
                 guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { continue }
