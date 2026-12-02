@@ -14,14 +14,20 @@ private struct ReadableWidth: ViewModifier {
     @State private var width: CGFloat = 0
 
     func body(content: Content) -> some View {
-        content
-            .contentMargins(.horizontal, inset, for: .scrollContent)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        Group {
+            // Dar ekranda kenar boşluğuna hiç dokunulmaz: 0 vermek bile listenin
+            // yuvarlak köşeli kart görünümünü bozup kenardan kenara yayıyor.
+            if let inset {
+                content.contentMargins(.horizontal, inset, for: .scrollContent)
+            } else {
+                content
+            }
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 
-    /// Dar ekranda 0: sistemin kendi kenar boşluğuna yalnızca fazladan boşluk eklenir.
-    private var inset: CGFloat {
-        guard sizeClass == .regular, width > maxWidth else { return 0 }
+    private var inset: CGFloat? {
+        guard sizeClass == .regular, width > maxWidth else { return nil }
         return (width - maxWidth) / 2
     }
 }
