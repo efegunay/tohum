@@ -44,7 +44,7 @@ struct FocusLiveActivity: Widget {
                             .labelsHidden()
                             .tint(phaseAccent(context.state.phase))
                         }
-                        Text(phaseStatus(context.state.phase))
+                        Text(statusText(context))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -83,7 +83,7 @@ private struct LockScreenView: View {
                     Text(verbatim: context.attributes.habitName)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
-                    Text(phaseStatus(context.state.phase))
+                    Text(statusText(context))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -196,6 +196,16 @@ private func phaseIcon(_ phase: FocusPhase) -> String {
     case .onBreak: return "leaf.fill"
     case .overrun: return "flame.fill"
     }
+}
+
+/// Geri sayım bitiş anında eskimiş sayılır (uygulama uyurken güncelleyemez);
+/// o zaman "Süre doldu" yazar, uygulama açılınca kendi durumunu yeniden gönderir.
+private func statusText(_ context: ActivityViewContext<FocusActivityAttributes>) -> LocalizedStringKey {
+    let state = context.state
+    if state.pausedAt == nil, state.countsDown, context.isStale || state.timerEnd <= Date() {
+        return "Süre doldu"
+    }
+    return phaseStatus(state.phase)
 }
 
 private func phaseStatus(_ phase: FocusPhase) -> LocalizedStringKey {

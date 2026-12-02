@@ -16,7 +16,9 @@ struct ToggleFocusIntent: LiveActivityIntent {
         if let finishedBreak {
             FocusBridge.appendPendingBreakSeconds(finishedBreak)
         }
-        await activity.update(ActivityContent(state: newState, staleDate: nil))
+        // Kilit ekranından duraklatınca bitiş bildirimi silinir, sürdürünce yeni bitişe kurulur.
+        FocusEndNotifier.sync(newState, habitName: activity.attributes.habitName)
+        await activity.update(ActivityContent(state: newState, staleDate: FocusEndNotifier.fireDate(for: newState)))
         return .result()
     }
 }

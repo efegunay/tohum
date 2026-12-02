@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import SwiftData
 import WidgetKit
 
@@ -129,7 +130,13 @@ struct FocusSessionView: View {
         self.restoring = nil
         switch mode {
         case .timer(let minutes):
-            _timerState = State(initialValue: .countdown(minutes: minutes))
+            var timer = FocusTimerState.countdown(minutes: minutes)
+            #if DEBUG
+            // Elle deneme için: `-focusTestSeconds 20` ile geri sayım birkaç saniyeye iner.
+            let seconds = UserDefaults.standard.integer(forKey: "focusTestSeconds")
+            if seconds > 0 { timer.totalSeconds = seconds; timer.secondsRemaining = seconds }
+            #endif
+            _timerState = State(initialValue: timer)
         case .stopwatch:
             _timerState = State(initialValue: .stopwatch)
         }
@@ -382,6 +389,7 @@ struct FocusSessionView: View {
         }
         startedAt = Date()
         FocusBridge.clear()
+        if !timerState.isStopwatch { requestNotificationPermissionIfNeeded() }
         startTicker()
         LiveActivityManager.shared.start(habitName: habit.name, habitIcon: habit.icon, state: liveState(.running))
         persist()
@@ -391,7 +399,7 @@ struct FocusSessionView: View {
     /// eşitlenir (uygulama kapalıyken de saymıştır); yoksa son kayıttan, duraklatılmış açılır.
     private func restore(_ snapshot: FocusSnapshot) {
         let now = Date()
-        let live = LiveActivityManager.shared.adoptExisting()
+        let live = LiveActivityManager.shared.adoptExisting(habitName: habit.name)
         startedAt = snapshot.startedAt
         note = snapshot.note
         workedAtLastBreak = snapshot.workedAtLastBreak
@@ -430,6 +438,20 @@ struct FocusSessionView: View {
             note: note,
             savedAt: Date()
         ))
+    }
+
+    /// Süre dolunca kilit ekranında haber verebilmek için bildirim izni gerekir.
+    /// Yalnızca hiç sorulmadıysa sorulur; izin gelince bitiş bildirimi kurulur.
+    private func requestNotificationPermissionIfNeeded() {
+        guard !ProcessInfo.processInfo.arguments.contains("-uiTesting") else { return }
+        Task {
+            let center = UNUserNotificationCenter.current()
+            guard await center.notificationSettings().authorizationStatus == .notDetermined else { return }
+            let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+            if granted, isRunning, !isOnBreak {
+                LiveActivityManager.shared.update(liveState(timerState.isOverrun ? .overrun : .running))
+            }
+        }
     }
 
     private func tearDown() {

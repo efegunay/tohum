@@ -8,6 +8,13 @@ final class LiveActivityManager {
     private init() {}
 
     private var activityID: String?
+    private var habitName: String?
+
+    /// Çalışan geri sayımda görünüm bitiş anında "eskimiş" sayılır; kilit ekranı
+    /// 00:00'da donmuş sayaç yerine "Süre doldu" gösterir.
+    static func staleDate(for state: FocusActivityAttributes.ContentState) -> Date? {
+        FocusEndNotifier.fireDate(for: state)
+    }
 
     /// Ekran testlerinde kilit ekranı görünümü açılmaz; testler arasında artık bırakmasın.
     private var isEnabled: Bool {
@@ -21,12 +28,14 @@ final class LiveActivityManager {
     }
 
     func start(habitName: String, habitIcon: String, state: FocusActivityAttributes.ContentState) {
+        self.habitName = habitName
+        FocusEndNotifier.sync(state, habitName: habitName)
         guard isEnabled else { return }
         endAll()
         do {
             let activity = try Activity.request(
                 attributes: FocusActivityAttributes(habitName: habitName, habitIcon: habitIcon),
-                content: .init(state: state, staleDate: nil)
+                content: .init(state: state, staleDate: Self.staleDate(for: state))
             )
             activityID = activity.id
         } catch {
@@ -35,23 +44,27 @@ final class LiveActivityManager {
     }
 
     /// Uygulama kapanıp açıldıktan sonra kilit ekranında kalmış görünümü sahiplenir.
-    func adoptExisting() -> FocusActivityAttributes.ContentState? {
+    func adoptExisting(habitName: String) -> FocusActivityAttributes.ContentState? {
+        self.habitName = habitName
         guard isEnabled, let live = Activity<FocusActivityAttributes>.activities.first else { return nil }
         activityID = live.id
         return live.content.state
     }
 
     func update(_ state: FocusActivityAttributes.ContentState) {
+        FocusEndNotifier.sync(state, habitName: habitName)
         guard let id = activityID else { return }
         Task {
             for live in Activity<FocusActivityAttributes>.activities where live.id == id {
-                await live.update(.init(state: state, staleDate: nil))
+                await live.update(.init(state: state, staleDate: Self.staleDate(for: state)))
             }
         }
     }
 
     func end() {
+        FocusEndNotifier.cancel()
         activityID = nil
+        habitName = nil
         endAll()
     }
 

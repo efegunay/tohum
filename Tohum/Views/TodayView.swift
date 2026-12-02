@@ -287,6 +287,26 @@ struct TodayView: View {
         HabitGroup.make(visibleHabits)
     }
 
+    /// Antrenman ya da egzersiz süresine bağlı alışkanlıklarda Tohum'dan antrenman başlatılabilir.
+    private func offersWorkout(_ habit: Habit) -> Bool {
+        guard WorkoutRecorder.isOffered, activeWorkout == nil,
+              let metric = HealthMetric(typeIdentifier: habit.healthKitTypeIdentifier) else { return false }
+        return [.workoutCount, .workoutMinutes, .exerciseMinutes].contains(metric)
+    }
+
+    private func startWorkoutButton(for habit: Habit) -> some View {
+        Button("Antrenmanı başlat", systemImage: "figure.walk") {
+            Task {
+                if await WorkoutRecorder.start(for: habit) {
+                    activeWorkout = WorkoutRecorder.active
+                    showingWorkout = true
+                } else {
+                    workoutDenied = true
+                }
+            }
+        }
+    }
+
     @ViewBuilder
     private func row(for habit: Habit) -> some View {
         HabitRow(habit: habit)
@@ -295,25 +315,17 @@ struct TodayView: View {
                     .tint(.blue)
                 Button("Odaklan", systemImage: "timer") { focusing = habit }
                     .tint(.green)
+                if offersWorkout(habit) {
+                    startWorkoutButton(for: habit).tint(.orange)
+                }
                 if habit.kind != .quit, !HabitActions.isDone(habit) {
                     skipButton(for: habit).tint(.indigo)
                 }
             }
             .contextMenu {
                 Button("Odaklan", systemImage: "timer") { focusing = habit }
-                if WorkoutRecorder.isOffered, activeWorkout == nil,
-                   let metric = HealthMetric(typeIdentifier: habit.healthKitTypeIdentifier),
-                   metric == .workoutCount || metric == .workoutMinutes {
-                    Button("Antrenmanı başlat", systemImage: "figure.walk") {
-                        Task {
-                            if await WorkoutRecorder.start(for: habit) {
-                                activeWorkout = WorkoutRecorder.active
-                                showingWorkout = true
-                            } else {
-                                workoutDenied = true
-                            }
-                        }
-                    }
+                if offersWorkout(habit) {
+                    startWorkoutButton(for: habit)
                 }
                 if habit.kind == .count, habit.countToday() > 0 {
                     Button("Bir azalt", systemImage: "minus.circle") {

@@ -5390,7 +5390,6 @@
       }
     },
     "Süre doldu": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -6143,6 +6142,26 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%@ için odak süren bitti. Devam etmek ya da bitirmek için dokun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your focus time for %@ is up. Tap to keep going or finish."
+          }
+        }
+      }
+    },
+    "Odak süren bitti. Devam etmek ya da bitirmek için dokun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your focus time is up. Tap to keep going or finish."
           }
         }
       }

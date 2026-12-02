@@ -29,7 +29,9 @@ final class NotificationActions: NSObject, UNUserNotificationCenterDelegate {
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound, .list]
+        // Odak ekranı açıkken süre dolunca uygulama kendisi soruyor; bildirim ikinci kez çıkmasın.
+        if notification.request.identifier == FocusEndNotifier.identifier { return [] }
+        return [.banner, .sound, .list]
     }
 
     /// Ana iş parçacığında bitmeli: sistem dönüşte ekran görüntüsünü güncelliyor ve
