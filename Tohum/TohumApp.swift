@@ -3,6 +3,8 @@ import SwiftData
 
 @main
 struct TohumApp: App {
+    @UIApplicationDelegateAdaptor(TohumAppDelegate.self) private var appDelegate
+
     init() {
         LegacyStoreMigration.runIfNeeded()
         _ = SharedStore.container

@@ -20,6 +20,7 @@ struct TodayView: View {
     @State private var focusing: Habit?
     @State private var showingNotificationSettings = false
     @State private var showingQuickLog = false
+    @State private var showingShared = false
     /// Uygulama kapanınca yarım kalan odak oturumu (varsa); kullanıcıya sorulur.
     @State private var interruptedFocus: FocusSnapshot?
     /// "Devam et" denince odak ekranına aktarılan kayıt.
@@ -132,6 +133,9 @@ struct TodayView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Alışkanlık ekle", systemImage: "plus") { showingAdd = true }
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Ortak alışkanlıklar", systemImage: "person.2") { showingShared = true }
+                }
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Bildirim ayarları", systemImage: "bell") { showingNotificationSettings = true }
                 }
@@ -146,6 +150,12 @@ struct TodayView: View {
             }
             .sheet(isPresented: $showingOrganize) {
                 OrganizeView()
+            }
+            .sheet(isPresented: $showingShared) {
+                SharedHabitsView()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .sharedHabitsInviteAccepted)) { _ in
+                showingShared = true
             }
             .sheet(isPresented: $showingQuickLog, onDismiss: { refreshToken = UUID() }) {
                 QuickLogView()

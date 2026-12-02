@@ -4049,21 +4049,9 @@
     "%lld kez": {
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld time"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld times"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld times"
           }
         }
       }
@@ -4131,21 +4119,9 @@
     "%lld hedef tamamlandı": {
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld goal reached"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld goals reached"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld goals reached"
           }
         }
       }
@@ -4946,6 +4922,176 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unlock"
+          }
+        }
+      }
+    },
+    "Ben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me"
+          }
+        }
+      }
+    },
+    "Birlikte yapmak istediğiniz bir alışkanlık ekle, sonra karşı tarafı davet et. Herkes kendi işaretini atar; ikiniz de yapınca gün birlikte tamamlanmış sayılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a habit you want to do together, then invite the other person. Everyone marks their own; when you both do it, the day counts as done together."
+          }
+        }
+      }
+    },
+    "Ortak alışkanlığın adı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name of the shared habit"
+          }
+        }
+      }
+    },
+    "Yeni ortak alışkanlık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New shared habit"
+          }
+        }
+      }
+    },
+    "Adın": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your name"
+          }
+        }
+      }
+    },
+    "Paylaşımı yönet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage sharing"
+          }
+        }
+      }
+    },
+    "Davet et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite"
+          }
+        }
+      }
+    },
+    "Paylaşım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing"
+          }
+        }
+      }
+    },
+    "Davet iCloud üzerinden gider; yalnızca davet ettiğin kişi katılabilir. Karşı taraf yalnızca ortak alışkanlıkları ve buradaki adını görür. Kişisel alışkanlıkların, günlüğün ve Sağlık verilerin paylaşılmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The invitation goes through iCloud; only the person you invite can join. They see only the shared habits and your name here. Your personal habits, journal and Health data are not shared."
+          }
+        }
+      }
+    },
+    "Ortak alışkanlıklar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared habits"
+          }
+        }
+      }
+    },
+    "Ortak alışkanlık silinsin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete shared habit?"
+          }
+        }
+      }
+    },
+    "Herkes için sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete for everyone"
+          }
+        }
+      }
+    },
+    "Alışkanlık ve bütün işaretleri, paylaştığın kişide de silinir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The habit and all its marks are also deleted for the person you share with."
+          }
+        }
+      }
+    },
+    "Bugün birlikte tamamlandı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done together today"
+          }
+        }
+      }
+    },
+    "Birlikte %lld gün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days together"
+          }
+        }
+      }
+    },
+    "7 günde %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld in 7 days"
+          }
+        }
+      }
+    },
+    "Tohum ortak alışkanlıklar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum shared habits"
           }
         }
       }

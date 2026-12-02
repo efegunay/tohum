@@ -357,6 +357,29 @@ final class TohumUITests: XCTestCase {
         app.buttons["Bitti"].tap()
     }
 
+    func testSharedHabitWithPartner() {
+        app.buttons["Ortak alışkanlıklar"].tap()
+        XCTAssertTrue(app.staticTexts["sharedEmpty"].waitForExistence(timeout: 5))
+        let field = app.textFields["sharedName"]
+        field.tap()
+        field.typeText("Aksam yuruyusu")
+        app.buttons["sharedAdd"].tap()
+
+        // Testteki sahte ortak (Ebru) bugün yapmış görünür; ben işaretleyince gün birlikte tamamlanır.
+        XCTAssertTrue(app.staticTexts["Aksam yuruyusu"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["sharedPartner"].exists)
+        XCTAssertFalse(app.staticTexts["sharedTogether"].exists)
+        app.buttons["sharedToggle"].tap()
+        XCTAssertTrue(app.staticTexts["sharedTogether"].waitForExistence(timeout: 5))
+        attachScreenshot("ortak-aliskanlik")
+        app.buttons["sharedToggle"].tap()
+        let gone = NSPredicate(format: "exists == false")
+        expectation(for: gone, evaluatedWith: app.staticTexts["sharedTogether"])
+        waitForExpectations(timeout: 5)
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
+    }
+
     func testTemplateFillsTheForm() {
         app.buttons["Alışkanlık ekle"].tap()
         XCTAssertTrue(app.staticTexts["Şablondan başla"].waitForExistence(timeout: 5))

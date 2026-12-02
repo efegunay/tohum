@@ -49,6 +49,8 @@ targets:
         # Otomatik yedekler Dosyalar uygulamasında "Tohum" klasöründe görünsün.
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
+        # iCloud paylaşım davetleri (ortak alışkanlıklar) uygulamada açılsın.
+        CKSharingSupported: true
         NSMicrophoneUsageDescription: "Tohum, günlüğüne ses notu eklemek ya da konuşarak yazmak istediğinde mikrofonu kullanır. Kayıt telefonunda ve kendi iCloud hesabında kalır."
         NSHealthUpdateUsageDescription: "Tohum, sen açarsan biten odak oturumlarını farkındalık dakikası ve günlükteki ruh halini Ruh Hali kaydı olarak, hızlı eklediğin su ve kafeini beslenme kaydı olarak, uygulamadan başlattığın antrenmanları da antrenman olarak Sağlık'a yazar."
     settings:
