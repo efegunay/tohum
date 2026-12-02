@@ -19,8 +19,9 @@ slides=[
   ("Water and caffeine, one tap.","Optionally saved to Health. Your data stays on your phone.")),
 ]
 devices={
- "iphone":dict(W=1320,H=2868,top=250,head=104,sub=46,dw=1010,radius=120,bezel=22,gap=96),
- "ipad":dict(W=2064,H=2752,top=230,head=120,sub=52,dw=1500,radius=70,bezel=26,gap=96),
+ # Cihaz her görselde aynı yerde durur: alt kenardan `bottom` kadar yukarıda, başlık uzunluğundan bağımsız.
+ "iphone":dict(W=1320,H=2868,top=170,head=104,sub=46,dw=960,radius=114,bezel=22,bottom=120,ratio=2868/1320),
+ "ipad":dict(W=2064,H=2752,top=170,head=120,sub=52,dw=1480,radius=70,bezel=26,bottom=130,ratio=2752/2064),
 }
 out=os.path.join(S,"market","out"); os.makedirs(out,exist_ok=True)  # S: ekran görüntülerinin bulunduğu klasör
 for dev,d in devices.items():
@@ -31,16 +32,19 @@ for dev,d in devices.items():
       head,sub=(tr if lang=="tr" else en)
       img=f"file://{S}/shots/{dev}/{lang}/{name}.png"
       W,H=d["W"],d["H"]
+      devH=round(d["dw"]*d["ratio"])+2*d["bezel"]
+      devTop=H-d["bottom"]-devH
+      devLeft=(W-d["dw"]-2*d["bezel"])//2
       page=f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{bg};}}
-body{{display:flex;flex-direction:column;align-items:center;padding-top:{d["top"]}px;
+body{{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:{d["top"]}px;
  font-family:-apple-system,"SF Pro Display",sans-serif;color:{fg};}}
 h1{{font-family:"New York","Iowan Old Style",Georgia,serif;font-weight:600;font-size:{d["head"]}px;
  line-height:1.08;letter-spacing:-0.01em;text-align:center;text-wrap:balance;max-width:{W-200}px;}}
 p{{margin-top:{int(d["head"]*0.38)}px;font-size:{d["sub"]}px;line-height:1.35;font-weight:400;opacity:.72;
  text-align:center;text-wrap:balance;max-width:{int(W*0.74)}px;}}
-.dev{{margin-top:{d["gap"]}px;width:{d["dw"]}px;padding:{d["bezel"]}px;background:#111;border-radius:{d["radius"]+d["bezel"]}px;
+.dev{{position:absolute;top:{devTop}px;left:{devLeft}px;width:{d["dw"]+2*d["bezel"]}px;padding:{d["bezel"]}px;background:#111;border-radius:{d["radius"]+d["bezel"]}px;
  box-shadow:0 2px 0 rgba(255,255,255,.08) inset,0 40px 80px -30px rgba(0,0,0,.35),0 12px 24px -12px rgba(0,0,0,.25);}}
 .dev img{{display:block;width:100%;border-radius:{d["radius"]}px;}}
 </style></head><body>
