@@ -80,6 +80,15 @@ struct HabitFormView: View {
     /// Sağlık verisi yalnızca işaretlenen alışkanlıklara bağlanır.
     private var metric: HealthMetric? { kind == .check ? HealthMetric(rawValue: metricRaw) : nil }
 
+    /// Alışkanlığın elle işaretlendiği olağan saat (yeterli kayıt varsa).
+    private var usualMinute: Int? {
+        guard let habit else { return nil }
+        let dates = (habit.logs ?? [])
+            .filter { $0.isCompletion && $0.sourceRaw != LogSource.healthKit.rawValue }
+            .map(\.createdAt)
+        return ReminderSuggestion.usualMinute(dates: dates)
+    }
+
     private var isWorkoutMetric: Bool { metric == .workoutCount || metric == .workoutMinutes }
 
     private static func date(fromMinute minute: Int) -> Date {
@@ -187,6 +196,19 @@ struct HabitFormView: View {
                     Toggle("Hatırlatıcı", isOn: $reminderOn)
                     if reminderOn {
                         DatePicker("Saat", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                        if let usual = usualMinute, usual != Self.minute(from: reminderTime) {
+                            Button {
+                                reminderTime = Self.date(fromMinute: usual)
+                            } label: {
+                                Label {
+                                    Text("Genelde \(ReminderSuggestion.text(minute: usual)) civarında işaretliyorsun. Bu saati kullan")
+                                } icon: {
+                                    Image(systemName: "wand.and.stars")
+                                }
+                                .font(.footnote)
+                            }
+                            .accessibilityIdentifier("reminderSuggestion")
+                        }
                     }
                 }
                 if kind != .quit {

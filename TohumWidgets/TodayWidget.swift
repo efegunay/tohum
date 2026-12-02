@@ -10,6 +10,25 @@ struct HabitSnapshot: Identifiable {
     let icon: String
     let isDone: Bool
     let streak: Int
+    /// Sayılan alışkanlıkta "3/8" gibi ilerleme; diğerlerinde nil.
+    var progress: String?
+    /// Bırakma alışkanlığı widget'tan işaretlenmez.
+    var isQuit = false
+}
+
+extension HabitSnapshot {
+    init(_ habit: Habit) {
+        let isCount = habit.kind == .count
+        self.init(
+            id: habit.id,
+            name: habit.name,
+            icon: habit.icon,
+            isDone: HabitActions.isDone(habit),
+            streak: habit.currentStreak,
+            progress: isCount ? "\(HabitCountFormat.text(habit.countToday()))/\(HabitCountFormat.text(habit.targetValue))" : nil,
+            isQuit: habit.kind == .quit
+        )
+    }
 }
 
 struct TodayEntry: TimelineEntry {
@@ -42,16 +61,17 @@ struct TodayProvider: TimelineProvider {
 
     private func load() -> TodayEntry {
         let context = ModelContext(SharedStore.container)
-        let habits = HabitActions.activeHabits(in: context).map { habit in
-            HabitSnapshot(
-                id: habit.id,
-                name: habit.name,
-                icon: habit.icon,
-                isDone: HabitActions.isDone(habit),
-                streak: habit.currentStreak
-            )
-        }
+        let habits = HabitActions.activeHabits(in: context).map(HabitSnapshot.init)
         return TodayEntry(date: Date(), habits: habits)
+    }
+}
+
+extension HabitSnapshot {
+    /// Satırdaki durum simgesi: sayılan alışkanlıkta "+", bırakmada kalkan.
+    var statusSymbol: String {
+        if isQuit { return isDone ? "shield.lefthalf.filled" : "shield.slash" }
+        if isDone { return "checkmark.circle.fill" }
+        return progress == nil ? "circle" : "plus.circle"
     }
 }
 
@@ -63,7 +83,7 @@ struct TodayWidget: Widget {
         }
         .configurationDisplayName("Bugünkü alışkanlıklar")
         .description("Alışkanlıklarını gör ve dokunarak işaretle.")
-        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
 
@@ -77,6 +97,7 @@ struct TodayWidgetView: View {
         case .accessoryRectangular: rectangular
         case .accessoryInline: Text("\(entry.doneCount)/\(entry.habits.count) alışkanlık")
         case .systemMedium: list(limit: 4, showStreak: true)
+        case .systemLarge: list(limit: 10, showStreak: true)
         default: list(limit: 3, showStreak: false)
         }
     }
@@ -102,13 +123,18 @@ struct TodayWidgetView: View {
                 ForEach(entry.habits.prefix(limit)) { habit in
                     Button(intent: ToggleHabitIntent(habitID: habit.id)) {
                         HStack(spacing: 6) {
-                            Image(systemName: habit.isDone ? "checkmark.circle.fill" : "circle")
+                            Image(systemName: habit.statusSymbol)
                                 .foregroundStyle(habit.isDone ? Color.green : Color.secondary)
                             Text(verbatim: habit.name)
                                 .font(.subheadline)
                                 .lineLimit(1)
-                                .strikethrough(habit.isDone, color: .secondary)
+                                .strikethrough(habit.isDone && !habit.isQuit, color: .secondary)
                             Spacer(minLength: 0)
+                            if let progress = habit.progress {
+                                Text(verbatim: progress)
+                                    .font(.caption.monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                            }
                             if showStreak && habit.streak > 0 {
                                 Label {
                                     Text(verbatim: "\(habit.streak)")

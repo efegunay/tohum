@@ -15,6 +15,7 @@ struct TodayView: View {
     @State private var showingAdd = false
     @State private var editing: Habit?
     @State private var focusing: Habit?
+    @State private var showingNotificationSettings = false
     /// Uygulama kapanınca yarım kalan odak oturumu (varsa); kullanıcıya sorulur.
     @State private var interruptedFocus: FocusSnapshot?
     /// "Devam et" denince odak ekranına aktarılan kayıt.
@@ -109,11 +110,17 @@ struct TodayView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Alışkanlık ekle", systemImage: "plus") { showingAdd = true }
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Bildirim ayarları", systemImage: "bell") { showingNotificationSettings = true }
+                }
                 if HealthWriter.showsSettings {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Sağlık ayarları", systemImage: "heart.text.square") { showingHealthSettings = true }
                     }
                 }
+            }
+            .sheet(isPresented: $showingNotificationSettings) {
+                NotificationSettingsView()
             }
             .sheet(isPresented: $showingHealthSettings) {
                 HealthSettingsView()

@@ -24,6 +24,9 @@ enum ReminderScheduler {
         content.title = name
         content.body = String(localized: "Bugünkü alışkanlığını işaretlemeyi unutma.")
         content.sound = .default
+        // Bildirimde "Tamamladım" ve "Bugünü atla" düğmeleri çıksın.
+        content.categoryIdentifier = NotificationActions.category
+        content.userInfo = [NotificationActions.habitIDKey: habitID.uuidString]
 
         var components = DateComponents()
         components.hour = hour

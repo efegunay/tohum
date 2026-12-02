@@ -6,10 +6,19 @@ struct TohumApp: App {
     init() {
         LegacyStoreMigration.runIfNeeded()
         _ = SharedStore.container
+        NotificationActions.shared.register()
         Task { @MainActor in
             CloudSyncMonitor.shared.start()
             // Uygulama Sağlık verisi için arka planda uyandırıldığında da buradan geçer.
             HealthBackground.shared.refresh()
+            // Önceki sürümde kurulan hatırlatıcılarda bildirim düğmeleri yok. iCloud açıkken
+            // hatırlatıcılar zaten her açılışta yeniden kurulur; kapalıyken bir kez yenilenir.
+            let migratedKey = "reminderActionsAdded"
+            if !SharedStore.isCloudEnabled, !UserDefaults.standard.bool(forKey: migratedKey) {
+                UserDefaults.standard.set(true, forKey: migratedKey)
+                let habits = (try? SharedStore.container.mainContext.fetch(FetchDescriptor<Habit>())) ?? []
+                await ReminderScheduler.syncAll(habits)
+            }
         }
     }
 

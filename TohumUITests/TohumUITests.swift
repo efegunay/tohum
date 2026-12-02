@@ -8,7 +8,8 @@ final class TohumUITests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
+        // Akşam özeti ayarı cihazda açık kalmış olsa bile testler kapalı durumdan başlar.
+        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-eveningNudge", "NO"]
         app.launch()
     }
 
@@ -247,6 +248,16 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.buttons["importBackup"].exists)
         attachScreenshot("veriler")
         app.buttons["Bitti"].tap()
+    }
+
+    func testNotificationSettingsScreen() {
+        app.buttons["Bildirim ayarları"].tap()
+        XCTAssertTrue(app.switches["eveningNudge"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.switches["eveningNudge"].value as? String, "0")
+        XCTAssertTrue(app.staticTexts["Bildirimden işaretle"].exists)
+        attachScreenshot("bildirim-ayarlari")
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
     }
 
     func testStatsEmptyState() {

@@ -3715,6 +3715,216 @@
           }
         }
       }
+    },
+    "Tek alışkanlık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single habit"
+          }
+        }
+      }
+    },
+    "Seçtiğin alışkanlığı tek dokunuşla işaretle ya da bir artır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check off the habit you choose with one tap, or add one."
+          }
+        }
+      }
+    },
+    "Widget'ta gösterilecek alışkanlık.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The habit shown in the widget."
+          }
+        }
+      }
+    },
+    "Tutuyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holding"
+          }
+        }
+      }
+    },
+    "Kaçamak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slipped"
+          }
+        }
+      }
+    },
+    "%lld günlük seri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld day streak"
+          }
+        }
+      }
+    },
+    "Haftalık ilerleme halkası ve günlere göre durum.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly progress ring and a day-by-day strip."
+          }
+        }
+      }
+    },
+    "Bugün %lld/%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "Kalan: %@ ve %lld alışkanlık daha.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left: %1$@ and %2$lld more habits."
+          }
+        }
+      }
+    },
+    "Kalan: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left: %@."
+          }
+        }
+      }
+    },
+    "%@ serin %lld gün; bugün yapmazsan bozulur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %1$@ streak is %2$lld days; it breaks if you skip today."
+          }
+        }
+      }
+    },
+    "Günü kapatmadan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before the day ends"
+          }
+        }
+      }
+    },
+    "Serin tehlikede": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your streak is at risk"
+          }
+        }
+      }
+    },
+    "Akşam özeti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening summary"
+          }
+        }
+      }
+    },
+    "Gün bitmeden kalan alışkanlıkları tek bildirimde hatırlatır ve bozulmak üzere olan seriyi söyler. Hepsini yaptıysan bildirim gelmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminds you of the remaining habits in a single notification before the day ends and tells you which streak is about to break. If everything is done, nothing is sent."
+          }
+        }
+      }
+    },
+    "Bildirimden işaretle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check off from the notification"
+          }
+        }
+      }
+    },
+    "Alışkanlık hatırlatmasına basılı tutunca bu iki düğme çıkar; uygulamayı açmadan işaretleyebilirsin. Hatırlatma saatini alışkanlığın kendi ayarından seçersin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold a habit reminder to see these two buttons; you can check off without opening the app. You pick the reminder time in the habit's own settings."
+          }
+        }
+      }
+    },
+    "Bildirimler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "Akşam özeti için Ayarlar'dan Tohum'a bildirim izni verebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To get the evening summary, allow notifications for Tohum in Settings."
+          }
+        }
+      }
+    },
+    "Bildirim ayarları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification settings"
+          }
+        }
+      }
+    },
+    "Genelde %@ civarında işaretliyorsun. Bu saati kullan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You usually check this off around %@. Use this time"
+          }
+        }
+      }
     }
   }
 }

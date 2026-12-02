@@ -4,6 +4,7 @@ import SwiftData
 struct RootView: View {
     @Environment(\.modelContext) private var context
     @State private var showingIntro = false
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView {
@@ -26,6 +27,10 @@ struct RootView: View {
             } else {
                 UserDefaults.standard.set(true, forKey: IntroView.defaultsKey)
             }
+        }
+        .onChange(of: scenePhase) { _, _ in
+            // Uygulamaya girerken ve çıkarken akşam özeti güncel duruma göre yeniden kurulur.
+            Task { await EveningNudge.refresh(habits: HabitActions.activeHabits(in: context)) }
         }
         .fullScreenCover(isPresented: $showingIntro) {
             IntroView {
