@@ -70,6 +70,7 @@ struct JournalView: View {
                     journalSections
                 }
             }
+            .readableWidth()
             .searchable(text: $query, prompt: Text("Günlükte ara"))
             .navigationTitle("Günlük")
             .toolbar {

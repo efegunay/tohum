@@ -18,6 +18,8 @@ struct RootView: View {
                 StatsView()
             }
         }
+        // iPad'de sekmeler kenar çubuğuna dönüşebilir; iPhone'da alttaki sekme çubuğu aynen kalır.
+        .tabViewStyle(.sidebarAdaptable)
         .task {
             AutoBackup.runIfDue(in: context)
             guard IntroView.shouldShow else { return }

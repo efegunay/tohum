@@ -28,6 +28,7 @@ struct StatsView: View {
                             }
                         }
                     }
+                    .readableWidth()
                 }
             }
             .navigationTitle("İstatistik")
@@ -104,6 +105,8 @@ private struct HabitStatsCard: View {
                         .aspectRatio(1, contentMode: .fit)
                 }
             }
+            // iPad'de kareler dev olmasın; iPhone'da satır zaten bu genişlikte.
+            .frame(maxWidth: 380, alignment: .leading)
             .accessibilityElement()
             .accessibilityLabel(Text("Son 5 haftada \(stats.recentDays.filter { $0 }.count) gün tamamlandı"))
 

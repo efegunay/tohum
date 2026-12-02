@@ -113,6 +113,7 @@ struct TodayView: View {
                             .accessibilityIdentifier("organize")
                         }
                     }
+                    .readableWidth()
                     .id(refreshToken)
                 }
             }

@@ -45,6 +45,7 @@
 		451AC177AC6394F80190CA92 /* Intake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EEC9BF51153EF6636987B7D /* Intake.swift */; };
 		45D9400E31DAC7CE705AE86C /* CloudSyncMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D911C19AC3E89AB3E814A88 /* CloudSyncMonitor.swift */; };
 		4629A2576435C06E48AC67F6 /* FocusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C056C6E4BB18C999E19C9397 /* FocusActivityAttributes.swift */; };
+		4723BDA66147C72086C93E71 /* ReadableWidth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A1337B978D04686B9673E63 /* ReadableWidth.swift */; };
 		47D4B363BF3514691F6A0439 /* IntentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36DD7EBFCB8FDEB0DD3499FC /* IntentsTests.swift */; };
 		47E4FC510C4F786FBB7937D1 /* FocusCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 427E959EB723769C3A23FD69 /* FocusCoach.swift */; };
 		4863E2640D307E21EC81C3AA /* TohumShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093BB776A4C1CCD034E71F94 /* TohumShortcuts.swift */; };
@@ -118,6 +119,7 @@
 		BC5115ADB8DA8FAD465C89ED /* HealthGoalNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C534085FC100FABE5473BADA /* HealthGoalNotifier.swift */; };
 		BDCE27E2629880ED0C0D782A /* WaterIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E624856FA155C792AFF7DC6 /* WaterIntent.swift */; };
 		BF476C74686F2CA1B74D6F75 /* FocusSessionRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7274CD4A3AA3EB3291A8B5C9 /* FocusSessionRecorderTests.swift */; };
+		C07A5160E043E4FE201C39E2 /* IPadLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A5717BDFDF4FBBC5CFA9DE /* IPadLayoutTests.swift */; };
 		C0DCF3DF2543639396517204 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A57BDBBC95FD41870C80F56E /* RootView.swift */; };
 		C223284981525C81F96AEAEA /* OnDeviceCommenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0A412D5367AF4A9C83B7F54 /* OnDeviceCommenter.swift */; };
 		C4F0E94769B6391C018D5949 /* JournalAITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E1A3A860E892CEBEA63561 /* JournalAITests.swift */; };
@@ -233,6 +235,7 @@
 		470579DD4FA1531253CDFAC0 /* GeminiCommenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiCommenter.swift; sourceTree = "<group>"; };
 		47122D106C60B36E0D04C080 /* HealthWriterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthWriterTests.swift; sourceTree = "<group>"; };
 		47296768F0F988AA81F32FA5 /* HabitControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitControl.swift; sourceTree = "<group>"; };
+		4A1337B978D04686B9673E63 /* ReadableWidth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadableWidth.swift; sourceTree = "<group>"; };
 		4A9EC952B0C8C9D5D0761390 /* HabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRow.swift; sourceTree = "<group>"; };
 		4D911C19AC3E89AB3E814A88 /* CloudSyncMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncMonitor.swift; sourceTree = "<group>"; };
 		5254A48969E0B497A0FACD58 /* LegacyStoreMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyStoreMigration.swift; sourceTree = "<group>"; };
@@ -304,6 +307,7 @@
 		C534085FC100FABE5473BADA /* HealthGoalNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthGoalNotifier.swift; sourceTree = "<group>"; };
 		C5C2B7CD6EDBAC040508632B /* HealthSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSync.swift; sourceTree = "<group>"; };
 		C6F31E8B88742203EAA9460C /* PrivacyAndBackupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyAndBackupTests.swift; sourceTree = "<group>"; };
+		C8A5717BDFDF4FBBC5CFA9DE /* IPadLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPadLayoutTests.swift; sourceTree = "<group>"; };
 		C941B9D136D5E687657F042F /* Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
 		CA55F7D61B9DDC80388B923F /* FocusBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusBridge.swift; sourceTree = "<group>"; };
 		CDD70FA0EF1BDAFAAD0FC6AB /* SharedStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStoreTests.swift; sourceTree = "<group>"; };
@@ -421,6 +425,7 @@
 				E3B5DE02AD1EEABE54630A5B /* NotificationSettingsView.swift */,
 				717217950F2F18946C657A55 /* OrganizeView.swift */,
 				AF29BEE8D853313A89794903 /* QuickLogView.swift */,
+				4A1337B978D04686B9673E63 /* ReadableWidth.swift */,
 				A57BDBBC95FD41870C80F56E /* RootView.swift */,
 				CE0E9903DA1732785A2BA4C4 /* RoutineFlowView.swift */,
 				E7480FA2668F7280805D29A1 /* ShareCards.swift */,
@@ -543,6 +548,7 @@
 		A1557B59832D41F48CAC8E48 /* TohumUITests */ = {
 			isa = PBXGroup;
 			children = (
+				C8A5717BDFDF4FBBC5CFA9DE /* IPadLayoutTests.swift */,
 				AD2B5DBF209995392F04FAD2 /* TohumUITests.swift */,
 			);
 			path = TohumUITests;
@@ -762,6 +768,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C07A5160E043E4FE201C39E2 /* IPadLayoutTests.swift in Sources */,
 				1F2ECC1E222CEF23765BDE1D /* TohumUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -869,6 +876,7 @@
 				D6A9F84794425C7ECE6867AB /* OrganizeView.swift in Sources */,
 				78235094579BA930A62AE676 /* QuickLog.swift in Sources */,
 				ADC9D420FA19611DAD697196 /* QuickLogView.swift in Sources */,
+				4723BDA66147C72086C93E71 /* ReadableWidth.swift in Sources */,
 				77430AA064D79A1D8EFA3996 /* ReminderScheduler.swift in Sources */,
 				C0DCF3DF2543639396517204 /* RootView.swift in Sources */,
 				8E216607365A8917189885B0 /* RoutineFlowView.swift in Sources */,
@@ -1034,14 +1042,15 @@
 				INFOPLIST_FILE = Tohum/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Tohum;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1057,7 +1066,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum.widgets;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1184,7 +1193,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum.widgets;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -1198,14 +1207,15 @@
 				INFOPLIST_FILE = Tohum/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Tohum;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.efegunay.tohum;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};

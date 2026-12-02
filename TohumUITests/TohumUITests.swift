@@ -26,6 +26,18 @@ final class TohumUITests: XCTestCase {
         }
     }
 
+    /// iPhone'da alttaki sekme çubuğu, iPad'de üstteki sekme çubuğu ya da kenar çubuğu.
+    private func openTab(_ name: String) {
+        let barButton = app.tabBars.buttons[name]
+        if barButton.exists {
+            barButton.tap()
+            return
+        }
+        let button = app.buttons[name].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5), "\(name) sekmesi yok")
+        button.tap()
+    }
+
     private func attachScreenshot(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
@@ -94,7 +106,7 @@ final class TohumUITests: XCTestCase {
         attachScreenshot("hatirlatici-formu")
     }
 
-    func testNumberKeyboardCanBeDismissed() {
+    func testNumberKeyboardCanBeDismissed() throws {
         app.buttons["Alışkanlık ekle"].tap()
         let name = app.textFields["Alışkanlığın adı"]
         XCTAssertTrue(name.waitForExistence(timeout: 5))
@@ -104,7 +116,12 @@ final class TohumUITests: XCTestCase {
         let target = app.textFields["countTarget"]
         XCTAssertTrue(target.waitForExistence(timeout: 5))
         target.tap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        let keyboardShown = app.keyboards.firstMatch.waitForExistence(timeout: 5)
+        // iPad simülatörü donanım klavyesi bağlıyken ekran klavyesini açmaz.
+        if !keyboardShown, UIDevice.current.userInterfaceIdiom == .pad {
+            throw XCTSkip("iPad simülatöründe ekran klavyesi açılmadı")
+        }
+        XCTAssertTrue(keyboardShown)
         app.buttons["dismissKeyboard"].tap()
         let gone = NSPredicate(format: "exists == false")
         expectation(for: gone, evaluatedWith: app.keyboards.firstMatch)
@@ -124,7 +141,7 @@ final class TohumUITests: XCTestCase {
         addHabit("Kitap oku")
         app.buttons["Tamamlandı olarak işaretle"].tap()
 
-        app.tabBars.buttons["İstatistik"].tap()
+        openTab("İstatistik")
 
         XCTAssertTrue(app.staticTexts["1/1"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Son 30 gün"].exists)
@@ -180,7 +197,7 @@ final class TohumUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["İşareti kaldır"].waitForExistence(timeout: 5), "Oturum tamamlanınca alışkanlık işaretlenmeli")
 
-        app.tabBars.buttons["İstatistik"].tap()
+        openTab("İstatistik")
         XCTAssertTrue(app.descendants(matching: .any)["focusTotal"].waitForExistence(timeout: 5))
         attachScreenshot("odak-istatistik")
     }
@@ -246,7 +263,7 @@ final class TohumUITests: XCTestCase {
     }
 
     func testDictationAndVoiceNoteTranscript() {
-        app.tabBars.buttons["Günlük"].tap()
+        openTab("Günlük")
         app.buttons["Bugünü yaz"].tap()
         let editor = app.textViews["journalText"]
         XCTAssertTrue(editor.waitForExistence(timeout: 5))
@@ -276,7 +293,7 @@ final class TohumUITests: XCTestCase {
     }
 
     func testMemoryFromLastMonth() {
-        app.tabBars.buttons["Günlük"].tap()
+        openTab("Günlük")
         // Bir ay önceki güne ruh hali takviminden kayıt yaz.
         let calendar = Calendar.current
         let lastMonth = calendar.date(byAdding: .month, value: -1, to: calendar.startOfDay(for: Date()))!
@@ -323,7 +340,7 @@ final class TohumUITests: XCTestCase {
     }
 
     func testJournalLockHidesJournalAfterBackground() {
-        app.tabBars.buttons["Günlük"].tap()
+        openTab("Günlük")
         let toggle = app.buttons["journalLockToggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         XCTAssertEqual(toggle.label, "Günlüğü kilitle")
@@ -346,7 +363,7 @@ final class TohumUITests: XCTestCase {
     }
 
     func testAutoBackupAndPDFExportButtons() {
-        app.tabBars.buttons["İstatistik"].tap()
+        openTab("İstatistik")
         app.buttons["Veriler"].tap()
         XCTAssertTrue(app.buttons["exportPDF"].waitForExistence(timeout: 5))
         app.swipeUp()
@@ -397,7 +414,7 @@ final class TohumUITests: XCTestCase {
         addHabit("Kitap oku")
         app.buttons["Tamamlandı olarak işaretle"].tap()
 
-        app.tabBars.buttons["İstatistik"].tap()
+        openTab("İstatistik")
         XCTAssertTrue(app.buttons["shareStreak"].waitForExistence(timeout: 5))
         app.buttons["Yıl özeti"].tap()
         XCTAssertTrue(app.staticTexts["toplam işaret"].waitForExistence(timeout: 5))
@@ -476,12 +493,12 @@ final class TohumUITests: XCTestCase {
     }
 
     func testStatsEmptyState() {
-        app.tabBars.buttons["İstatistik"].tap()
+        openTab("İstatistik")
         XCTAssertTrue(app.staticTexts["Henüz istatistik yok"].waitForExistence(timeout: 5))
     }
 
     func testWriteAndEditJournalEntry() {
-        app.tabBars.buttons["Günlük"].tap()
+        openTab("Günlük")
         XCTAssertTrue(app.navigationBars["Günlük"].waitForExistence(timeout: 5))
         attachScreenshot("gunluk-bos")
 
@@ -512,7 +529,7 @@ final class TohumUITests: XCTestCase {
     }
 
     func testJournalSearchMoodCalendarAndVoiceNote() {
-        app.tabBars.buttons["Günlük"].tap()
+        openTab("Günlük")
         app.buttons["Bugünü yaz"].tap()
         app.buttons["İyi"].tap()
         let editor = app.textViews["journalText"]
@@ -536,18 +553,31 @@ final class TohumUITests: XCTestCase {
 
         // Arama: aksansız yazınca da bulur, olmayan kelimede boş sonuç.
         let search = app.searchFields["Günlükte ara"]
-        if !search.exists { app.swipeDown() }
+        if !search.exists {
+            // iPad'de arama gezinme çubuğunda "Ara" düğmesi olarak durur.
+            let searchButton = app.navigationBars.buttons["Ara"]
+            if searchButton.exists { searchButton.tap() } else { app.swipeDown() }
+        }
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
         search.typeText("yuruyus")
         XCTAssertTrue(app.staticTexts["1 sonuç"].waitForExistence(timeout: 5))
         attachScreenshot("gunluk-arama")
-        search.buttons.firstMatch.tap()
-        search.typeText("kayak")
+        // Temizle düğmesi iPad'de aramayı kapatıyor; metin silinerek değiştirilir.
+        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 7) + "kayak")
         XCTAssertFalse(app.staticTexts["Sahilde yürüyüş yaptım."].waitForExistence(timeout: 2))
         // Aramayı kapatan düğmenin adı iOS sürümüne göre "Kapat" ya da "Vazgeç".
+        // iPad'de ikisi de yok: metin silinip Esc ile arama kapatılır.
         let closeSearch = app.buttons["Kapat"].firstMatch
-        (closeSearch.exists ? closeSearch : app.buttons["Vazgeç"].firstMatch).tap()
+        let cancelSearch = app.buttons["Vazgeç"].firstMatch
+        if closeSearch.exists {
+            closeSearch.tap()
+        } else if cancelSearch.exists {
+            cancelSearch.tap()
+        } else {
+            search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 5))
+            app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+        }
 
         // Ruh hali takvimi: bugünün ruh hali ve ay özeti görünür.
         app.buttons["Ruh hali takvimi"].tap()
@@ -599,7 +629,7 @@ final class TohumUITests: XCTestCase {
         app.launch()
         addHabit("Kitap oku")
 
-        app.tabBars.buttons["Günlük"].tap()
+        openTab("Günlük")
         let button = app.buttons["weeklySummaryButton"]
         XCTAssertTrue(button.waitForExistence(timeout: 5))
         button.tap()
@@ -615,7 +645,7 @@ final class TohumUITests: XCTestCase {
         app.launchArguments.append("-uiTestingAI")
         app.launch()
 
-        app.tabBars.buttons["Günlük"].tap()
+        openTab("Günlük")
         app.buttons["Bugünü yaz"].tap()
         let editor = app.textViews["journalText"]
         XCTAssertTrue(editor.waitForExistence(timeout: 5))
@@ -640,7 +670,7 @@ final class TohumUITests: XCTestCase {
             app.launchArguments.removeSubrange(index...index + 1)
         }
         app.launch()
-        app.tabBars.buttons["Günlük"].tap()
+        openTab("Günlük")
         app.buttons["AI ayarları"].tap()
         XCTAssertTrue(app.navigationBars["AI ayarları"].waitForExistence(timeout: 5))
         attachScreenshot("ai-ayarlari-kapali")
@@ -735,7 +765,7 @@ final class TohumUITests: XCTestCase {
         app.buttons["Tamamlandı olarak işaretle"].tap()
 
         // İçgörüler kapalıyken yalnızca haftalık özet görünür.
-        app.tabBars.buttons["İstatistik"].tap()
+        openTab("İstatistik")
         XCTAssertTrue(app.staticTexts["Bu hafta"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Tamamlama"].exists)
         XCTAssertTrue(app.staticTexts["En iyi günün: \(Date().formatted(.dateTime.weekday(.wide).locale(Locale(identifier: "tr_TR"))))"].exists)
@@ -747,7 +777,7 @@ final class TohumUITests: XCTestCase {
         // Ayar kalıcıdır; diğer testleri etkilemesin diye sonunda kapatılır.
         addTeardownBlock { [self] in setHealthInsights(on: false) }
 
-        app.tabBars.buttons["İstatistik"].tap()
+        openTab("İstatistik")
         XCTAssertTrue(app.staticTexts["İçgörüler"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["insightsEmpty"].exists, "Bir günlük veriyle içgörü cümlesi kurulmamalı")
         XCTAssertTrue(app.staticTexts["Ortalama uyku: 7,5 saat"].waitForExistence(timeout: 5))
@@ -757,7 +787,7 @@ final class TohumUITests: XCTestCase {
 
     /// Bugün ekranındaki Sağlık ayarlarından "Sağlık içgörüleri" anahtarını istenen duruma getirir.
     private func setHealthInsights(on: Bool) {
-        app.tabBars.buttons["Bugün"].tap()
+        openTab("Bugün")
         app.buttons["Sağlık ayarları"].tap()
         let toggle = app.switches["healthInsights"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
@@ -809,6 +839,7 @@ final class TohumUITests: XCTestCase {
         // Bugün dışındaki bir günü seç: bugün planlı olmamalı.
         let today = Calendar.current.component(.weekday, from: Date())
         let other = app.buttons["weekday\(today % 7 + 1)"]
+        revealInForm(other)
         XCTAssertTrue(other.waitForExistence(timeout: 5))
         other.tap()
         XCTAssertTrue(other.isSelected)

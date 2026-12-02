@@ -53,6 +53,7 @@ struct MoodTrendsView: View {
             }
             .padding()
         }
+        .readableWidth()
         .navigationTitle("Aylık grafik")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: month) { await loadHealth() }
