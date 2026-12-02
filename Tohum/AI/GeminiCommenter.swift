@@ -7,15 +7,19 @@ struct GeminiCommenter: JournalCommenter {
     var transport: AIHTTPTransport = AnthropicCommenter.urlSessionTransport
 
     func makeRequest(for input: JournalAIInput) throws -> URLRequest {
+        try makeRequest(instructions: JournalAIPrompt.instructions, message: JournalAIPrompt.userMessage(for: input))
+    }
+
+    func makeRequest(instructions: String, message: String) throws -> URLRequest {
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-._"))
         let safeModel = model.addingPercentEncoding(withAllowedCharacters: allowed) ?? model
         guard let url = URL(string: "https://generativelanguage.googleapis.com/v1beta/models/\(safeModel):generateContent") else {
             throw JournalAIError.server(0, model)
         }
         let body: [String: Any] = [
-            "system_instruction": ["parts": [["text": JournalAIPrompt.instructions]]],
+            "system_instruction": ["parts": [["text": instructions]]],
             "contents": [
-                ["role": "user", "parts": [["text": JournalAIPrompt.userMessage(for: input)]]]
+                ["role": "user", "parts": [["text": message]]]
             ],
         ]
         var request = URLRequest(url: url)
@@ -28,8 +32,8 @@ struct GeminiCommenter: JournalCommenter {
         return request
     }
 
-    func comment(on input: JournalAIInput) async throws -> String {
-        let request = try makeRequest(for: input)
+    func respond(instructions: String, message: String) async throws -> String {
+        let request = try makeRequest(instructions: instructions, message: message)
         let data: Data
         let response: HTTPURLResponse
         do {

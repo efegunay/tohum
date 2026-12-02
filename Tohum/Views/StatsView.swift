@@ -4,6 +4,8 @@ import SwiftData
 struct StatsView: View {
     @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder)
     private var habits: [Habit]
+    @State private var showingYear = false
+    @State private var showingData = false
 
     var body: some View {
         NavigationStack {
@@ -29,6 +31,20 @@ struct StatsView: View {
                 }
             }
             .navigationTitle("İstatistik")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Veriler", systemImage: "externaldrive") { showingData = true }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Yıl özeti", systemImage: "sparkles.rectangle.stack") { showingYear = true }
+                }
+            }
+            .sheet(isPresented: $showingYear) {
+                YearReviewView()
+            }
+            .sheet(isPresented: $showingData) {
+                DataView()
+            }
         }
     }
 }
@@ -85,6 +101,23 @@ private struct HabitStatsCard: View {
             Text("Son 5 hafta. En sağ alttaki kare bugün.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            if stats.currentStreak > 0 {
+                ShareLink(
+                    item: ShareCard {
+                        ShareCard.image(of: StreakCardView(
+                            name: habit.name, icon: habit.icon, streak: stats.currentStreak,
+                            longest: stats.longestStreak, isQuit: habit.kind == .quit
+                        ))
+                    },
+                    preview: SharePreview(Text(verbatim: habit.name))
+                ) {
+                    Label("Seriyi paylaş", systemImage: "square.and.arrow.up")
+                        .font(.caption)
+                }
+                .buttonStyle(.borderless)
+                .accessibilityIdentifier("shareStreak")
+            }
 
             let focusMinutes = FocusSession.totalMinutes(for: habit.id, in: context)
             if focusMinutes > 0 {

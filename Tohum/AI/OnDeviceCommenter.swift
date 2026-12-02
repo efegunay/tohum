@@ -31,15 +31,15 @@ struct OnDeviceCommenter: JournalCommenter {
         return String(localized: "Cihaz üstü AI için iOS 26 ya da üstü gerekir.")
     }
 
-    func comment(on input: JournalAIInput) async throws -> String {
+    func respond(instructions: String, message: String) async throws -> String {
         if let reason = Self.unavailableReason {
             throw JournalAIError.onDeviceUnavailable(reason)
         }
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *) {
-            let session = LanguageModelSession(instructions: JournalAIPrompt.instructions)
+            let session = LanguageModelSession(instructions: instructions)
             do {
-                let response = try await session.respond(to: JournalAIPrompt.userMessage(for: input))
+                let response = try await session.respond(to: message)
                 let text = response.content.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !text.isEmpty else { throw JournalAIError.emptyResponse }
                 return text

@@ -47,7 +47,15 @@ enum JournalAIError: LocalizedError, Equatable {
 
 /// Günlük yorumu yazabilen her şey: cihaz üstü model, bulut sağlayıcı ya da test sahtesi.
 protocol JournalCommenter {
-    func comment(on input: JournalAIInput) async throws -> String
+    /// Verilen yönergeyle tek bir iletiye yanıt üretir.
+    func respond(instructions: String, message: String) async throws -> String
+}
+
+extension JournalCommenter {
+    /// Bir günlük yazısına kısa yorum.
+    func comment(on input: JournalAIInput) async throws -> String {
+        try await respond(instructions: JournalAIPrompt.instructions, message: JournalAIPrompt.userMessage(for: input))
+    }
 }
 
 enum JournalAIPrompt {
@@ -124,7 +132,11 @@ enum JournalAI {
 
 /// Ekran testleri için: ağa çıkmadan sabit bir yorum döner.
 struct StubCommenter: JournalCommenter {
-    func comment(on input: JournalAIInput) async throws -> String {
-        "Test yorumu: \(input.text.prefix(20))"
+    func respond(instructions: String, message: String) async throws -> String {
+        if instructions == WeeklySummaryPrompt.instructions {
+            return "Test özeti: \(message.components(separatedBy: "\n").first ?? "")"
+        }
+        let text = message.components(separatedBy: "Günlük yazısı:\n").last ?? ""
+        return "Test yorumu: \(text.prefix(20))"
     }
 }

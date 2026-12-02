@@ -9,11 +9,15 @@ struct OpenAICommenter: JournalCommenter {
     var transport: AIHTTPTransport = AnthropicCommenter.urlSessionTransport
 
     func makeRequest(for input: JournalAIInput) throws -> URLRequest {
+        try makeRequest(instructions: JournalAIPrompt.instructions, message: JournalAIPrompt.userMessage(for: input))
+    }
+
+    func makeRequest(instructions: String, message: String) throws -> URLRequest {
         let body: [String: Any] = [
             "model": model,
             "messages": [
-                ["role": "system", "content": JournalAIPrompt.instructions],
-                ["role": "user", "content": JournalAIPrompt.userMessage(for: input)],
+                ["role": "system", "content": instructions],
+                ["role": "user", "content": message],
             ],
         ]
         var request = URLRequest(url: Self.endpoint)
@@ -25,8 +29,8 @@ struct OpenAICommenter: JournalCommenter {
         return request
     }
 
-    func comment(on input: JournalAIInput) async throws -> String {
-        let request = try makeRequest(for: input)
+    func respond(instructions: String, message: String) async throws -> String {
+        let request = try makeRequest(instructions: instructions, message: message)
         let data: Data
         let response: HTTPURLResponse
         do {

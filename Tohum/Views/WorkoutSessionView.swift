@@ -12,6 +12,7 @@ struct WorkoutSessionView: View {
     @State private var saving = false
     @State private var confirmingDiscard = false
     @State private var tooShort = false
+    @State private var saveFailed = false
 
     private var kind: WorkoutKind { WorkoutKind(rawValue: session.activityType) ?? .walking }
 
@@ -71,20 +72,35 @@ struct WorkoutSessionView: View {
             } message: {
                 Text("Bir dakikadan kısa antrenmanlar Sağlık'a yazılmaz.")
             }
+            // İki uyarı aynı görünüme bağlanmasın diye bu ayrı bir arka plan görünümünde durur.
+            .background {
+                Color.clear
+                    .alert("Antrenman Sağlık'a kaydedilemedi", isPresented: $saveFailed) {
+                        Button("Tamam") {
+                            onEnd()
+                            dismiss()
+                        }
+                    } message: {
+                        Text("Sağlık uygulamasında Paylaşım bölümünden Tohum'un antrenman yazma iznini kontrol et.")
+                    }
+            }
         }
     }
 
     private func finish() async {
         saving = true
-        let saved = await WorkoutRecorder.finish()
+        let result = await WorkoutRecorder.finish()
         // Yeni antrenman alışkanlığın hedefini doldurduysa hemen işaretlensin.
         await HealthSync.syncToday(in: context)
         saving = false
-        if saved {
+        switch result {
+        case .saved:
             onEnd()
             dismiss()
-        } else {
+        case .tooShort:
             tooShort = true
+        case .failed:
+            saveFailed = true
         }
     }
 }

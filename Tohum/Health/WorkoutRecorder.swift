@@ -72,13 +72,23 @@ enum WorkoutRecorder {
         return true
     }
 
-    /// Antrenmanı bitirir ve Sağlık'a yazar. Yazıldıysa (ya da testte yazılmış sayıldıysa) true döner.
+    /// Antrenmanı bitirmenin sonucu.
+    enum FinishResult: Equatable {
+        /// Sağlık'a yazıldı (ya da testte yazılmış sayıldı).
+        case saved
+        /// Bir dakikadan kısa olduğu için yazılmadı.
+        case tooShort
+        /// Yazılamadı: izin kapalı ya da Sağlık hata verdi.
+        case failed
+    }
+
+    /// Antrenmanı bitirir ve Sağlık'a yazar.
     @discardableResult
-    static func finish(now: Date = Date()) async -> Bool {
-        guard let current = active else { return false }
+    static func finish(now: Date = Date()) async -> FinishResult {
+        guard let current = active else { return .failed }
         active = nil
-        guard isWorthSaving(start: current.startedAt, end: now) else { return false }
-        guard canWrite else { return isStub }
+        guard isWorthSaving(start: current.startedAt, end: now) else { return .tooShort }
+        guard canWrite else { return isStub ? .saved : .failed }
 
         let configuration = HKWorkoutConfiguration()
         configuration.activityType = HKWorkoutActivityType(rawValue: current.activityType) ?? .walking
@@ -90,9 +100,9 @@ enum WorkoutRecorder {
             try await builder.beginCollection(at: current.startedAt)
             try await builder.endCollection(at: now)
             _ = try await builder.finishWorkout()
-            return true
+            return .saved
         } catch {
-            return false
+            return .failed
         }
     }
 

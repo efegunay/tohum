@@ -2815,6 +2815,906 @@
           }
         }
       }
+    },
+    "Günlükte ara": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search journal"
+          }
+        }
+      }
+    },
+    "Ruh hali takvimi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mood calendar"
+          }
+        }
+      }
+    },
+    "%lld sonuç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld results"
+          }
+        }
+      }
+    },
+    "Haftalık özet al": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get weekly summary"
+          }
+        }
+      }
+    },
+    "Özeti yenile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh summary"
+          }
+        }
+      }
+    },
+    "Haftalık özet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly summary"
+          }
+        }
+      }
+    },
+    "Düğmeye basınca son yedi günün günlük yazıları, ruh halleri ve alışkanlık sayıları seçtiğin AI'a gönderilir. Sağlık verileri gönderilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you tap the button, the last seven days of journal entries, moods and habit counts are sent to the AI you chose. Health data is never sent."
+          }
+        }
+      }
+    },
+    "Özetlenecek bir şey yok. Önce bir alışkanlık ekle ya da günlüğe yaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to summarise yet. Add a habit or write in your journal first."
+          }
+        }
+      }
+    },
+    "Önceki ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous month"
+          }
+        }
+      }
+    },
+    "Sonraki ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next month"
+          }
+        }
+      }
+    },
+    "Bu ay ruh hali işaretlenmedi. Bir güne dokunup yazabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No moods logged this month. Tap a day to write."
+          }
+        }
+      }
+    },
+    "%lld gün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days"
+          }
+        }
+      }
+    },
+    "Mikrofon izni kapalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone access is off"
+          }
+        }
+      }
+    },
+    "Ses notu kaydetmek için Ayarlar'dan Tohum'a mikrofon izni verebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To record voice notes, allow microphone access for Tohum in Settings."
+          }
+        }
+      }
+    },
+    "Durdur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "Ses notunu çal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play voice note"
+          }
+        }
+      }
+    },
+    "Ses notu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice note"
+          }
+        }
+      }
+    },
+    "Ses notunu sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete voice note"
+          }
+        }
+      }
+    },
+    "Fotoğraf ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photo"
+          }
+        }
+      }
+    },
+    "Kaydı bitir (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop recording (%@)"
+          }
+        }
+      }
+    },
+    "Ses notu kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record voice note"
+          }
+        }
+      }
+    },
+    "Fotoğraf ve ses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos and voice"
+          }
+        }
+      }
+    },
+    "Fotoğraf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "Fotoğrafı sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete photo"
+          }
+        }
+      }
+    },
+    "%lld fotoğraf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos"
+          }
+        }
+      }
+    },
+    "%lld ses notu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld voice notes"
+          }
+        }
+      }
+    },
+    "Su iç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drink water"
+          }
+        }
+      }
+    },
+    "bardak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glasses"
+          }
+        }
+      }
+    },
+    "Kitap oku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read a book"
+          }
+        }
+      }
+    },
+    "Yürüyüş yap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go for a walk"
+          }
+        }
+      }
+    },
+    "Meditasyon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meditate"
+          }
+        }
+      }
+    },
+    "Günlük yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write in journal"
+          }
+        }
+      }
+    },
+    "Erken yat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to bed early"
+          }
+        }
+      }
+    },
+    "Meyve ye": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eat fruit"
+          }
+        }
+      }
+    },
+    "Şekeri bırak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit sugar"
+          }
+        }
+      }
+    },
+    "Şablondan başla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from a template"
+          }
+        }
+      }
+    },
+    "Bu dosya bir Tohum yedeği değil ya da bozulmuş.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is not a Tohum backup, or it is damaged."
+          }
+        }
+      }
+    },
+    "Bu yedek Tohum'un daha yeni bir sürümüyle alınmış. Önce uygulamayı güncelle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup was made with a newer version of Tohum. Update the app first."
+          }
+        }
+      }
+    },
+    "gündür uzak duruyorum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days staying away"
+          }
+        }
+      }
+    },
+    "günlük seri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "day streak"
+          }
+        }
+      }
+    },
+    "En uzun seri: %lld gün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longest streak: %lld days"
+          }
+        }
+      }
+    },
+    "Yılım, Tohum'da": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My year in Tohum"
+          }
+        }
+      }
+    },
+    "%lld kez işaretledim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld check-ins"
+          }
+        }
+      }
+    },
+    "%lld gün en az bir alışkanlık yaptım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days with at least one habit"
+          }
+        }
+      }
+    },
+    "En uzun serim %lld gün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My longest streak: %lld days"
+          }
+        }
+      }
+    },
+    "En çok: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most done: %@"
+          }
+        }
+      }
+    },
+    "%@ odaklandım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of focus"
+          }
+        }
+      }
+    },
+    "%lld gün günlük yazdım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days of journaling"
+          }
+        }
+      }
+    },
+    "Yıl": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        }
+      }
+    },
+    "Bu yıl için henüz veri yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data for this year yet"
+          }
+        }
+      }
+    },
+    "Alışkanlıklarını işaretledikçe yıl özetin burada birikir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your year in review builds up here as you check off habits."
+          }
+        }
+      }
+    },
+    "toplam işaret": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check-ins in total"
+          }
+        }
+      }
+    },
+    "gün en az bir alışkanlık yapıldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days with at least one habit"
+          }
+        }
+      }
+    },
+    "günlük en uzun seri (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "day longest streak (%@)"
+          }
+        }
+      }
+    },
+    "gün ile en çok yapılan: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days, most done: %@"
+          }
+        }
+      }
+    },
+    "Alışkanlıklar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habits"
+          }
+        }
+      }
+    },
+    "Ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
+    "Aylara göre işaretler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check-ins by month"
+          }
+        }
+      }
+    },
+    "En dolu ayın %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your busiest month was %@."
+          }
+        }
+      }
+    },
+    "Aylar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months"
+          }
+        }
+      }
+    },
+    "odak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of focus"
+          }
+        }
+      }
+    },
+    "gün günlük yazıldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days of journaling"
+          }
+        }
+      }
+    },
+    "En sık ruh halin: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your most frequent mood: %@"
+          }
+        }
+      }
+    },
+    "Odak ve günlük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus and journal"
+          }
+        }
+      }
+    },
+    "Özet kartını paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share summary card"
+          }
+        }
+      }
+    },
+    "Kart yalnızca sen paylaşırsan telefonundan çıkar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The card only leaves your phone if you share it."
+          }
+        }
+      }
+    },
+    "Yedek al (JSON)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up (JSON)"
+          }
+        }
+      }
+    },
+    "Tablo olarak dışa aktar (CSV)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export as table (CSV)"
+          }
+        }
+      }
+    },
+    "Dışa aktar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        }
+      }
+    },
+    "Yedek; alışkanlıkları, işaretleri, günlük yazılarını ve odak oturumlarını içerir. Fotoğraf ve ses notları yedeğe girmez. CSV yalnızca işaretleri içerir ve tablo uygulamalarında açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup contains habits, check-ins, journal entries and focus sessions. Photos and voice notes are not included. The CSV contains check-ins only and opens in spreadsheet apps."
+          }
+        }
+      }
+    },
+    "Yedekten geri yükle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore from backup"
+          }
+        }
+      }
+    },
+    "Geri yükle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        }
+      }
+    },
+    "Geri yükleme hiçbir şeyi silmez: yedekte olup telefonda olmayan kayıtlar eklenir, var olanlara dokunulmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restoring never deletes anything: records that are in the backup but not on your phone are added, existing ones are left alone."
+          }
+        }
+      }
+    },
+    "Veriler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        }
+      }
+    },
+    "Yedekteki her şey zaten telefonda. Eklenecek yeni kayıt yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything in the backup is already on your phone. Nothing new to add."
+          }
+        }
+      }
+    },
+    "Geri yüklendi: %lld alışkanlık, %lld işaret, %lld günlük kaydı, %lld odak oturumu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restored: %1$lld habits, %2$lld check-ins, %3$lld journal entries, %4$lld focus sessions."
+          }
+        }
+      }
+    },
+    "Dosya okunamadı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file could not be read."
+          }
+        }
+      }
+    },
+    "Tohum'a hoş geldin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome to Tohum"
+          }
+        }
+      }
+    },
+    "Küçük alışkanlıklar ek, her gün işaretle, serinin büyümesini izle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plant small habits, check them off each day and watch your streak grow."
+          }
+        }
+      }
+    },
+    "Günlük ve odak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal and focus"
+          }
+        }
+      }
+    },
+    "Gününü birkaç cümleyle yaz, ruh halini işaretle, odak sayacıyla bir işe dal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write about your day in a few sentences, log your mood, and dive into a task with the focus timer."
+          }
+        }
+      }
+    },
+    "Verin sende kalır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data stays with you"
+          }
+        }
+      }
+    },
+    "Hesap yok, abonelik yok. Her şey telefonunda ve kendi iCloud hesabında durur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No account, no subscription. Everything stays on your phone and in your own iCloud."
+          }
+        }
+      }
+    },
+    "Atla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "Devam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "Başla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Yıl özeti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year in review"
+          }
+        }
+      }
+    },
+    "Seriyi paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share streak"
+          }
+        }
+      }
+    },
+    "Antrenman Sağlık'a kaydedilemedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the workout to Health"
+          }
+        }
+      }
+    },
+    "Sağlık uygulamasında Paylaşım bölümünden Tohum'un antrenman yazma iznini kontrol et.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Tohum's permission to write workouts under Sharing in the Health app."
+          }
+        }
+      }
     }
   }
 }

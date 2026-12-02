@@ -22,6 +22,8 @@
 	<string>Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek için bu verileri okur. Veriler telefonundan çıkmaz.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Tohum, sen açarsan biten odak oturumlarını farkındalık dakikası ve günlükteki ruh halini Ruh Hali kaydı olarak, uygulamadan başlattığın antrenmanları da antrenman olarak Sağlık'a yazar.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Tohum, günlüğüne ses notu eklemek istediğinde kaydı almak için mikrofonu kullanır. Kayıt telefonunda ve kendi iCloud hesabında kalır.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>

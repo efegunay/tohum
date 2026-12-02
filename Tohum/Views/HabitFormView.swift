@@ -113,6 +113,34 @@ struct HabitFormView: View {
                     }
                     .pickerStyle(.segmented)
                 }
+                if habit == nil && trimmedName.isEmpty {
+                    Section {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(HabitTemplate.all) { template in
+                                    Button {
+                                        apply(template)
+                                    } label: {
+                                        Label {
+                                            Text(verbatim: template.name)
+                                        } icon: {
+                                            Image(systemName: template.icon)
+                                        }
+                                        .font(.subheadline)
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 8)
+                                        .background(Color.green.opacity(0.15), in: Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityIdentifier("template-\(template.id)")
+                                }
+                            }
+                        }
+                        .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 0))
+                    } header: {
+                        Text("Şablondan başla")
+                    }
+                }
                 Section {
                     Picker("Tür", selection: $kind) {
                         Text("İşaretle").tag(HabitKind.check)
@@ -264,6 +292,16 @@ struct HabitFormView: View {
                 Text("Alışkanlık kaydedildi ama hatırlatıcı kurulamadı. Ayarlar'dan Tohum için bildirimleri açabilirsin.")
             }
         }
+    }
+
+    /// Şablon formu doldurur; kullanıcı kaydetmeden önce her şeyi değiştirebilir.
+    private func apply(_ template: HabitTemplate) {
+        name = template.name
+        if icons.contains(template.icon) { icon = template.icon }
+        kind = template.kind
+        countTargetText = template.kind == .count ? Self.targetString(template.countTarget) : ""
+        unit = template.unit
+        dayPartRaw = template.dayPart?.rawValue ?? ""
     }
 
     private func save() async {

@@ -8,7 +8,7 @@ enum SharedStore {
     /// Kullanıcının kendi iCloud hesabındaki özel alan. Bizim sunucumuz yok.
     static let cloudContainerID = "iCloud.com.efegunay.tohum"
 
-    static let schema = Schema([Habit.self, HabitLog.self, JournalEntry.self, FocusSession.self])
+    static let schema = Schema([Habit.self, HabitLog.self, JournalEntry.self, FocusSession.self, JournalAttachment.self])
 
     /// Veritabanının nasıl açılacağı.
     enum Mode: Equatable {

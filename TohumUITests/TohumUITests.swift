@@ -201,6 +201,54 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.buttons["İşareti kaldır"].waitForExistence(timeout: 5))
     }
 
+    func testIntroCanBeSkippedOrWalkedThrough() {
+        app.terminate()
+        app.launchArguments.append("-uiTestingIntro")
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["Tohum'a hoş geldin"].waitForExistence(timeout: 5))
+        attachScreenshot("tanitim")
+        app.buttons["introNext"].tap()
+        XCTAssertTrue(app.staticTexts["Günlük ve odak"].waitForExistence(timeout: 5))
+        app.buttons["introNext"].tap()
+        XCTAssertTrue(app.staticTexts["Verin sende kalır"].waitForExistence(timeout: 5))
+        app.buttons["introNext"].tap()
+        XCTAssertTrue(app.staticTexts["Henüz alışkanlık yok"].waitForExistence(timeout: 5))
+    }
+
+    func testTemplateFillsTheForm() {
+        app.buttons["Alışkanlık ekle"].tap()
+        XCTAssertTrue(app.staticTexts["Şablondan başla"].waitForExistence(timeout: 5))
+        attachScreenshot("sablonlar")
+        app.buttons["template-water"].tap()
+
+        XCTAssertEqual(app.textFields["Alışkanlığın adı"].value as? String, "Su iç")
+        XCTAssertEqual(app.textFields["countTarget"].value as? String, "8")
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(app.staticTexts["Su iç"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["0 / 8 bardak"].exists)
+    }
+
+    func testYearReviewAndDataScreens() {
+        addHabit("Kitap oku")
+        app.buttons["Tamamlandı olarak işaretle"].tap()
+
+        app.tabBars.buttons["İstatistik"].tap()
+        XCTAssertTrue(app.buttons["shareStreak"].waitForExistence(timeout: 5))
+        app.buttons["Yıl özeti"].tap()
+        XCTAssertTrue(app.staticTexts["toplam işaret"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["yearShare"].exists)
+        attachScreenshot("yil-ozeti")
+        app.buttons["Bitti"].tap()
+
+        app.buttons["Veriler"].tap()
+        XCTAssertTrue(app.buttons["exportJSON"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["exportCSV"].exists)
+        XCTAssertTrue(app.buttons["importBackup"].exists)
+        attachScreenshot("veriler")
+        app.buttons["Bitti"].tap()
+    }
+
     func testStatsEmptyState() {
         app.tabBars.buttons["İstatistik"].tap()
         XCTAssertTrue(app.staticTexts["Henüz istatistik yok"].waitForExistence(timeout: 5))
@@ -235,6 +283,71 @@ final class TohumUITests: XCTestCase {
         XCTAssertEqual(reopened.value as? String, "Bugün yürüyüşe çıktım.")
         app.buttons["Vazgeç"].tap()
         XCTAssertTrue(saved.waitForExistence(timeout: 5))
+    }
+
+    func testJournalSearchMoodCalendarAndVoiceNote() {
+        app.tabBars.buttons["Günlük"].tap()
+        app.buttons["Bugünü yaz"].tap()
+        app.buttons["İyi"].tap()
+        let editor = app.textViews["journalText"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        editor.tap()
+        editor.typeText("Sahilde yürüyüş yaptım.")
+        app.buttons["Bitti"].tap()
+
+        // Ses notu (testte mikrofon yerine sahte kayıt).
+        app.swipeUp()
+        app.buttons["voiceRecord"].tap()
+        XCTAssertTrue(app.buttons["voiceStop"].waitForExistence(timeout: 5))
+        sleep(1)
+        app.buttons["voiceStop"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["voiceNote"].waitForExistence(timeout: 5))
+        attachScreenshot("gunluk-ses-notu")
+        app.buttons["Kaydet"].tap()
+
+        XCTAssertTrue(app.staticTexts["Sahilde yürüyüş yaptım."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["journalAttachments"].exists)
+
+        // Arama: aksansız yazınca da bulur, olmayan kelimede boş sonuç.
+        let search = app.searchFields["Günlükte ara"]
+        if !search.exists { app.swipeDown() }
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("yuruyus")
+        XCTAssertTrue(app.staticTexts["1 sonuç"].waitForExistence(timeout: 5))
+        attachScreenshot("gunluk-arama")
+        search.buttons.firstMatch.tap()
+        search.typeText("kayak")
+        XCTAssertFalse(app.staticTexts["Sahilde yürüyüş yaptım."].waitForExistence(timeout: 2))
+        // Aramayı kapatan düğmenin adı iOS sürümüne göre "Kapat" ya da "Vazgeç".
+        let closeSearch = app.buttons["Kapat"].firstMatch
+        (closeSearch.exists ? closeSearch : app.buttons["Vazgeç"].firstMatch).tap()
+
+        // Ruh hali takvimi: bugünün ruh hali ve ay özeti görünür.
+        app.buttons["Ruh hali takvimi"].tap()
+        XCTAssertTrue(app.staticTexts["moodCalendarMonth"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["moodCalendarSummary"].exists)
+        XCTAssertFalse(app.buttons["Sonraki ay"].isEnabled)
+        attachScreenshot("ruh-hali-takvimi")
+        app.buttons["Önceki ay"].tap()
+        XCTAssertTrue(app.buttons["Sonraki ay"].isEnabled)
+        app.buttons["Bitti"].tap()
+    }
+
+    func testWeeklySummaryWithStub() {
+        app.terminate()
+        app.launchArguments.append("-uiTestingAI")
+        app.launch()
+        addHabit("Kitap oku")
+
+        app.tabBars.buttons["Günlük"].tap()
+        let button = app.buttons["weeklySummaryButton"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        button.tap()
+        let summary = app.staticTexts["weeklySummary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertTrue(summary.label.hasPrefix("Test özeti"))
+        attachScreenshot("haftalik-ozet")
     }
 
     func testAICommentWithStub() {

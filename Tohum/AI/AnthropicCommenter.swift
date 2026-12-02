@@ -23,13 +23,17 @@ struct AnthropicCommenter: JournalCommenter {
     }
 
     func makeRequest(for input: JournalAIInput) throws -> URLRequest {
+        try makeRequest(instructions: JournalAIPrompt.instructions, message: JournalAIPrompt.userMessage(for: input))
+    }
+
+    func makeRequest(instructions: String, message: String) throws -> URLRequest {
         var body: [String: Any] = [
             "model": model,
             // Düşünme payı da bu sınıra dahil; kısa bir yorum için fazlasıyla yeterli.
             "max_tokens": 4000,
-            "system": JournalAIPrompt.instructions,
+            "system": instructions,
             "messages": [
-                ["role": "user", "content": JournalAIPrompt.userMessage(for: input)]
+                ["role": "user", "content": message]
             ],
             // Kısa bir yorum için düşük çaba yeterli: daha hızlı ve kullanıcıya daha ucuz.
             "output_config": ["effort": "low"],
@@ -51,8 +55,8 @@ struct AnthropicCommenter: JournalCommenter {
         return request
     }
 
-    func comment(on input: JournalAIInput) async throws -> String {
-        let request = try makeRequest(for: input)
+    func respond(instructions: String, message: String) async throws -> String {
+        let request = try makeRequest(instructions: instructions, message: message)
         let data: Data
         let response: HTTPURLResponse
         do {

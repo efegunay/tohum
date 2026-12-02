@@ -132,7 +132,8 @@ struct TodayView: View {
                 isPresented: Binding(get: { interruptedFocus != nil }, set: { if !$0 { interruptedFocus = nil } }),
                 presenting: interruptedFocus
             ) { snapshot in
-                Button("Devam et") { resumeFocus(snapshot) }
+                // "Devam et" iptal rolünde: sistem ayrıca dördüncü bir "Vazgeç" düğmesi eklemez.
+                Button("Devam et", role: .cancel) { resumeFocus(snapshot) }
                 Button("Kaydet ve bitir") { saveInterruptedFocus(snapshot) }
                 Button("Sil", role: .destructive) { discardInterruptedFocus() }
             } message: { snapshot in

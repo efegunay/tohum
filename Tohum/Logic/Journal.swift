@@ -77,13 +77,16 @@ enum JournalActions {
         mood: JournalMood?,
         text: String,
         prompt: String,
+        keepEmpty: Bool = false,
         in context: ModelContext,
         calendar: Calendar = .current
     ) -> JournalEntry? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let existing = entry(for: date, in: context, calendar: calendar)
-        if trimmed.isEmpty && mood == nil {
+        // Yazı ve ruh hali boş olsa da fotoğraf ya da ses notu varsa kayıt tutulur.
+        if trimmed.isEmpty && mood == nil && !keepEmpty {
             if let existing { context.delete(existing) }
+            attachments(for: date, in: context, calendar: calendar).forEach(context.delete)
             try? context.save()
             return nil
         }
@@ -116,5 +119,42 @@ enum JournalActions {
             in: context,
             calendar: calendar
         )
+    }
+
+    // MARK: Fotoğraf ve ses notları
+
+    /// Günün ekleri, eklenme sırasıyla.
+    static func attachments(for date: Date, in context: ModelContext, calendar: Calendar = .current) -> [JournalAttachment] {
+        let start = calendar.startOfDay(for: date)
+        guard let end = calendar.date(byAdding: .day, value: 1, to: start) else { return [] }
+        let descriptor = FetchDescriptor<JournalAttachment>(
+            predicate: #Predicate { $0.day >= start && $0.day < end },
+            sortBy: [SortDescriptor(\.createdAt)]
+        )
+        return (try? context.fetch(descriptor)) ?? []
+    }
+
+    @discardableResult
+    static func addAttachment(
+        _ kind: JournalAttachmentKind,
+        data: Data,
+        duration: Double = 0,
+        date: Date,
+        createdAt: Date = Date(),
+        in context: ModelContext,
+        calendar: Calendar = .current
+    ) -> JournalAttachment {
+        let attachment = JournalAttachment(
+            day: calendar.startOfDay(for: date), kind: kind, data: data, duration: duration, createdAt: createdAt
+        )
+        context.insert(attachment)
+        return attachment
+    }
+
+    /// Bir günün kaydını ekleriyle birlikte siler.
+    static func delete(_ entry: JournalEntry, in context: ModelContext, calendar: Calendar = .current) {
+        attachments(for: entry.date, in: context, calendar: calendar).forEach(context.delete)
+        context.delete(entry)
+        try? context.save()
     }
 }
