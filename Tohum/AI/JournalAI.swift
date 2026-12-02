@@ -133,6 +133,9 @@ enum JournalAI {
 /// Ekran testleri için: ağa çıkmadan sabit bir yorum döner.
 struct StubCommenter: JournalCommenter {
     func respond(instructions: String, message: String) async throws -> String {
+        if instructions == HabitSuggestionPrompt.instructions {
+            return "1. Esneme yap\n- Kitap oku\nErken kalk\n"
+        }
         if instructions == WeeklySummaryPrompt.instructions {
             return "Test özeti: \(message.components(separatedBy: "\n").first ?? "")"
         }

@@ -44,7 +44,12 @@ targets:
         # Odak oturumu kilit ekranında ve Dynamic Island'da görünebilsin.
         NSSupportsLiveActivities: true
         NSHealthShareUsageDescription: "Tohum, seçtiğin alışkanlıkları adım, egzersiz, uyku ve antrenman gibi Sağlık verilerine göre kendiliğinden işaretlemek ve antrenman sırasında nabzını göstermek için bu verileri okur. Veriler telefonundan çıkmaz."
-        NSMicrophoneUsageDescription: "Tohum, günlüğüne ses notu eklemek istediğinde kaydı almak için mikrofonu kullanır. Kayıt telefonunda ve kendi iCloud hesabında kalır."
+        NSSpeechRecognitionUsageDescription: "Tohum, sen istediğinde konuşmanı ve ses notlarını günlük yazısına çevirmek için konuşma tanımayı kullanır. Mümkün olan dillerde tanıma telefonda yapılır."
+        NSFaceIDUsageDescription: "Tohum, sen açarsan günlüğünü Face ID ile kilitler."
+        # Otomatik yedekler Dosyalar uygulamasında "Tohum" klasöründe görünsün.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSMicrophoneUsageDescription: "Tohum, günlüğüne ses notu eklemek ya da konuşarak yazmak istediğinde mikrofonu kullanır. Kayıt telefonunda ve kendi iCloud hesabında kalır."
         NSHealthUpdateUsageDescription: "Tohum, sen açarsan biten odak oturumlarını farkındalık dakikası ve günlükteki ruh halini Ruh Hali kaydı olarak, hızlı eklediğin su ve kafeini beslenme kaydı olarak, uygulamadan başlattığın antrenmanları da antrenman olarak Sağlık'a yazar."
     settings:
       base:

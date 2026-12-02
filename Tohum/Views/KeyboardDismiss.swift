@@ -2,11 +2,11 @@ import SwiftUI
 import UIKit
 
 extension View {
-    /// Klavyeyi kapatmanın iki yolu: formu aşağı kaydırmak ve klavyenin üstündeki düğme.
+    /// Klavyenin üstüne "klavyeyi kapat" düğmesi koyar.
     /// Sayı klavyesinde (decimalPad) "Return" tuşu olmadığından bu düğme olmadan klavye kapanmaz.
+    /// Kaydırınca kapanma bilerek eklenmedi: form bir alana kendiliğinden kaydırınca klavye de kapanıyordu.
     func keyboardDismissable() -> some View {
-        scrollDismissesKeyboard(.interactively)
-            .toolbar {
+        toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button {

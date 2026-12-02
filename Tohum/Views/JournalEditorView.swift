@@ -25,6 +25,16 @@ struct JournalEditorView: View {
     @State private var player = VoicePlayer()
     @State private var micDenied = false
     @State private var previewing: DraftAttachment?
+    @State private var dictation = Dictation()
+    @State private var transcribingID: UUID?
+    @State private var speechError: String?
+    /// Cihazda tanıma yoksa onay sorulurken bekleyen iş.
+    @State private var pendingSpeech: PendingSpeech?
+
+    private enum PendingSpeech {
+        case dictation
+        case note(DraftAttachment)
+    }
 
     static let maxPhotos = 6
     static let maxVoiceNotes = 4
@@ -72,6 +82,7 @@ struct JournalEditorView: View {
                         .focused($textFocused)
                         .accessibilityIdentifier("journalText")
                         .accessibilityLabel(Text("Günlük yazısı"))
+                    dictationRow
                 } header: {
                     Text(verbatim: prompt)
                         .textCase(nil)
@@ -120,6 +131,7 @@ struct JournalEditorView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Vazgeç") {
+                        dictation.stop()
                         recorder.cancel()
                         player.stop()
                         dismiss()
@@ -127,6 +139,7 @@ struct JournalEditorView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Kaydet") {
+                        finishDictation()
                         finishRecording()
                         player.stop()
                         commitAttachments()
@@ -156,6 +169,33 @@ struct JournalEditorView: View {
                 Button("Tamam") {}
             } message: {
                 Text("Ses notu kaydetmek için Ayarlar'dan Tohum'a mikrofon izni verebilirsin.")
+            }
+            .alert(
+                "Konuşma tanıma",
+                isPresented: Binding(get: { speechError != nil }, set: { if !$0 { speechError = nil } })
+            ) {
+                Button("Tamam") {}
+            } message: {
+                Text(verbatim: speechError ?? "")
+            }
+            .confirmationDialog(
+                "Ses Apple'a gönderilsin mi?",
+                isPresented: Binding(get: { pendingSpeech != nil }, set: { if !$0 { pendingSpeech = nil } }),
+                titleVisibility: .visible
+            ) {
+                Button("Devam et") {
+                    UserDefaults.standard.set(true, forKey: SpeechEngine.serverAllowedKey)
+                    let pending = pendingSpeech
+                    pendingSpeech = nil
+                    switch pending {
+                    case .dictation: startDictation()
+                    case .note(let note): transcribe(note)
+                    case nil: break
+                    }
+                }
+                Button("Vazgeç", role: .cancel) { pendingSpeech = nil }
+            } message: {
+                Text("Bu dilde konuşma tanıma telefonda yapılamıyor. Devam edersen ses, yazıya çevrilmek için Apple'ın sunucularına gönderilir.")
             }
             .fullScreenCover(item: $previewing) { photo in
                 PhotoPreview(image: photo.image) { previewing = nil }
@@ -193,6 +233,19 @@ struct JournalEditorView: View {
                     Text(verbatim: VoiceNoteFormat.duration(note.duration))
                         .font(.footnote.monospacedDigit())
                         .foregroundStyle(.secondary)
+                    if transcribingID == note.id {
+                        ProgressView()
+                    } else {
+                        Button {
+                            transcribe(note)
+                        } label: {
+                            Image(systemName: "text.quote").foregroundStyle(.green)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(transcribingID != nil)
+                        .accessibilityLabel(Text("Yazıya dök"))
+                        .accessibilityIdentifier("voiceTranscribe")
+                    }
                     Button {
                         remove(note)
                     } label: {
@@ -201,6 +254,8 @@ struct JournalEditorView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text("Ses notunu sil"))
                 }
+                // Satırın içindeki düğmeler (yazıya dök, sil) kendi kimlikleriyle erişilebilir kalsın.
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("voiceNote")
             }
             if photos.count < Self.maxPhotos {
@@ -227,6 +282,7 @@ struct JournalEditorView: View {
                 Button {
                     textFocused = false
                     player.stop()
+                    finishDictation()
                     Task {
                         if !(await recorder.start()) { micDenied = true }
                     }
@@ -278,6 +334,84 @@ struct JournalEditorView: View {
                   let raw = try? await item.loadTransferable(type: Data.self),
                   let data = JournalPhoto.prepared(raw) else { continue }
             drafts.append(DraftAttachment(kind: .photo, data: data))
+        }
+    }
+
+    // MARK: Dikte ve döküm
+
+    @ViewBuilder
+    private var dictationRow: some View {
+        if dictation.isListening {
+            VStack(alignment: .leading, spacing: 6) {
+                if !dictation.partial.isEmpty {
+                    Text(verbatim: dictation.partial)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("dictationPartial")
+                }
+                Button {
+                    finishDictation()
+                } label: {
+                    Label {
+                        Text("Dikteyi bitir")
+                    } icon: {
+                        Image(systemName: "stop.circle.fill").foregroundStyle(.red)
+                    }
+                }
+                .accessibilityIdentifier("dictateStop")
+            }
+        } else {
+            Button {
+                startDictation()
+            } label: {
+                Label("Konuşarak yaz", systemImage: "mic.badge.plus")
+            }
+            .disabled(recorder.isRecording)
+            .accessibilityIdentifier("dictate")
+        }
+    }
+
+    private func startDictation() {
+        if SpeechEngine.needsServerConsent {
+            pendingSpeech = .dictation
+            return
+        }
+        textFocused = false
+        player.stop()
+        Task {
+            do {
+                try await dictation.start()
+            } catch {
+                speechError = error.localizedDescription
+            }
+        }
+    }
+
+    private func finishDictation() {
+        guard dictation.isListening else { return }
+        text = SpeechText.append(dictation.stop(), to: text)
+    }
+
+    /// Ses notunu yazıya döker ve günlük yazısının sonuna ekler; ses notu yerinde kalır.
+    private func transcribe(_ note: DraftAttachment) {
+        if SpeechEngine.needsServerConsent {
+            pendingSpeech = .note(note)
+            return
+        }
+        player.stop()
+        transcribingID = note.id
+        Task {
+            defer { transcribingID = nil }
+            do {
+                let result = try await SpeechEngine.transcribe(note.data)
+                if result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    speechError = String(localized: "Ses notunda anlaşılır bir konuşma bulunamadı.")
+                } else {
+                    text = SpeechText.append(result, to: text)
+                }
+            } catch {
+                speechError = error.localizedDescription
+            }
         }
     }
 

@@ -8,12 +8,23 @@ final class TohumUITests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
-        // Akşam özeti ayarı cihazda açık kalmış olsa bile testler kapalı durumdan başlar.
-        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-eveningNudge", "NO"]
+        // Akşam özeti ve AI sağlayıcısı simülatörde açık kalmış olsa bile testler kapalı durumdan başlar
+        // (AI açıksa alışkanlık formunda öneri bölümü çıkar ve alanların yeri değişir).
+        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR",
+                               "-eveningNudge", "NO", "-ai.provider", "off"]
         app.launch()
     }
 
     // MARK: Yardımcılar
+
+    /// Klavyenin üstündeki çubuk formun alt kısmını örtüyor; sonraki alana dokunmadan önce klavye kapatılır.
+    private func hideKeyboard() {
+        let button = app.buttons["dismissKeyboard"]
+        if button.exists {
+            button.tap()
+            _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 3)
+        }
+    }
 
     private func attachScreenshot(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
@@ -234,6 +245,118 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Henüz alışkanlık yok"].waitForExistence(timeout: 5))
     }
 
+    func testDictationAndVoiceNoteTranscript() {
+        app.tabBars.buttons["Günlük"].tap()
+        app.buttons["Bugünü yaz"].tap()
+        let editor = app.textViews["journalText"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+
+        // Dikte (testte mikrofon yerine sahte metin).
+        app.buttons["dictate"].tap()
+        XCTAssertTrue(app.staticTexts["dictationPartial"].waitForExistence(timeout: 5))
+        attachScreenshot("dikte")
+        app.buttons["dictateStop"].tap()
+        XCTAssertEqual(editor.value as? String, "Dikte denemesi")
+
+        // Ses notu kaydedip yazıya dök: metin yazının sonuna yeni satırda eklenir.
+        app.swipeUp()
+        app.buttons["voiceRecord"].tap()
+        XCTAssertTrue(app.buttons["voiceStop"].waitForExistence(timeout: 5))
+        sleep(1)
+        app.buttons["voiceStop"].tap()
+        let transcribe = app.buttons["voiceTranscribe"]
+        XCTAssertTrue(transcribe.waitForExistence(timeout: 5))
+        transcribe.tap()
+        let expected = NSPredicate(format: "value == %@", "Dikte denemesi\nSes notu dökümü")
+        expectation(for: expected, evaluatedWith: editor)
+        waitForExpectations(timeout: 5)
+        attachScreenshot("ses-notu-dokumu")
+        app.buttons["Kaydet"].tap()
+        XCTAssertTrue(app.navigationBars["Günlük"].waitForExistence(timeout: 5))
+    }
+
+    func testMemoryFromLastMonth() {
+        app.tabBars.buttons["Günlük"].tap()
+        // Bir ay önceki güne ruh hali takviminden kayıt yaz.
+        let calendar = Calendar.current
+        let lastMonth = calendar.date(byAdding: .month, value: -1, to: calendar.startOfDay(for: Date()))!
+        let dayNumber = calendar.component(.day, from: lastMonth)
+        app.buttons["Ruh hali takvimi"].tap()
+        XCTAssertTrue(app.staticTexts["moodCalendarMonth"].waitForExistence(timeout: 5))
+        app.buttons["Önceki ay"].tap()
+        app.buttons["moodDay\(dayNumber)"].tap()
+        let editor = app.textViews["journalText"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        editor.tap()
+        editor.typeText("Gecen ayin notu.")
+        app.buttons["Kaydet"].tap()
+        app.buttons["Bitti"].tap()
+
+        XCTAssertTrue(app.staticTexts["Geçmişte bugün"].waitForExistence(timeout: 5)
+                      || app.staticTexts["GEÇMİŞTE BUGÜN"].exists)
+        XCTAssertTrue(app.staticTexts["Geçen ay bugün"].exists)
+        attachScreenshot("gecmiste-bugun")
+    }
+
+    func testAIHabitSuggestionsWithStub() {
+        app.terminate()
+        app.launchArguments.append("-uiTestingAI")
+        app.launch()
+        addHabit("Kitap oku")
+
+        app.buttons["Alışkanlık ekle"].tap()
+        let ask = app.buttons["aiSuggest"]
+        if !ask.waitForExistence(timeout: 5) { app.swipeUp() }
+        XCTAssertTrue(ask.waitForExistence(timeout: 5))
+        ask.tap()
+        // Sahte yanıt: "Esneme yap", "Kitap oku" (zaten var, elenir), "Erken kalk".
+        let first = app.buttons["aiSuggestion-0"]
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["aiSuggestion-1"].exists)
+        XCTAssertFalse(app.buttons["aiSuggestion-2"].exists)
+        attachScreenshot("ai-aliskanlik-onerisi")
+        first.tap()
+        app.swipeDown()
+        XCTAssertEqual(app.textFields["Alışkanlığın adı"].value as? String, "Esneme yap")
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(app.staticTexts["Esneme yap"].waitForExistence(timeout: 5))
+    }
+
+    func testJournalLockHidesJournalAfterBackground() {
+        app.tabBars.buttons["Günlük"].tap()
+        let toggle = app.buttons["journalLockToggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertEqual(toggle.label, "Günlüğü kilitle")
+        toggle.tap()
+        // Testte kimlik doğrulama hep başarılıdır.
+        let enabled = NSPredicate(format: "label == %@", "Günlük kilidini kapat")
+        expectation(for: enabled, evaluatedWith: toggle)
+        waitForExpectations(timeout: 5)
+        XCTAssertTrue(app.buttons["Bugünü yaz"].exists)
+
+        // Arka plana geçip dönünce günlük kilitli gelir.
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        let unlock = app.buttons["journalUnlock"]
+        XCTAssertTrue(unlock.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Bugünü yaz"].exists)
+        attachScreenshot("gunluk-kilitli")
+        unlock.tap()
+        XCTAssertTrue(app.buttons["Bugünü yaz"].waitForExistence(timeout: 5))
+    }
+
+    func testAutoBackupAndPDFExportButtons() {
+        app.tabBars.buttons["İstatistik"].tap()
+        app.buttons["Veriler"].tap()
+        XCTAssertTrue(app.buttons["exportPDF"].waitForExistence(timeout: 5))
+        app.swipeUp()
+        XCTAssertTrue(app.switches["autoBackupToggle"].exists)
+        app.buttons["autoBackupNow"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["autoBackupLast"].waitForExistence(timeout: 5))
+        attachScreenshot("otomatik-yedek")
+        app.buttons["Bitti"].tap()
+    }
+
     func testTemplateFillsTheForm() {
         app.buttons["Alışkanlık ekle"].tap()
         XCTAssertTrue(app.staticTexts["Şablondan başla"].waitForExistence(timeout: 5))
@@ -304,6 +427,7 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText("Koşu")
+        hideKeyboard()
         app.buttons["icon-figure.run"].tap()
         app.buttons["color-orange"].tap()
         attachScreenshot("form-simge-renk")
@@ -315,7 +439,9 @@ final class TohumUITests: XCTestCase {
             swipes += 1
         }
         goal.switches.firstMatch.exists ? goal.switches.firstMatch.tap() : goal.tap()
-        XCTAssertTrue(app.staticTexts["20 kez"].waitForExistence(timeout: 5))
+        let goalCount = app.staticTexts["20 kez"]
+        if !goalCount.waitForExistence(timeout: 3) { app.swipeUp() }
+        XCTAssertTrue(goalCount.waitForExistence(timeout: 5))
         attachScreenshot("form-hedef")
         app.buttons["Ekle"].tap()
 
@@ -485,6 +611,12 @@ final class TohumUITests: XCTestCase {
     }
 
     func testAISettingsScreen() {
+        // Sağlayıcı seçimi kaydedilebilsin diye "kapalı" başlatma argümanı olmadan açılır.
+        app.terminate()
+        if let index = app.launchArguments.firstIndex(of: "-ai.provider") {
+            app.launchArguments.removeSubrange(index...index + 1)
+        }
+        app.launch()
         app.tabBars.buttons["Günlük"].tap()
         app.buttons["AI ayarları"].tap()
         XCTAssertTrue(app.navigationBars["AI ayarları"].waitForExistence(timeout: 5))
@@ -689,6 +821,7 @@ final class TohumUITests: XCTestCase {
             XCTAssertTrue(target.waitForExistence(timeout: 5))
             target.tap()
             target.typeText("2")
+            self.hideKeyboard()
             let unit = self.app.textFields["countUnit"]
             unit.tap()
             unit.typeText("bardak")
@@ -774,6 +907,7 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText(name)
+        hideKeyboard()
         if let kind {
             app.segmentedControls["kindPicker"].buttons[kind].tap()
         }

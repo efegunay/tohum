@@ -284,7 +284,7 @@ enum Backup {
 
 /// Dosyalar'a kaydetmek için belge sarmalayıcısı.
 struct BackupDocument: FileDocument {
-    static var readableContentTypes: [UTType] { [.json, .commaSeparatedText] }
+    static var readableContentTypes: [UTType] { [.json, .commaSeparatedText, .pdf] }
 
     var data: Data
 

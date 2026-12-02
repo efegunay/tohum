@@ -15,6 +15,8 @@ struct DataView: View {
     @State private var importing = false
     @State private var message: String?
     @State private var showingMessage = false
+    @AppStorage(AutoBackup.enabledKey) private var autoBackup = false
+    @State private var lastBackup = AutoBackup.lastRun
 
     var body: some View {
         NavigationStack {
@@ -32,10 +34,37 @@ struct DataView: View {
                         Label("Tablo olarak dışa aktar (CSV)", systemImage: "tablecells")
                     }
                     .accessibilityIdentifier("exportCSV")
+                    Button {
+                        exportPDF()
+                    } label: {
+                        Label("Günlüğü PDF olarak dışa aktar", systemImage: "doc.richtext")
+                    }
+                    .accessibilityIdentifier("exportPDF")
                 } header: {
                     Text("Dışa aktar")
                 } footer: {
-                    Text("Yedek; alışkanlıkları, işaretleri, günlük yazılarını ve odak oturumlarını içerir. Fotoğraf ve ses notları yedeğe girmez. CSV yalnızca işaretleri içerir ve tablo uygulamalarında açılır.")
+                    Text("Yedek; alışkanlıkları, işaretleri, günlük yazılarını ve odak oturumlarını içerir. Fotoğraf ve ses notları yedeğe girmez. CSV yalnızca işaretleri içerir ve tablo uygulamalarında açılır. PDF, günlük yazılarını okunur bir belge olarak verir.")
+                }
+
+                Section {
+                    Toggle("Otomatik haftalık yedek", isOn: $autoBackup)
+                        .accessibilityIdentifier("autoBackupToggle")
+                    if let lastBackup {
+                        LabeledContent("Son yedek") {
+                            Text(lastBackup, format: .dateTime.day().month().year().hour().minute())
+                        }
+                        .accessibilityIdentifier("autoBackupLast")
+                    }
+                    Button {
+                        backupNow()
+                    } label: {
+                        Label("Şimdi yedekle", systemImage: "arrow.clockwise")
+                    }
+                    .accessibilityIdentifier("autoBackupNow")
+                } header: {
+                    Text("Otomatik yedek")
+                } footer: {
+                    Text("Açarsan Tohum haftada bir, uygulamayı açtığında Dosyalar uygulamasındaki Tohum klasörüne bir yedek yazar ve son dört yedeği tutar. Dosyalar şifrelenmez; günlük kilidi bu dosyaları korumaz.")
                 }
 
                 Section {
@@ -82,7 +111,46 @@ struct DataView: View {
         }
     }
 
+    private func backupNow() {
+        do {
+            try AutoBackup.runNow(in: context)
+            lastBackup = AutoBackup.lastRun
+        } catch {
+            show(error.localizedDescription)
+        }
+    }
+
+    /// Günlük kilitliyse, günlüğü içeren dosyalar kimlik doğrulanmadan dışarı verilmez.
+    private func confirmIdentity() async -> Bool {
+        guard JournalLock.shared.isEnabled else { return true }
+        return await JournalLock.authenticate(reason: String(localized: "Günlüğünü dışa aktarmak için"))
+    }
+
+    private func exportPDF() {
+        Task {
+            guard await confirmIdentity() else { return }
+            let entries = ((try? context.fetch(FetchDescriptor<JournalEntry>())) ?? []).map {
+                JournalPDF.Entry(date: $0.date, mood: $0.mood, prompt: $0.prompt, text: $0.text)
+            }
+            document = BackupDocument(data: JournalPDF.render(entries: entries))
+            exportType = .pdf
+            exportName = Backup.fileName(extension: "pdf")
+            exporting = true
+        }
+    }
+
     private func export(json: Bool) {
+        if json {
+            Task {
+                guard await confirmIdentity() else { return }
+                write(json: true)
+            }
+        } else {
+            write(json: false)
+        }
+    }
+
+    private func write(json: Bool) {
         let file = Backup.make(in: context)
         do {
             if json {

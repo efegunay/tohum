@@ -50,7 +50,18 @@ struct JournalView: View {
         entries.filter { !Calendar.current.isDateInToday($0.date) }
     }
 
+    @State private var lock = JournalLock.shared
+    @State private var lockUnavailable = false
+
     var body: some View {
+        if lock.isLocked {
+            JournalLockedView(lock: lock)
+        } else {
+            unlocked
+        }
+    }
+
+    private var unlocked: some View {
         NavigationStack {
             List {
                 if isSearching {
@@ -65,9 +76,28 @@ struct JournalView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Ruh hali takvimi", systemImage: "calendar") { showingMoodCalendar = true }
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        Task {
+                            if await lock.setEnabled(!lock.isEnabled) == .unavailable { lockUnavailable = true }
+                        }
+                    } label: {
+                        Label {
+                            lock.isEnabled ? Text("Günlük kilidini kapat") : Text("Günlüğü kilitle")
+                        } icon: {
+                            Image(systemName: lock.isEnabled ? "lock.fill" : "lock.open")
+                        }
+                    }
+                    .accessibilityIdentifier("journalLockToggle")
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button("AI ayarları", systemImage: "sparkles") { showingAISettings = true }
                 }
+            }
+            .alert("Kilit kurulamadı", isPresented: $lockUnavailable) {
+                Button("Tamam") {}
+            } message: {
+                Text("Günlük kilidi için telefonda parola, Face ID ya da Touch ID açık olmalı.")
             }
             .sheet(item: $editingDate) { item in
                 JournalEditorView(date: item.date)
@@ -127,6 +157,8 @@ struct JournalView: View {
                     Text("Bugün")
                 }
 
+                memoriesSection
+
                 if JournalAI.isEnabled || weeklySummary != nil {
                     weeklySection
                 }
@@ -144,6 +176,37 @@ struct JournalView: View {
                         Text("Önceki günler")
                     }
                 }
+    }
+
+    /// "Geçmişte bugün": aynı günün önceki aylardaki ve yıllardaki kayıtları.
+    @ViewBuilder
+    private var memoriesSection: some View {
+        let calendar = Calendar.current
+        let byDay = Dictionary(
+            entries.filter { !$0.text.isEmpty || !$0.mood.isEmpty }.map { (calendar.startOfDay(for: $0.date), $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let memories = JournalMemories.find(writtenDays: Set(byDay.keys), today: Date(), calendar: calendar)
+        if !memories.isEmpty {
+            Section {
+                ForEach(memories) { memory in
+                    if let entry = byDay[memory.date] {
+                        Button { editingDate = EditingDate(date: entry.date) } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(verbatim: memory.distance.title)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.green)
+                                JournalEntryRow(entry: entry, showsDate: true, attachments: counts(for: entry))
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("memory")
+                    }
+                }
+            } header: {
+                Text("Geçmişte bugün")
+            }
+        }
     }
 
     /// Son yedi günün günlük yazıları ve alışkanlıklarından AI özeti. Yalnızca düğmeye basınca gönderilir.
@@ -278,4 +341,30 @@ private struct JournalEntryRow: View {
 #Preview {
     JournalView()
         .modelContainer(try! SharedStore.inMemoryContainer())
+}
+
+/// Günlük kilitliyken görünen ekran. Açılınca kimlik doğrulamayı kendisi ister.
+struct JournalLockedView: View {
+    let lock: JournalLock
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "lock.fill")
+                .font(.system(size: 48))
+                .foregroundStyle(.green)
+            Text("Günlük kilitli")
+                .font(.title2.weight(.semibold))
+            Button("Kilidi aç") {
+                Task { await lock.unlock() }
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.green)
+            .accessibilityIdentifier("journalUnlock")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .task {
+            // Testlerde kilit ekranı görülebilsin diye kendiliğinden açılmaz.
+            if JournalLock.autoPrompts { await lock.unlock() }
+        }
+    }
 }

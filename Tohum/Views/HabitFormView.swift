@@ -44,6 +44,10 @@ struct HabitFormView: View {
     @State private var goalTarget: Int
     @State private var goalDays: Int
     @State private var restartGoal = false
+    /// AI'dan istenen alışkanlık önerileri (yalnızca düğmeye basınca).
+    @State private var suggestions: [String] = []
+    @State private var suggestionsLoading = false
+    @State private var suggestionsError: String?
 
     private let icons = HabitIcons.all
     private let goalDayOptions = [7, 14, 21, 30, 60, 90]
@@ -208,6 +212,9 @@ struct HabitFormView: View {
                         .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 0))
                     } header: {
                         Text("Şablondan başla")
+                    }
+                    if JournalAI.isEnabled {
+                        suggestionSection
                     }
                 }
                 Section {
@@ -407,6 +414,77 @@ struct HabitFormView: View {
     }
 
     /// Şablon formu doldurur; kullanıcı kaydetmeden önce her şeyi değiştirebilir.
+    private var suggestionSection: some View {
+        Section {
+            if !suggestions.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Array(suggestions.enumerated()), id: \.offset) { index, suggestion in
+                            Button {
+                                name = suggestion
+                            } label: {
+                                Text(verbatim: suggestion)
+                                    .font(.subheadline)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
+                                    .background(Color.purple.opacity(0.15), in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("aiSuggestion-\(index)")
+                        }
+                    }
+                }
+            }
+            if let suggestionsError {
+                Label { Text(verbatim: suggestionsError) } icon: {
+                    Image(systemName: "exclamationmark.triangle").foregroundStyle(.orange)
+                }
+                .font(.footnote)
+            }
+            Button {
+                Task { await requestSuggestions() }
+            } label: {
+                HStack {
+                    Label {
+                        suggestions.isEmpty ? Text("AI'dan öneri al") : Text("Yeni öneriler al")
+                    } icon: {
+                        Image(systemName: "sparkles")
+                    }
+                    if suggestionsLoading {
+                        Spacer()
+                        ProgressView()
+                    }
+                }
+            }
+            .disabled(suggestionsLoading)
+            .accessibilityIdentifier("aiSuggest")
+        } footer: {
+            Text("Dokununca yalnızca alışkanlıklarının adları seçtiğin AI'a gönderilir. Günlüğün ve Sağlık verilerin gönderilmez.")
+        }
+    }
+
+    @MainActor
+    private func requestSuggestions() async {
+        suggestionsError = nil
+        suggestionsLoading = true
+        defer { suggestionsLoading = false }
+        let existing = habits.filter { !$0.isArchived }.map(\.name)
+        do {
+            let response = try await JournalAI.commenter().respond(
+                instructions: HabitSuggestionPrompt.instructions,
+                message: HabitSuggestionPrompt.message(existing: existing)
+            )
+            let parsed = HabitSuggestionPrompt.parse(response, existing: existing)
+            if parsed.isEmpty {
+                suggestionsError = String(localized: "Modelden öneri gelmedi. Yeniden dene.")
+            } else {
+                suggestions = parsed
+            }
+        } catch {
+            suggestionsError = error.localizedDescription
+        }
+    }
+
     private func apply(_ template: HabitTemplate) {
         name = template.name
         if icons.contains(template.icon) { icon = template.icon }

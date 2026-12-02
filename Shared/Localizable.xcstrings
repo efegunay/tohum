@@ -3496,16 +3496,6 @@
         }
       }
     },
-    "Yedek; alışkanlıkları, işaretleri, günlük yazılarını ve odak oturumlarını içerir. Fotoğraf ve ses notları yedeğe girmez. CSV yalnızca işaretleri içerir ve tablo uygulamalarında açılır.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The backup contains habits, check-ins, journal entries and focus sessions. Photos and voice notes are not included. The CSV contains check-ins only and opens in spreadsheet apps."
-          }
-        }
-      }
-    },
     "Yedekten geri yükle": {
       "localizations": {
         "en": {
@@ -4586,6 +4576,386 @@
           "stringUnit": {
             "state": "translated",
             "value": "On days you felt good the average was %1$@, on low days %2$@."
+          }
+        }
+      }
+    },
+    "Konuşma tanıma izni kapalı. Ayarlar'dan Tohum'a izin verebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition is not allowed. You can allow Tohum in Settings."
+          }
+        }
+      }
+    },
+    "Konuşma tanıma şu anda bu dilde kullanılamıyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition is not available in this language right now."
+          }
+        }
+      }
+    },
+    "%lld ay önce bugün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld months ago today"
+          }
+        }
+      }
+    },
+    "Geçen yıl bugün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A year ago today"
+          }
+        }
+      }
+    },
+    "%lld yıl önce bugün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld years ago today"
+          }
+        }
+      }
+    },
+    "Konuşma tanıma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition"
+          }
+        }
+      }
+    },
+    "Ses Apple'a gönderilsin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send audio to Apple?"
+          }
+        }
+      }
+    },
+    "Bu dilde konuşma tanıma telefonda yapılamıyor. Devam edersen ses, yazıya çevrilmek için Apple'ın sunucularına gönderilir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition for this language cannot run on the phone. If you continue, the audio is sent to Apple's servers to be turned into text."
+          }
+        }
+      }
+    },
+    "Yazıya dök": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribe"
+          }
+        }
+      }
+    },
+    "Dikteyi bitir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop dictation"
+          }
+        }
+      }
+    },
+    "Konuşarak yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write by speaking"
+          }
+        }
+      }
+    },
+    "Ses notunda anlaşılır bir konuşma bulunamadı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No clear speech was found in the voice note."
+          }
+        }
+      }
+    },
+    "Geçmişte bugün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this day"
+          }
+        }
+      }
+    },
+    "AI'dan öneri al": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get AI suggestions"
+          }
+        }
+      }
+    },
+    "Yeni öneriler al": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get new suggestions"
+          }
+        }
+      }
+    },
+    "Dokununca yalnızca alışkanlıklarının adları seçtiğin AI'a gönderilir. Günlüğün ve Sağlık verilerin gönderilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you tap, only the names of your habits are sent to the AI you chose. Your journal and Health data are not sent."
+          }
+        }
+      }
+    },
+    "Modelden öneri gelmedi. Yeniden dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned no suggestions. Try again."
+          }
+        }
+      }
+    },
+    "Geçen ay bugün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A month ago today"
+          }
+        }
+      }
+    },
+    "Günlüğünü açmak için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To open your journal"
+          }
+        }
+      }
+    },
+    "Günlük kilidini açmak için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To turn on the journal lock"
+          }
+        }
+      }
+    },
+    "Günlük kilidini kapatmak için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To turn off the journal lock"
+          }
+        }
+      }
+    },
+    "Günlüğünü dışa aktarmak için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To export your journal"
+          }
+        }
+      }
+    },
+    "Tohum Günlüğü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum Journal"
+          }
+        }
+      }
+    },
+    "Henüz günlük yazısı yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No journal entries yet."
+          }
+        }
+      }
+    },
+    "Günlüğü PDF olarak dışa aktar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export journal as PDF"
+          }
+        }
+      }
+    },
+    "Yedek; alışkanlıkları, işaretleri, günlük yazılarını ve odak oturumlarını içerir. Fotoğraf ve ses notları yedeğe girmez. CSV yalnızca işaretleri içerir ve tablo uygulamalarında açılır. PDF, günlük yazılarını okunur bir belge olarak verir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup contains habits, marks, journal entries and focus sessions. Photos and voice notes are not included. CSV contains only marks and opens in spreadsheet apps. PDF gives your journal entries as a readable document."
+          }
+        }
+      }
+    },
+    "Otomatik haftalık yedek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic weekly backup"
+          }
+        }
+      }
+    },
+    "Son yedek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last backup"
+          }
+        }
+      }
+    },
+    "Şimdi yedekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up now"
+          }
+        }
+      }
+    },
+    "Otomatik yedek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic backup"
+          }
+        }
+      }
+    },
+    "Açarsan Tohum haftada bir, uygulamayı açtığında Dosyalar uygulamasındaki Tohum klasörüne bir yedek yazar ve son dört yedeği tutar. Dosyalar şifrelenmez; günlük kilidi bu dosyaları korumaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on, once a week when you open the app Tohum writes a backup to the Tohum folder in the Files app and keeps the last four. The files are not encrypted; the journal lock does not protect them."
+          }
+        }
+      }
+    },
+    "Günlük kilidini kapat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off journal lock"
+          }
+        }
+      }
+    },
+    "Günlüğü kilitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock journal"
+          }
+        }
+      }
+    },
+    "Kilit kurulamadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not set the lock"
+          }
+        }
+      }
+    },
+    "Günlük kilidi için telefonda parola, Face ID ya da Touch ID açık olmalı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The journal lock needs a passcode, Face ID or Touch ID set up on the phone."
+          }
+        }
+      }
+    },
+    "Günlük kilitli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal locked"
+          }
+        }
+      }
+    },
+    "Kilidi aç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        }
+      }
+    },
+    "Yedek; alışkanlıkları, işaretleri, günlük yazılarını ve odak oturumlarını içerir. Fotoğraf ve ses notları yedeğe girmez. CSV yalnızca işaretleri içerir ve tablo uygulamalarında açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup contains habits, check-ins, journal entries and focus sessions. Photos and voice notes are not included. The CSV contains check-ins only and opens in spreadsheet apps."
           }
         }
       }
