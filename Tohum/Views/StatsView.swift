@@ -103,6 +103,7 @@ private struct HabitStatsCard: View {
                 Divider()
                 StatTile(value: Text(stats.completionRate, format: .percent.precision(.fractionLength(0))), label: Text("Son 30 gün"))
             }
+            .fixedSize(horizontal: false, vertical: true)
 
             // Liste satırında tembel ızgara geç boyutlanıp kaydırma yerini oynatıyordu; düz ızgara.
             Grid(horizontalSpacing: 4, verticalSpacing: 4) {
@@ -111,12 +112,13 @@ private struct HabitStatsCard: View {
                         ForEach(start..<min(start + 7, stats.recentDays.count), id: \.self) { index in
                             RoundedRectangle(cornerRadius: 3)
                                 .fill(stats.recentDays[index] ? Color.green : Color.secondary.opacity(0.15))
-                                .aspectRatio(1, contentMode: .fit)
                         }
                     }
                 }
             }
-            // iPad'de kareler dev olmasın; iPhone'da satır zaten bu genişlikte.
+            // Yüksekliği genişlikten gelsin (7 sütun, 5 satır kare); yoksa satır boyu şişip
+            // üstteki sayı kutularını uzatıyordu. iPad'de kareler dev olmasın diye en fazla 380.
+            .aspectRatio(7.0 / 5.0, contentMode: .fit)
             .frame(maxWidth: 380, alignment: .leading)
             .accessibilityElement()
             .accessibilityLabel(Text("Son 5 haftada \(stats.recentDays.filter { $0 }.count) gün tamamlandı"))
