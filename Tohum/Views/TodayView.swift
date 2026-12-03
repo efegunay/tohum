@@ -20,6 +20,7 @@ struct TodayView: View {
     @State private var focusing: Habit?
     @State private var showingNotificationSettings = false
     @State private var showingQuickLog = false
+    @State private var showingModules = false
     @State private var showingShared = false
     /// Uygulama kapanınca yarım kalan odak oturumu (varsa); kullanıcıya sorulur.
     @State private var interruptedFocus: FocusSnapshot?
@@ -152,8 +153,14 @@ struct TodayView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Alışkanlık ekle", systemImage: "plus") { showingAdd = true }
                 }
+                if ModuleState.shared.isOn(.shared) {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Ortak alışkanlıklar", systemImage: "person.2") { showingShared = true }
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Ortak alışkanlıklar", systemImage: "person.2") { showingShared = true }
+                    Button("Modüller", systemImage: "square.grid.2x2") { showingModules = true }
+                        .accessibilityIdentifier("openModules")
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Bildirim ayarları", systemImage: "bell") { showingNotificationSettings = true }
@@ -175,10 +182,15 @@ struct TodayView: View {
                 SharedHabitsView()
             }
             .onReceive(NotificationCenter.default.publisher(for: .sharedHabitsInviteAccepted)) { _ in
+                // Davet kabul edildiyse ortak alışkanlıklar modülü kendiliğinden açılır.
+                AppModules.set(.shared, true)
                 showingShared = true
             }
             .sheet(isPresented: $showingQuickLog, onDismiss: { refreshToken = UUID() }) {
                 QuickLogView()
+            }
+            .sheet(isPresented: $showingModules) {
+                ModulesView()
             }
             .sheet(isPresented: $showingNotificationSettings) {
                 NotificationSettingsView()
@@ -331,8 +343,10 @@ struct TodayView: View {
             .swipeActions(edge: .leading) {
                 Button("Düzenle", systemImage: "pencil") { editing = habit }
                     .tint(.blue)
-                Button("Odaklan", systemImage: "timer") { focusing = habit }
-                    .tint(.green)
+                if ModuleState.shared.isOn(.focus) {
+                    Button("Odaklan", systemImage: "timer") { focusing = habit }
+                        .tint(.green)
+                }
                 if offersWorkout(habit) {
                     startWorkoutButton(for: habit).tint(.orange)
                 }
@@ -346,7 +360,9 @@ struct TodayView: View {
                     .tint(.gray)
             }
             .contextMenu {
-                Button("Odaklan", systemImage: "timer") { focusing = habit }
+                if ModuleState.shared.isOn(.focus) {
+                    Button("Odaklan", systemImage: "timer") { focusing = habit }
+                }
                 if offersWorkout(habit) {
                     startWorkoutButton(for: habit)
                 }

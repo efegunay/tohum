@@ -38,7 +38,10 @@ struct QuickLogView: View {
                 if !day.entries.isEmpty {
                     Section {
                         Button("Son eklemeyi geri al", systemImage: "arrow.uturn.backward") {
-                            Task { day = await QuickLog.undoLast() }
+                            Task {
+                                day = await QuickLog.undoLast()
+                                await HealthSync.syncToday(in: context)
+                            }
                         }
                         .accessibilityIdentifier("intakeUndo")
                     }
@@ -48,7 +51,7 @@ struct QuickLogView: View {
                         Toggle("Su ve kafeini Sağlık'a yaz", isOn: $writesToHealth)
                             .accessibilityIdentifier("intakeHealthToggle")
                     } footer: {
-                        Text("Açarsan her ekleme Sağlık uygulamasına da yazılır; suya bağlı alışkanlığın böylece kendiliğinden ilerler. Kapalıyken sayaç yalnızca Tohum'da durur.")
+                        Text("Açarsan her ekleme Sağlık uygulamasına da yazılır. Su alışkanlığın her iki durumda da ilerler; başka uygulamadan Sağlık'a giren su da sayılır, aynı su iki kez sayılmaz.")
                     }
                 }
             }
@@ -83,7 +86,7 @@ struct QuickLogView: View {
                     Button {
                         Task {
                             day = await QuickLog.add(drink)
-                            // Suya bağlı bir alışkanlık varsa hedefi dolduysa hemen işaretlensin.
+                            // Su alışkanlığı varsa ilerlesin, hedef dolduysa hemen işaretlensin.
                             if drink.kind == .water { await HealthSync.syncToday(in: context) }
                         }
                     } label: {

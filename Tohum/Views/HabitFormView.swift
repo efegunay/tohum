@@ -29,6 +29,9 @@ struct HabitFormView: View {
     /// Bağlı Sağlık verisi; boş metin "yok" demek.
     @State private var metricRaw: String
     @State private var targetText: String
+    /// Su alışkanlığı: damla düğmesiyle eklenen su ilerletir, hedef litre.
+    @State private var isWater: Bool
+    @State private var waterTargetText: String
     /// Antrenman alışkanlığının türü (0: her tür) ve saat aralığı.
     @State private var workoutTypeRaw: Int
     @State private var windowOn: Bool
@@ -55,7 +58,7 @@ struct HabitFormView: View {
 
     private var signature: String {
         [name, icon, "\(reminderOn)", "\(reminderTime)", frequencyMode, "\(weekdays.sorted())", "\(timesPerWeek)",
-         kind.rawValue, countTargetText, unit, dayPartRaw, metricRaw, targetText, "\(workoutTypeRaw)",
+         kind.rawValue, countTargetText, unit, dayPartRaw, metricRaw, targetText, "\(isWater)", waterTargetText, "\(workoutTypeRaw)",
          "\(windowOn)", "\(windowStart)", "\(windowEnd)", "\(bedtimeTarget)", colorRaw,
          "\(goalOn)", "\(goalTarget)", "\(goalDays)", "\(restartGoal)"].joined(separator: "|")
     }
@@ -102,7 +105,11 @@ struct HabitFormView: View {
         _windowOn = State(initialValue: hasWindow)
         _windowStart = State(initialValue: Self.date(fromMinute: hasWindow ? habit?.windowStartMinute ?? 300 : 300))
         _windowEnd = State(initialValue: Self.date(fromMinute: hasWindow ? habit?.windowEndMinute ?? 660 : 660))
-        let metric = HealthMetric(typeIdentifier: habit?.healthKitTypeIdentifier)
+        let stored = HealthMetric(typeIdentifier: habit?.healthKitTypeIdentifier)
+        let water = stored == .water
+        _isWater = State(initialValue: water)
+        _waterTargetText = State(initialValue: water ? Self.targetString(habit?.targetValue ?? 2) : "")
+        let metric = water ? nil : stored
         _metricRaw = State(initialValue: metric?.rawValue ?? "")
         _targetText = State(initialValue: metric == nil || metric?.targetIsClockTime == true ? "" : Self.targetString(habit?.targetValue ?? 0))
         let bedtimeValue = metric == .bedtime ? (habit?.targetValue ?? HealthMetric.bedtime.defaultTarget) : HealthMetric.bedtime.defaultTarget
@@ -111,7 +118,42 @@ struct HabitFormView: View {
     }
 
     /// Sağlık verisi yalnızca işaretlenen alışkanlıklara bağlanır.
-    private var metric: HealthMetric? { kind == .check ? HealthMetric(rawValue: metricRaw) : nil }
+    private var metric: HealthMetric? {
+        if isWater { return .water }
+        guard kind == .check, let chosen = HealthMetric(rawValue: metricRaw), chosen != .water else { return nil }
+        return chosen
+    }
+
+    /// Tür seçicisi: su, işaretlenen bir alışkanlığın özel hâlidir.
+    private var kindChoice: Binding<String> {
+        Binding {
+            isWater ? "water" : kind.rawValue
+        } set: { value in
+            if value == "water" {
+                kind = .check
+                isWater = true
+                metricRaw = ""
+                if waterTargetText.isEmpty { waterTargetText = Self.targetString(HealthMetric.water.defaultTarget) }
+            } else {
+                isWater = false
+                kind = HabitKind(rawValue: value) ?? .check
+            }
+        }
+    }
+
+    /// Sağlık seçeneği (Adım, Hareket, Antrenman, Uyku); seçilince ilk ölçüsü gelir.
+    private var healthChoice: Binding<String> {
+        Binding {
+            guard let chosen = HealthMetric(rawValue: metricRaw) else { return "" }
+            return HealthChoice(metric: chosen)?.rawValue ?? chosen.rawValue
+        } set: { value in
+            if let choice = HealthChoice(rawValue: value) {
+                metricRaw = choice.metrics[0].rawValue
+            } else {
+                metricRaw = value
+            }
+        }
+    }
 
     /// Alışkanlığın elle işaretlendiği olağan saat (yeterli kayıt varsa).
     private var usualMinute: Int? {
@@ -234,10 +276,11 @@ struct HabitFormView: View {
                     }
                 }
                 Section {
-                    Picker("Tür", selection: $kind) {
-                        Text("İşaretle").tag(HabitKind.check)
-                        Text("Say").tag(HabitKind.count)
-                        Text("Bırak").tag(HabitKind.quit)
+                    Picker("Tür", selection: kindChoice) {
+                        Text("İşaretle").tag(HabitKind.check.rawValue)
+                        Text("Say").tag(HabitKind.count.rawValue)
+                        Text("Su").tag("water")
+                        Text("Bırak").tag(HabitKind.quit.rawValue)
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("kindPicker")
@@ -256,6 +299,18 @@ struct HabitFormView: View {
                             .textInputAutocapitalization(.never)
                             .accessibilityIdentifier("countUnit")
                     }
+                    if isWater {
+                        HStack {
+                            Text("Günlük hedef")
+                            Spacer()
+                            TextField("2", text: $waterTargetText)
+                                .keyboardType(.decimalPad)
+                                .multilineTextAlignment(.trailing)
+                                .frame(maxWidth: 80)
+                                .accessibilityIdentifier("waterTarget")
+                            Text(verbatim: "L").foregroundStyle(.secondary)
+                        }
+                    }
                     Picker("Günün bölümü", selection: $dayPartRaw) {
                         Text("Fark etmez").tag("")
                         ForEach(DayPart.allCases) { part in
@@ -267,6 +322,8 @@ struct HabitFormView: View {
                     Text("Tür")
                 } footer: {
                     switch kind {
+                    case .check where isWater:
+                        Text("Bugün ekranındaki damla düğmesiyle, su widget'ıyla ya da Kontrol Merkezi'nden eklediğin her bardak ilerletir; hedefe ulaşınca gün kendiliğinden işaretlenir. Başka bir uygulamadan Sağlık'a giren su da sayılır, aynı su iki kez sayılmaz.")
                     case .check:
                         Text("Günde bir kez işaretlenir.")
                     case .count:
@@ -350,13 +407,27 @@ struct HabitFormView: View {
                 .onChange(of: goalDays) { _, days in
                     goalTarget = min(goalTarget, days)
                 }
-                if HealthSync.reader.isAvailable, kind == .check {
+                if HealthSync.reader.isAvailable, kind == .check, !isWater {
                     Section {
-                        Picker("Sağlık verisi", selection: $metricRaw) {
+                        Picker("Sağlık verisi", selection: healthChoice) {
                             Text("Yok").tag("")
-                            ForEach(HealthMetric.allCases) { option in
+                            ForEach(HealthChoice.allCases) { option in
                                 Text(verbatim: option.title).tag(option.rawValue)
                             }
+                            // Eski sürümde seçilmiş, artık sunulmayan veri (aktif enerji) görünür kalsın.
+                            if let legacy = HealthMetric(rawValue: metricRaw), HealthChoice(metric: legacy) == nil {
+                                Text(verbatim: legacy.title).tag(legacy.rawValue)
+                            }
+                        }
+                        .accessibilityIdentifier("healthChoice")
+                        if let metric, let choice = HealthChoice(metric: metric), choice.metrics.count > 1 {
+                            Picker("Ölçü", selection: $metricRaw) {
+                                ForEach(choice.metrics) { option in
+                                    Text(verbatim: HealthChoice.variantTitle(option)).tag(option.rawValue)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            .accessibilityIdentifier("healthVariant")
                         }
                         if let metric, metric.targetIsClockTime {
                             DatePicker("En geç yatış saati", selection: $bedtimeTarget, displayedComponents: .hourAndMinute)
@@ -513,6 +584,8 @@ struct HabitFormView: View {
         name = template.name
         if icons.contains(template.icon) { icon = template.icon }
         kind = template.kind
+        isWater = template.isWater
+        waterTargetText = template.isWater ? Self.targetString(template.countTarget) : ""
         countTargetText = template.kind == .count ? Self.targetString(template.countTarget) : ""
         unit = template.unit
         dayPartRaw = template.dayPart?.rawValue ?? ""
@@ -566,7 +639,9 @@ struct HabitFormView: View {
         }
         if let metric {
             target.healthKitTypeIdentifier = metric.typeIdentifier
-            if metric.targetIsClockTime {
+            if metric == .water {
+                target.targetValue = HealthMetric.parseTarget(waterTargetText) ?? metric.defaultTarget
+            } else if metric.targetIsClockTime {
                 target.targetValue = HealthMetric.bedtimeValue(for: bedtimeTarget)
             } else {
                 target.targetValue = HealthMetric.parseTarget(targetText) ?? metric.defaultTarget
@@ -604,6 +679,11 @@ struct HabitFormView: View {
         try? context.save()
         if let metric {
             _ = await HealthSync.reader.requestAccess(to: [metric])
+            // Damla düğmesiyle eklenen su Sağlık'a da yazılsın (izin verilirse).
+            if metric == .water, HealthWriter.isAvailable, !QuickLog.writesToHealth,
+               await HealthWriter.requestIntakeAccess() {
+                UserDefaults.standard.set(true, forKey: QuickLog.healthKey)
+            }
             await HealthSync.syncToday(in: context)
             if goalNotifications, !(await ReminderScheduler.requestAuthorization()) {
                 // Bildirim izni yoksa ayar açık görünmesin.

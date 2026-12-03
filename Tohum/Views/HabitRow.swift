@@ -50,7 +50,7 @@ struct HabitRow: View {
                 if let metric = HealthMetric(typeIdentifier: habit.healthKitTypeIdentifier) {
                     // Label liste içinde ikonla yazı arasına fazla boşluk bırakıyor; HStack ile yan yana durur.
                     HStack(spacing: 4) {
-                        Image(systemName: "heart.fill")
+                        Image(systemName: metric == .water ? "drop.fill" : "heart.fill")
                         Text(verbatim: metric.progressText(
                             value: HealthProgress.shared.values[habit.id],
                             target: habit.targetValue

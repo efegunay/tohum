@@ -168,15 +168,34 @@ enum HealthSync {
     /// `syncToday` ile aynı işi yapar ve bu çağrıda yeni işaretlenen alışkanlıkları döndürür.
     @MainActor
     static func syncTodayDetailed(in context: ModelContext, reader: HealthReading = HealthSync.reader, now: Date = Date()) async -> [HealthGoalReached] {
-        guard reader.isAvailable else { return [] }
+        // Su alışkanlığı damla düğmesinin sayacıyla da ilerler; Sağlık olmasa da işlenir.
         let linked = HabitActions.activeHabits(in: context).compactMap { habit in
             HealthMetric(typeIdentifier: habit.healthKitTypeIdentifier).map { (habit, $0) }
-        }
+        }.filter { reader.isAvailable || $0.1 == .water }
         guard !linked.isEmpty else { return [] }
 
         let today = Calendar.current.startOfDay(for: now)
         var reached: [HealthGoalReached] = []
         for (habit, metric) in linked {
+            if metric == .water {
+                let water = await waterToday(reader: reader, now: now)
+                HealthProgress.shared.values[habit.id] = water.liters
+                let todaysLogs = (habit.logs ?? []).filter { $0.localDay == today }
+                if shouldMark(value: water.liters, target: habit.targetValue, alreadyDone: todaysLogs.contains(where: \.isCompletion), metric: metric) {
+                    todaysLogs.forEach(context.delete)
+                    context.insert(HabitLog(habit: habit, day: now, value: water.liters, source: .healthKit))
+                    reached.append(HealthGoalReached(habitID: habit.id, name: habit.name, metric: metric, target: habit.targetValue))
+                } else if let log = todaysLogs.first(where: { $0.sourceRaw == LogSource.healthKit.rawValue }) {
+                    // Geri alınan su hedefin altına düşürdüyse kendiliğinden konan işaret kalkar.
+                    // Sağlık okunamadıysa başka uygulamaların suyu bilinmediği için işarete dokunulmaz.
+                    if water.isComplete, !metric.isReached(value: water.liters, target: habit.targetValue) {
+                        context.delete(log)
+                    } else if log.value != water.liters {
+                        log.value = water.liters
+                    }
+                }
+                continue
+            }
             // Değer okunamadıysa (ör. telefon kilitliyken Sağlık verisi kapalıdır)
             // eldeki ilerleme ve kayıtlar olduğu gibi kalır.
             guard let value = await reader.todayTotal(for: metric, filter: habit.workoutFilter) else {
@@ -204,5 +223,18 @@ enum HealthSync {
         }
         if !reached.isEmpty { WidgetCenter.shared.reloadAllTimelines() }
         return reached
+    }
+
+    /// Bugünkü su, litre. Sağlık'taki toplam (Tohum'un yazdıkları ve başka uygulamalar) ile
+    /// Sağlık'a yazılmamış damla eklemeleri toplanır; aynı bardak iki kez sayılmaz.
+    /// Sağlık okunamazsa ya da okuma izni yoksa (o zaman Sağlık 0 döner) yalnızca sayaç kullanılır.
+    /// `isComplete`: başka uygulamaların suyu da biliniyor mu?
+    static func waterToday(reader: HealthReading = HealthSync.reader, now: Date = Date()) async -> (liters: Double, isComplete: Bool) {
+        let day = IntakeStore.today(now: now)
+        let local = day.waterLiters
+        let unsynced = day.entries.filter { $0.kind == .water && $0.sampleID == nil }.reduce(0) { $0 + $1.amount } / 1000
+        guard reader.isAvailable else { return (local, true) }
+        guard let health = await reader.todayTotal(for: .water) else { return (local, false) }
+        return (max(health + unsynced, local), true)
     }
 }

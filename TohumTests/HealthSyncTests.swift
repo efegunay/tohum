@@ -37,6 +37,7 @@ final class HealthSyncTests: XCTestCase {
 
     @MainActor
     func testSyncMarksLinkedHabitsThatReachedTarget() async throws {
+        IntakeStore.save(IntakeDay(day: Calendar.current.startOfDay(for: Date())))
         let context = ModelContext(try SharedStore.inMemoryContainer())
         let walk = Habit(name: "Yürüyüş")
         walk.healthKitTypeIdentifier = HealthMetric.steps.typeIdentifier
@@ -229,5 +230,151 @@ final class HealthSyncTests: XCTestCase {
     func testProgressTextShowsOnlyTargetWhenNoBedtimeYet() {
         XCTAssertEqual(HealthMetric.bedtime.progressText(value: 5.5, target: 6), "23:30 / 00:00")
         XCTAssertTrue(HealthMetric.bedtime.progressText(value: nil, target: 6).contains("00:00"))
+    }
+
+    // MARK: Su
+
+    private func resetIntake(_ entries: [(Double, Bool)]) {
+        var day = IntakeDay(day: Calendar.current.startOfDay(for: Date()))
+        for (amount, synced) in entries {
+            day.entries.append(.init(kind: .water, amount: amount, date: Date(), sampleID: synced ? UUID() : nil))
+        }
+        IntakeStore.save(day)
+    }
+
+    func testWaterTodayCombinesHealthAndUnsyncedDropsWithoutDoubleCounting() async {
+        // 200 ml Sağlık'a yazılmış (Sağlık toplamında var), 300 ml yazılmamış; Sağlık'ta başka uygulamadan 0,5 L daha.
+        resetIntake([(200, true), (300, false)])
+        let both = await HealthSync.waterToday(reader: FakeHealth(values: [.water: 0.7]))
+        XCTAssertEqual(both.liters, 1.0, accuracy: 0.0001)
+        XCTAssertTrue(both.isComplete)
+
+        // Okuma izni yoksa Sağlık 0 döner: sayaç yine de sayılır.
+        let denied = await HealthSync.waterToday(reader: FakeHealth(values: [.water: 0]))
+        XCTAssertEqual(denied.liters, 0.5, accuracy: 0.0001)
+
+        // Okunamadı (telefon kilitli): sayaç, ama başka uygulamalar bilinmiyor.
+        let locked = await HealthSync.waterToday(reader: FakeHealth(values: [:]))
+        XCTAssertEqual(locked.liters, 0.5, accuracy: 0.0001)
+        XCTAssertFalse(locked.isComplete)
+
+        // Sağlık yok (ör. iPad): yalnızca sayaç.
+        let none = await HealthSync.waterToday(reader: FakeHealth(values: [.water: 9], isAvailable: false))
+        XCTAssertEqual(none.liters, 0.5, accuracy: 0.0001)
+        XCTAssertTrue(none.isComplete)
+        resetIntake([])
+    }
+
+    @MainActor
+    func testDropsAdvanceWaterHabitWithoutHealthAndUndoUnmarks() async throws {
+        let context = ModelContext(try SharedStore.inMemoryContainer())
+        let water = Habit(name: "Su iç")
+        water.healthKitTypeIdentifier = HealthMetric.water.typeIdentifier
+        water.targetValue = 1
+        let walk = Habit(name: "Yürüyüş"); walk.sortOrder = 1
+        walk.healthKitTypeIdentifier = HealthMetric.steps.typeIdentifier
+        walk.targetValue = 10
+        [water, walk].forEach(context.insert)
+        try context.save()
+        let noHealth = FakeHealth(values: [.steps: 100], isAvailable: false)
+
+        resetIntake([(500, false)])
+        await HealthSync.syncToday(in: context, reader: noHealth)
+        XCTAssertFalse(HabitActions.isDone(water))
+        XCTAssertEqual(HealthProgress.shared.values[water.id] ?? 0, 0.5, accuracy: 0.0001)
+
+        resetIntake([(500, false), (500, false)])
+        let changed = await HealthSync.syncToday(in: context, reader: noHealth)
+        XCTAssertTrue(changed)
+        XCTAssertTrue(HabitActions.isDone(water))
+        // Sağlık yokken diğer Sağlık alışkanlıklarına dokunulmaz.
+        XCTAssertFalse(HabitActions.isDone(walk))
+
+        // Son bardak geri alınınca kendiliğinden konan işaret kalkar.
+        resetIntake([(500, false)])
+        await HealthSync.syncToday(in: context, reader: noHealth)
+        XCTAssertFalse(HabitActions.isDone(water))
+
+        // Elle konan işarete dokunulmaz.
+        _ = HabitActions.toggleToday(water, in: context)
+        await HealthSync.syncToday(in: context, reader: noHealth)
+        XCTAssertTrue(HabitActions.isDone(water))
+        resetIntake([])
+    }
+
+    @MainActor
+    func testLegacyGlassCountingWaterHabitIsConverted() throws {
+        let context = ModelContext(try SharedStore.inMemoryContainer())
+        let legacy = Habit(name: "Su iç", icon: "drop")
+        legacy.kind = .count
+        legacy.targetValue = 8
+        legacy.unit = "bardak"
+        let pushups = Habit(name: "Şınav", icon: "figure.run"); pushups.sortOrder = 1
+        pushups.kind = .count
+        pushups.targetValue = 20
+        pushups.unit = "tekrar"
+        [legacy, pushups].forEach(context.insert)
+        try context.save()
+        let defaults = UserDefaults(suiteName: "waterMigrationTest")!
+        defaults.removePersistentDomain(forName: "waterMigrationTest")
+
+        XCTAssertEqual(WaterHabitMigration.run(in: context, defaults: defaults), 1)
+        XCTAssertEqual(legacy.kind, .check)
+        XCTAssertEqual(HealthMetric(typeIdentifier: legacy.healthKitTypeIdentifier), .water)
+        XCTAssertEqual(legacy.targetValue, 2)
+        XCTAssertEqual(legacy.unit, "")
+        XCTAssertEqual(pushups.kind, .count)
+        XCTAssertNil(pushups.healthKitTypeIdentifier)
+        // Bir kez çalışır.
+        XCTAssertEqual(WaterHabitMigration.run(in: context, defaults: defaults), 0)
+    }
+
+    func testHealthChoicesCoverEveryOfferedMetricOnce() {
+        let offered = HealthChoice.allCases.flatMap(\.metrics)
+        XCTAssertEqual(HealthChoice.allCases.count, 4)
+        XCTAssertEqual(Set(offered).count, offered.count)
+        XCTAssertEqual(Set(offered), Set(HealthMetric.allCases).subtracting([.water, .activeEnergy]))
+        // Eski alışkanlıkların verileri doğru seçeneğe düşer.
+        XCTAssertEqual(HealthChoice(metric: .distance), .steps)
+        XCTAssertEqual(HealthChoice(metric: .bedtime), .sleep)
+        XCTAssertEqual(HealthChoice(metric: .workoutMinutes), .workout)
+        XCTAssertNil(HealthChoice(metric: .activeEnergy))
+        XCTAssertNil(HealthChoice(metric: .water))
+    }
+}
+
+final class AppModulesTests: XCTestCase {
+    private func freshDefaults() -> UserDefaults {
+        let name = "modulesTest-\(UUID().uuidString)"
+        return UserDefaults(suiteName: name)!
+    }
+
+    func testNewUserStartsWithEverythingOff() {
+        let defaults = freshDefaults()
+        XCTAssertFalse(AppModules.migrateIfNeeded(isExistingUser: false, aiWasConfigured: false, in: defaults))
+        for module in AppModule.allCases {
+            XCTAssertFalse(AppModules.isOn(module, in: defaults), module.rawValue)
+        }
+    }
+
+    func testExistingUserKeepsFeaturesAndAIFollowsProvider() {
+        let defaults = freshDefaults()
+        XCTAssertTrue(AppModules.migrateIfNeeded(isExistingUser: true, aiWasConfigured: false, in: defaults))
+        XCTAssertTrue(AppModules.isOn(.focus, in: defaults))
+        XCTAssertTrue(AppModules.isOn(.shared, in: defaults))
+        XCTAssertTrue(AppModules.isOn(.siri, in: defaults))
+        XCTAssertFalse(AppModules.isOn(.ai, in: defaults))
+
+        // Bir kez çalışır: kullanıcı sonradan kapattıysa yeniden açılmaz.
+        AppModules.set(.focus, false, in: defaults)
+        XCTAssertFalse(AppModules.migrateIfNeeded(isExistingUser: true, aiWasConfigured: true, in: defaults))
+        XCTAssertFalse(AppModules.isOn(.focus, in: defaults))
+        XCTAssertFalse(AppModules.isOn(.ai, in: defaults))
+    }
+
+    func testExistingUserWithAIProviderKeepsAI() {
+        let defaults = freshDefaults()
+        AppModules.migrateIfNeeded(isExistingUser: true, aiWasConfigured: true, in: defaults)
+        XCTAssertTrue(AppModules.isOn(.ai, in: defaults))
     }
 }

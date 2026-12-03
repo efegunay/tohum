@@ -9,11 +9,25 @@ struct HabitTemplate: Identifiable, Equatable {
     var countTarget: Double = 0
     var unit: String = ""
     var dayPart: DayPart?
+    /// Su alışkanlığı: hedef litre olarak `countTarget`'ta durur.
+    var isWater = false
+
+    /// Şablonun türünü ve hedefini alışkanlığa yazar.
+    func configure(_ habit: Habit) {
+        habit.kind = kind
+        if isWater {
+            habit.healthKitTypeIdentifier = HealthMetric.water.typeIdentifier
+            habit.targetValue = countTarget
+        } else if kind == .count {
+            habit.targetValue = countTarget
+            habit.unit = unit
+        }
+        habit.dayPart = dayPart
+    }
 
     static var all: [HabitTemplate] {
         [
-            HabitTemplate(id: "water", name: String(localized: "Su iç"), icon: "drop",
-                          kind: .count, countTarget: 8, unit: String(localized: "bardak")),
+            HabitTemplate(id: "water", name: String(localized: "Su iç"), icon: "drop", countTarget: 2, isWater: true),
             HabitTemplate(id: "read", name: String(localized: "Kitap oku"), icon: "book", dayPart: .evening),
             HabitTemplate(id: "walk", name: String(localized: "Yürüyüş yap"), icon: "figure.run"),
             HabitTemplate(id: "meditate", name: String(localized: "Meditasyon"), icon: "brain.head.profile", dayPart: .morning),

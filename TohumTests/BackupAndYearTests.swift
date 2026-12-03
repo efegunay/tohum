@@ -195,8 +195,9 @@ final class BackupAndYearTests: XCTestCase {
         XCTAssertEqual(Set(templates.map(\.id)).count, templates.count)
         XCTAssertTrue(templates.allSatisfy { !$0.name.isEmpty })
         let water = templates.first { $0.id == "water" }
-        XCTAssertEqual(water?.kind, .count)
-        XCTAssertEqual(water?.countTarget, 8)
+        XCTAssertEqual(water?.kind, .check)
+        XCTAssertEqual(water?.isWater, true)
+        XCTAssertEqual(water?.countTarget, 2)
         XCTAssertEqual(templates.first { $0.id == "sugar" }?.kind, .quit)
     }
 }

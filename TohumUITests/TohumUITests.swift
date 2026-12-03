@@ -421,17 +421,56 @@ final class TohumUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
     }
 
+    func testModulesStartOffAndCanBeTurnedOn() {
+        app.terminate()
+        app.launchArguments.append("-uiTestingModulesDefault")
+        app.launch()
+
+        XCTAssertTrue(app.navigationBars["Bugün"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Ortak alışkanlıklar"].exists)
+        addHabit("Kitap oku")
+        app.cells.containing(.staticText, identifier: "Kitap oku").firstMatch.press(forDuration: 1.0)
+        XCTAssertTrue(app.buttons["Düzenle"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Odaklan"].exists)
+        app.buttons["Düzenle"].tap()
+        app.buttons["Vazgeç"].tap()
+
+        app.buttons["openModules"].tap()
+        let shared = app.switches["module-shared"]
+        XCTAssertTrue(shared.waitForExistence(timeout: 5))
+        XCTAssertEqual(shared.value as? String, "0")
+        attachScreenshot("moduller")
+        shared.switches.firstMatch.tap()
+        XCTAssertEqual(shared.value as? String, "1")
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.buttons["Ortak alışkanlıklar"].waitForExistence(timeout: 5))
+    }
+
     func testTemplateFillsTheForm() {
+        // Su alışkanlığı Sağlık izni ister; sahte Sağlık izin ekranını atlar.
+        app.terminate()
+        app.launchArguments.append("-uiTestingHealth")
+        app.launch()
         app.buttons["Alışkanlık ekle"].tap()
         XCTAssertTrue(app.staticTexts["Şablondan başla"].waitForExistence(timeout: 5))
         attachScreenshot("sablonlar")
         app.buttons["template-water"].tap()
 
         XCTAssertEqual(app.textFields["Alışkanlığın adı"].value as? String, "Su iç")
-        XCTAssertEqual(app.textFields["countTarget"].value as? String, "8")
+        XCTAssertEqual(app.textFields["waterTarget"].value as? String, "2")
         app.buttons["Ekle"].tap()
         XCTAssertTrue(app.staticTexts["Su iç"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["0 / 8 bardak"].exists)
+        XCTAssertTrue(app.staticTexts["0 / 2 L"].waitForExistence(timeout: 5))
+
+        // Damla düğmesiyle eklenen su alışkanlığı ilerletir; hedefe ulaşınca işaretlenir.
+        app.buttons["Su ve kafein"].tap()
+        XCTAssertTrue(app.buttons["water-500"].waitForExistence(timeout: 5))
+        for _ in 0..<4 { app.buttons["water-500"].tap() }
+        XCTAssertTrue(app.staticTexts["Bugün 2 L"].waitForExistence(timeout: 5))
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.staticTexts["2 / 2 L"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["İşareti kaldır"].exists)
+        attachScreenshot("su-aliskanligi")
     }
 
     func testYearReviewAndDataScreens() {
@@ -743,11 +782,11 @@ final class TohumUITests: XCTestCase {
         app.launchArguments.append("-uiTestingHealth")
         app.launch()
 
-        addHealthHabit(named: "Uyku", metric: "Uyku süresi")
+        addHealthHabit(named: "Uyku", metric: "Uyku")
         let sleep = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "7,5 / 7 saat")).firstMatch
         XCTAssertTrue(sleep.waitForExistence(timeout: 5), "Uyku süresi ilerlemesi görünmeli")
 
-        addHealthHabit(named: "Erken yat", metric: "Yatış saati", expecting: "healthBedtimeTarget")
+        addHealthHabit(named: "Erken yat", metric: "Uyku", variant: "Yatış saati", expecting: "healthBedtimeTarget")
         let bedtime = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "23:30 / 00:00")).firstMatch
         XCTAssertTrue(bedtime.waitForExistence(timeout: 5), "Yatış saati ilerlemesi görünmeli")
 
@@ -1010,7 +1049,9 @@ final class TohumUITests: XCTestCase {
     private func openHealthPicker() {
         // Menü düğmesinin etiketi seçili değeri de içerir ("Sağlık verisi, Yok").
         // Klavye açıksa formun alt kısmını örter; satır sonu onu kapatır.
-        if app.keyboards.firstMatch.exists { app.typeText("\n") }
+        // Klavye yeni kapanıyorsa (satır sonu zaten yazıldıysa) odak kalmamış olur; önce kapanmasını bekle.
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists, !keyboard.waitForNonExistence(timeout: 1) { app.typeText("\n") }
         let picker = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sağlık verisi")).firstMatch
         for _ in 0..<4 where !(picker.exists && picker.isHittable) {
             app.swipeUp()
@@ -1039,6 +1080,7 @@ final class TohumUITests: XCTestCase {
         typePicker.tap()
         app.buttons["Yürüyüş"].tap()
         let window = app.switches["workoutWindowToggle"]
+        revealInForm(window)
         XCTAssertTrue(window.waitForExistence(timeout: 5))
         let earliest = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "En erken")).firstMatch
         let latest = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "En geç")).firstMatch
@@ -1081,7 +1123,7 @@ final class TohumUITests: XCTestCase {
         XCTAssertFalse(banner.exists)
     }
 
-    private func addHealthHabit(named name: String, metric: String, expecting identifier: String = "healthTarget") {
+    private func addHealthHabit(named name: String, metric: String, variant: String? = nil, expecting identifier: String = "healthTarget") {
         app.buttons["Alışkanlık ekle"].tap()
         let field = app.textFields["Alışkanlığın adı"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
@@ -1089,6 +1131,11 @@ final class TohumUITests: XCTestCase {
         field.typeText(name)
         openHealthPicker()
         app.buttons[metric].tap()
+        if let variant {
+            let segment = app.segmentedControls["healthVariant"].buttons[variant]
+            revealInForm(segment)
+            segment.tap()
+        }
         revealInForm(app.descendants(matching: .any)[identifier])
         XCTAssertTrue(app.descendants(matching: .any)[identifier].waitForExistence(timeout: 5))
         app.buttons["Ekle"].tap()

@@ -101,8 +101,10 @@ struct JournalView: View {
                     }
                     .accessibilityIdentifier("journalLockToggle")
                 }
-                ToolbarItem(placement: .primaryAction) {
-                    Button("AI ayarları", systemImage: "sparkles") { showingAISettings = true }
+                if ModuleState.shared.isOn(.ai) {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("AI ayarları", systemImage: "sparkles") { showingAISettings = true }
+                    }
                 }
             }
             .confirmationDialog(

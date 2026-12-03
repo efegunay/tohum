@@ -99,7 +99,8 @@ enum JournalAI {
     static let uiTestStubArgument = "-uiTestingAI"
 
     static var isEnabled: Bool {
-        isStubbed || AISettings.provider() != .off
+        // AI bir modüldür: modül kapalıyken seçili sağlayıcı olsa da kullanılmaz.
+        isStubbed || (ModuleState.shared.isOn(.ai) && AISettings.provider() != .off)
     }
 
     static var isStubbed: Bool {

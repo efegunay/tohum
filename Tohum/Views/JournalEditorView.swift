@@ -82,7 +82,9 @@ struct JournalEditorView: View {
                         .focused($textFocused)
                         .accessibilityIdentifier("journalText")
                         .accessibilityLabel(Text("Günlük yazısı"))
-                    dictationRow
+                    if ModuleState.shared.isOn(.voice) || dictation.isListening {
+                        dictationRow
+                    }
                 } header: {
                     Text(verbatim: prompt)
                         .textCase(nil)
@@ -280,7 +282,7 @@ struct JournalEditorView: View {
                     }
                 }
                 .accessibilityIdentifier("voiceStop")
-            } else if voiceNotes.count < Self.maxVoiceNotes {
+            } else if ModuleState.shared.isOn(.voice), voiceNotes.count < Self.maxVoiceNotes {
                 Button {
                     textFocused = false
                     player.stop()
@@ -294,7 +296,11 @@ struct JournalEditorView: View {
                 .accessibilityIdentifier("voiceRecord")
             }
         } header: {
-            Text("Fotoğraf ve ses")
+            if ModuleState.shared.isOn(.voice) || !voiceNotes.isEmpty {
+                Text("Fotoğraf ve ses")
+            } else {
+                Text("Fotoğraf")
+            }
         }
     }
 

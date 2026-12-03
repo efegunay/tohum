@@ -792,16 +792,6 @@
         }
       }
     },
-    "Açarsan her ekleme Sağlık uygulamasına da yazılır; suya bağlı alışkanlığın böylece kendiliğinden ilerler. Kapalıyken sayaç yalnızca Tohum'da durur.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When on, each entry is also written to the Health app, so a habit linked to water moves forward by itself. When off, the counter stays only in Tohum."
-          }
-        }
-      }
-    },
     "Açarsan İstatistik ekranında uyku, adım ve egzersiz verilerinle alışkanlıkların arasındaki ilişkiyi görürsün. Hesap telefonunda yapılır; bu veriler AI'a ya da başka bir yere gönderilmez.": {
       "localizations": {
         "en": {
@@ -6292,6 +6282,216 @@
           "stringUnit": {
             "state": "translated",
             "value": "When you tap the button, the last seven days of journal entries and moods, your habit names and how many days each was done are sent to the AI you chose. Habits linked to Health data and Health data itself are never sent."
+          }
+        }
+      }
+    },
+    "Hareket": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move"
+          }
+        }
+      }
+    },
+    "Adım sayısı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step count"
+          }
+        }
+      }
+    },
+    "Mesafe (km)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance (km)"
+          }
+        }
+      }
+    },
+    "Sayı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count"
+          }
+        }
+      }
+    },
+    "Ölçü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure"
+          }
+        }
+      }
+    },
+    "Modüller": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modules"
+          }
+        }
+      }
+    },
+    "Odak sayacı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus timer"
+          }
+        }
+      }
+    },
+    "AI günlük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI journal"
+          }
+        }
+      }
+    },
+    "Sesli not ve dikte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice notes and dictation"
+          }
+        }
+      }
+    },
+    "Siri ve Kısayollar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri and Shortcuts"
+          }
+        }
+      }
+    },
+    "Odak filtresi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus filter"
+          }
+        }
+      }
+    },
+    "Bir alışkanlığa odaklanmak için zamanlayıcı; kilit ekranında geri sayım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A timer for focusing on a habit, with a countdown on the Lock Screen."
+          }
+        }
+      }
+    },
+    "Günlüğüne yorum, haftalık özet ve alışkanlık önerileri. Kendi anahtarınla ya da telefondaki modelle çalışır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comments on your journal, a weekly summary and habit suggestions. Works with your own key or the on-device model."
+          }
+        }
+      }
+    },
+    "Bir alışkanlığı başka biriyle birlikte takip et.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track a habit together with someone else."
+          }
+        }
+      }
+    },
+    "Günlüğe sesli not ekle ya da konuşarak yaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add voice notes to your journal or write by speaking."
+          }
+        }
+      }
+    },
+    "\"Tohum'da su içmeyi tamamla\" ya da \"Tohum bugün ne kaldı\" gibi komutlar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commands like \"Complete drink water in Tohum\" or \"What's left today in Tohum\"."
+          }
+        }
+      }
+    },
+    "iPhone'daki bir Odak modu açıkken yalnızca seçtiğin alışkanlıklar görünür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While a Focus mode is on, only the habits you choose are shown."
+          }
+        }
+      }
+    },
+    "Tohum sade başlar; istediğin özelliği buradan açarsın. Bir modülü kapatınca verilerin silinmez. AI günlüğü açtıktan sonra sağlayıcıyı Günlük ekranındaki AI ayarlarından seçersin. Siri komutları Kısayollar uygulamasında görünmeye devam eder, ama modül kapalıyken çalışmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohum starts simple; turn on the features you want here. Turning a module off doesn't delete your data. After turning on the AI journal, pick a provider in AI settings on the Journal screen. Siri commands still appear in the Shortcuts app, but they don't work while the module is off."
+          }
+        }
+      }
+    },
+    "Siri komutları kapalı. Tohum'da Bugün ekranındaki Modüller'den açabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri commands are off. You can turn them on in Modules on Tohum's Today screen."
+          }
+        }
+      }
+    },
+    "Bugün ekranındaki damla düğmesiyle, su widget'ıyla ya da Kontrol Merkezi'nden eklediğin her bardak ilerletir; hedefe ulaşınca gün kendiliğinden işaretlenir. Başka bir uygulamadan Sağlık'a giren su da sayılır, aynı su iki kez sayılmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every glass you add with the drop button on the Today screen, the water widget or Control Center counts; when you reach the goal the day is marked automatically. Water logged to Health by other apps counts too, and the same water is never counted twice."
+          }
+        }
+      }
+    },
+    "Açarsan her ekleme Sağlık uygulamasına da yazılır. Su alışkanlığın her iki durumda da ilerler; başka uygulamadan Sağlık'a giren su da sayılır, aynı su iki kez sayılmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If on, every addition is also written to the Health app. Your water habit advances either way; water logged to Health by other apps counts too, and the same water is never counted twice."
           }
         }
       }

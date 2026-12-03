@@ -20,7 +20,7 @@ Bir alışkanlığı başka biriyle paylaşırsan, o alışkanlığın adı ve i
 
 ## Apple Sağlık
 
-Yalnızca sen izin verirsen Tohum, seçtiğin alışkanlıkları kendiliğinden işaretlemek için adım, egzersiz, uyku, antrenman ve nabız gibi Sağlık verilerini okur. Sen açarsan odak oturumlarını, ruh halini, su ve kafein kayıtlarını ve uygulamadan başlattığın antrenmanları Sağlık'a yazar. Sağlık verileri hiçbir sunucuya gönderilmez, reklam ya da pazarlama için kullanılmaz ve kimseyle paylaşılmaz. AI yorumlarına da Sağlık verisi eklenmez.
+Yalnızca sen izin verirsen Tohum, seçtiğin alışkanlıkları kendiliğinden işaretlemek için adım, egzersiz, uyku, antrenman, su ve nabız gibi Sağlık verilerini okur. Sen açarsan odak oturumlarını, ruh halini, su ve kafein kayıtlarını ve uygulamadan başlattığın antrenmanları Sağlık'a yazar. Sağlık verileri hiçbir sunucuya gönderilmez, reklam ya da pazarlama için kullanılmaz ve kimseyle paylaşılmaz. AI yorumlarına da Sağlık verisi eklenmez.
 
 ## Mikrofon ve konuşma tanıma
 
@@ -86,7 +86,7 @@ If you share a habit with someone, that habit's name and check-ins are shared wi
 
 ## Apple Health
 
-Only if you allow it, Tohum reads Health data such as steps, exercise, sleep, workouts and heart rate to check off the habits you choose automatically. If you turn it on, it writes focus sessions, your mood, water and caffeine logs and workouts you start in the app to Health. Health data is never sent to any server, never used for advertising or marketing, and never shared with anyone. Health data is not included in AI comments.
+Only if you allow it, Tohum reads Health data such as steps, exercise, sleep, workouts, water and heart rate to check off the habits you choose automatically. If you turn it on, it writes focus sessions, your mood, water and caffeine logs and workouts you start in the app to Health. Health data is never sent to any server, never used for advertising or marketing, and never shared with anyone. Health data is not included in AI comments.
 
 ## Microphone and speech recognition
 

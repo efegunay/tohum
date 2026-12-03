@@ -193,12 +193,7 @@ struct IntroView: View {
         let existingNames = Set(existing.map { $0.name.lowercased() })
         for template in chosen where !existingNames.contains(template.name.lowercased()) {
             let habit = Habit(name: template.name, icon: template.icon)
-            habit.kind = template.kind
-            if template.kind == .count {
-                habit.targetValue = template.countTarget
-                habit.unit = template.unit
-            }
-            habit.dayPart = template.dayPart
+            template.configure(habit)
             habit.sortOrder = order
             order += 1
             context.insert(habit)

@@ -14,8 +14,10 @@ struct HealthSettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Toggle("Odak sürelerini Sağlık'a yaz", isOn: $writesFocus)
-                        .accessibilityIdentifier("healthWriteFocus")
+                    if ModuleState.shared.isOn(.focus) {
+                        Toggle("Odak sürelerini Sağlık'a yaz", isOn: $writesFocus)
+                            .accessibilityIdentifier("healthWriteFocus")
+                    }
                     Toggle("Ruh halini Sağlık'a yaz", isOn: $writesMood)
                         .accessibilityIdentifier("healthWriteMood")
                     Toggle("Su ve kafeini Sağlık'a yaz", isOn: $writesIntake)

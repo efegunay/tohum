@@ -71,7 +71,7 @@ enum HealthMetric: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .steps: String(localized: "Adım")
-        case .exerciseMinutes: String(localized: "Egzersiz süresi")
+        case .exerciseMinutes: String(localized: "Hareket")
         case .activeEnergy: String(localized: "Aktif enerji")
         case .distance: String(localized: "Yürüme ve koşu mesafesi")
         case .water: String(localized: "Su")
@@ -162,5 +162,52 @@ enum HealthMetric: String, CaseIterable, Identifiable {
         let cleaned = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
         guard let value = Double(cleaned), value > 0, value.isFinite else { return nil }
         return value
+    }
+}
+
+/// Formda sunulan Sağlık seçenekleri. Eski sürümlerin dokuz verisi dört seçenekte toplanır;
+/// veritabanındaki kimlikler değişmez, böylece var olan alışkanlıklar olduğu gibi çalışır.
+/// Su burada yoktur: su alışkanlığı damla düğmesiyle ilerler (bkz. `HealthSync.waterToday`).
+/// Aktif enerji yeni alışkanlıklara sunulmaz; ona bağlı eski alışkanlık düzenlenirken görünür.
+enum HealthChoice: String, CaseIterable, Identifiable {
+    case steps, move, workout, sleep
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .steps: String(localized: "Adım")
+        case .move: String(localized: "Hareket")
+        case .workout: String(localized: "Antrenman")
+        case .sleep: String(localized: "Uyku")
+        }
+    }
+
+    /// Seçeneğin içindeki ölçüler; ilki varsayılandır.
+    var metrics: [HealthMetric] {
+        switch self {
+        case .steps: [.steps, .distance]
+        case .move: [.exerciseMinutes]
+        case .workout: [.workoutCount, .workoutMinutes]
+        case .sleep: [.sleepHours, .bedtime]
+        }
+    }
+
+    init?(metric: HealthMetric) {
+        guard let match = Self.allCases.first(where: { $0.metrics.contains(metric) }) else { return nil }
+        self = match
+    }
+
+    /// Ölçü seçicisinde görünen kısa ad.
+    static func variantTitle(_ metric: HealthMetric) -> String {
+        switch metric {
+        case .steps: String(localized: "Adım sayısı")
+        case .distance: String(localized: "Mesafe (km)")
+        case .workoutCount: String(localized: "Sayı")
+        case .workoutMinutes: String(localized: "Süre")
+        case .sleepHours: String(localized: "Uyku süresi")
+        case .bedtime: String(localized: "Yatış saati")
+        default: metric.title
+        }
     }
 }
